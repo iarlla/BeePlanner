@@ -124,7 +124,7 @@
       "biblia_vazia": false
     },
     "F12": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F12",
       "base": "main",
       "base_sha": "500ecc5befb625a0573df90b73d5c0510deec6c5",
