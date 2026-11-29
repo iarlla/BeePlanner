@@ -1,5 +1,5 @@
 /**
- * OBSOLETO: substituído por app/services/sync_google.py (sincronização Python).
+ * OBSOLETO: substituído por app/services/google_tasks_service.py (sincronização Python).
  * Não use mais este script; ele é mantido apenas como referência.
  */
 
