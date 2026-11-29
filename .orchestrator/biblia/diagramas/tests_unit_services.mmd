@@ -3,35 +3,63 @@ flowchart LR
   n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
   n_app_models___init___py["app/models/__init__.py"]
   n_app_services___init___py["app/services/__init__.py"]
-  n_app_services_envio_py["app/services/envio.py"]
-  n_app_services_envio_py_enviar_com_ata["app/services/envio.py#35;enviar_com_ata"]
-  n_app_services_envio_py_enviar_email["app/services/envio.py#35;enviar_email"]
-  n_app_services_envio_py_enviar_relato["app/services/envio.py#35;enviar_relato"]
-  n_app_services_envio_py_salvar_ata["app/services/envio.py#35;salvar_ata"]
-  n_app_services_sync_google_py["app/services/sync_google.py"]
-  n_app_services_sync_google_py_mapear_evento["app/services/sync_google.py#35;mapear_evento"]
-  n_app_services_sync_google_py_mapear_tarefa["app/services/sync_google.py#35;mapear_tarefa"]
-  n_app_services_sync_google_py_normalizar_titulo["app/services/sync_google.py#35;normalizar_titulo"]
-  n_tests_unit_services_test_envio_py["tests/unit/services/test_envio.py"]
-  n_tests_unit_services_test_google_api_py["tests/unit/services/test_google_api.py"]
-  n_tests_unit_services_test_sync_google_py["tests/unit/services/test_sync_google.py"]
-  n_tests_unit_services_test_sync_mapeamento_py["tests/unit/services/test_sync_mapeamento.py"]
-  n_tests_unit_services_test_envio_py -->|importa| n_app_services___init___py
-  n_tests_unit_services_test_envio_py -->|importa| n_app_config_configuracao_py
-  n_tests_unit_services_test_envio_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_unit_services_test_envio_py -->|importa| n_app_services_envio_py
-  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_com_ata
-  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_email
-  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_relato
-  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_salvar_ata
-  n_tests_unit_services_test_google_api_py -->|importa| n_app_services___init___py
-  n_tests_unit_services_test_google_api_py -->|importa| n_app_config_configuracao_py
-  n_tests_unit_services_test_google_api_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_unit_services_test_sync_google_py -->|importa| n_app_models___init___py
-  n_tests_unit_services_test_sync_google_py -->|importa| n_app_services___init___py
-  n_tests_unit_services_test_sync_google_py -->|importa| n_app_config_configuracao_py
-  n_tests_unit_services_test_sync_mapeamento_py -->|importa| n_app_services___init___py
-  n_tests_unit_services_test_sync_mapeamento_py -->|importa| n_app_services_sync_google_py
-  n_tests_unit_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_evento
-  n_tests_unit_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_tarefa
-  n_tests_unit_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_normalizar_titulo
+  n_app_services_calculo_logistico_service_py["app/services/calculo_logistico_service.py"]
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo["app/services/calculo_logistico_service.py#35;calcular_dias_alvo"]
+  n_app_services_email_service_py["app/services/email_service.py"]
+  n_app_services_email_service_py_enviar_com_ata["app/services/email_service.py#35;enviar_com_ata"]
+  n_app_services_email_service_py_enviar_email["app/services/email_service.py#35;enviar_email"]
+  n_app_services_email_service_py_enviar_relato["app/services/email_service.py#35;enviar_relato"]
+  n_app_services_email_service_py_salvar_ata["app/services/email_service.py#35;salvar_ata"]
+  n_app_services_google_tasks_service_py["app/services/google_tasks_service.py"]
+  n_app_services_google_tasks_service_py_mapear_evento["app/services/google_tasks_service.py#35;mapear_evento"]
+  n_app_services_google_tasks_service_py_mapear_tarefa["app/services/google_tasks_service.py#35;mapear_tarefa"]
+  n_app_services_google_tasks_service_py_normalizar_titulo["app/services/google_tasks_service.py#35;normalizar_titulo"]
+  n_app_services_notion_import_service_py["app/services/notion_import_service.py"]
+  n_app_services_notion_import_service_py_importar_metas["app/services/notion_import_service.py#35;importar_metas"]
+  n_app_services_notion_import_service_py_ler_csv_metas["app/services/notion_import_service.py#35;ler_csv_metas"]
+  n_tests_unit_services_test_calculo_logistico_service_py["tests/unit/services/test_calculo_logistico_service.py"]
+  n_tests_unit_services_test_calculo_logistico_service_py_test_adiciona_colunas_e_valores["tests/unit/services/test_calculo_logistico_service.py#35;test_adiciona_colunas_e_valores"]
+  n_tests_unit_services_test_calculo_logistico_service_py_test_ano_parametrizavel["tests/unit/services/test_calculo_logistico_service.py#35;test_ano_parametrizavel"]
+  n_tests_unit_services_test_calculo_logistico_service_py_test_metas_vazias["tests/unit/services/test_calculo_logistico_service.py#35;test_metas_vazias"]
+  n_tests_unit_services_test_calculo_logistico_service_py_test_nao_altera_entrada["tests/unit/services/test_calculo_logistico_service.py#35;test_nao_altera_entrada"]
+  n_tests_unit_services_test_calculo_logistico_service_py_test_nao_grava_arquivo["tests/unit/services/test_calculo_logistico_service.py#35;test_nao_grava_arquivo"]
+  n_tests_unit_services_test_email_service_py["tests/unit/services/test_email_service.py"]
+  n_tests_unit_services_test_google_tasks_mapeamento_py["tests/unit/services/test_google_tasks_mapeamento.py"]
+  n_tests_unit_services_test_google_tasks_oauth_py["tests/unit/services/test_google_tasks_oauth.py"]
+  n_tests_unit_services_test_google_tasks_service_py["tests/unit/services/test_google_tasks_service.py"]
+  n_tests_unit_services_test_notion_import_service_py["tests/unit/services/test_notion_import_service.py"]
+  n_tests_unit_services_test_notion_import_service_py_test_importar_metas_insere_e_cria_subcategoria["tests/unit/services/test_notion_import_service.py#35;test_importar_metas_insere_e_cria_subcategoria"]
+  n_tests_unit_services_test_notion_import_service_py_test_importar_metas_rollback_e_relanca["tests/unit/services/test_notion_import_service.py#35;test_importar_metas_rollback_e_relanca"]
+  n_tests_unit_services_test_notion_import_service_py_test_ler_csv_metas_devolve_dicts["tests/unit/services/test_notion_import_service.py#35;test_ler_csv_metas_devolve_dicts"]
+  n_tests_unit_services_test_calculo_logistico_service_py_test_adiciona_colunas_e_valores -->|pertence| n_tests_unit_services_test_calculo_logistico_service_py
+  n_tests_unit_services_test_calculo_logistico_service_py_test_ano_parametrizavel -->|pertence| n_tests_unit_services_test_calculo_logistico_service_py
+  n_tests_unit_services_test_calculo_logistico_service_py_test_metas_vazias -->|pertence| n_tests_unit_services_test_calculo_logistico_service_py
+  n_tests_unit_services_test_calculo_logistico_service_py_test_nao_altera_entrada -->|pertence| n_tests_unit_services_test_calculo_logistico_service_py
+  n_tests_unit_services_test_calculo_logistico_service_py_test_nao_grava_arquivo -->|pertence| n_tests_unit_services_test_calculo_logistico_service_py
+  n_tests_unit_services_test_calculo_logistico_service_py -->|importa| n_app_services_calculo_logistico_service_py
+  n_tests_unit_services_test_calculo_logistico_service_py -.->|chama| n_app_services_calculo_logistico_service_py_calcular_dias_alvo
+  n_tests_unit_services_test_email_service_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_email_service_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_services_test_email_service_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_tests_unit_services_test_email_service_py -->|importa| n_app_services_email_service_py
+  n_tests_unit_services_test_email_service_py -.->|chama| n_app_services_email_service_py_enviar_com_ata
+  n_tests_unit_services_test_email_service_py -.->|chama| n_app_services_email_service_py_enviar_email
+  n_tests_unit_services_test_email_service_py -.->|chama| n_app_services_email_service_py_enviar_relato
+  n_tests_unit_services_test_email_service_py -.->|chama| n_app_services_email_service_py_salvar_ata
+  n_tests_unit_services_test_google_tasks_mapeamento_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_google_tasks_mapeamento_py -->|importa| n_app_services_google_tasks_service_py
+  n_tests_unit_services_test_google_tasks_mapeamento_py -.->|chama| n_app_services_google_tasks_service_py_mapear_evento
+  n_tests_unit_services_test_google_tasks_mapeamento_py -.->|chama| n_app_services_google_tasks_service_py_mapear_tarefa
+  n_tests_unit_services_test_google_tasks_mapeamento_py -.->|chama| n_app_services_google_tasks_service_py_normalizar_titulo
+  n_tests_unit_services_test_google_tasks_oauth_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_google_tasks_oauth_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_services_test_google_tasks_oauth_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_tests_unit_services_test_google_tasks_service_py -->|importa| n_app_models___init___py
+  n_tests_unit_services_test_google_tasks_service_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_google_tasks_service_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_services_test_notion_import_service_py_test_importar_metas_insere_e_cria_subcategoria -->|pertence| n_tests_unit_services_test_notion_import_service_py
+  n_tests_unit_services_test_notion_import_service_py_test_importar_metas_rollback_e_relanca -->|pertence| n_tests_unit_services_test_notion_import_service_py
+  n_tests_unit_services_test_notion_import_service_py_test_ler_csv_metas_devolve_dicts -->|pertence| n_tests_unit_services_test_notion_import_service_py
+  n_tests_unit_services_test_notion_import_service_py -->|importa| n_app_services_notion_import_service_py
+  n_tests_unit_services_test_notion_import_service_py -.->|chama| n_app_services_notion_import_service_py_importar_metas
+  n_tests_unit_services_test_notion_import_service_py -.->|chama| n_app_services_notion_import_service_py_ler_csv_metas

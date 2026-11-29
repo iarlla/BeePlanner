@@ -11,11 +11,9 @@ flowchart LR
   n_app_models_periodo_py["app/models/periodo.py"]
   n_app_models_periodo_py_periodo["app/models/periodo.py#35;periodo"]
   n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
+  n_app_services_email_service_py["app/services/email_service.py"]
   n_app_services_email_service_py_enviar_com_ata["app/services/email_service.py#35;enviar_com_ata"]
   n_app_services_email_service_py_enviar_email["app/services/email_service.py#35;enviar_email"]
-  n_app_services_envio_py["app/services/envio.py"]
-  n_app_services_envio_py_enviar_com_ata["app/services/envio.py#35;enviar_com_ata"]
-  n_app_services_envio_py_enviar_email["app/services/envio.py#35;enviar_email"]
   n_app_views___init___py["app/views/__init__.py"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
   n_app_views_email_relato_py_assunto_relato["app/views/email/relato.py#35;assunto_relato"]
@@ -45,9 +43,9 @@ flowchart LR
   n_app_views_janela_relato_py -->|importa| n_app_models_periodo_py
   n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_periodo
   n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_referencia_padrao
-  n_app_views_janela_relato_py -->|importa| n_app_services_envio_py
-  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_com_ata
-  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_email
+  n_app_views_janela_relato_py -->|importa| n_app_services_email_service_py
+  n_app_views_janela_relato_py -.->|chama| n_app_services_email_service_py_enviar_com_ata
+  n_app_views_janela_relato_py -.->|chama| n_app_services_email_service_py_enviar_email
   n_app_views_janela_relato_py -->|importa| n_app_views_email_relato_py
   n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_assunto_relato
   n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato

@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 197 (planejado: 76, implementado: 121, validado: 0) · módulos: 22
+Nós: 225 (planejado: 43, implementado: 182, validado: 0) · módulos: 22
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 37 nós (planejado 21, implementado 16) · modulos/Conceitos.md
@@ -27,20 +27,20 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/controllers/dashboard_controller.py#DashboardController` — resumo(ano) devolve 3 a 12 eixos com percentual = check-ins / alvo_75_percent (limitado a 100) e totais do ano. (planejado)
 - `app/controllers/meta_controller.py` — Controller das metas para a UI Flet: lista, salva e reatribui eixos sem SQL próprio. (planejado)
 - +6 nós
-## app/models — 40 nós (planejado 19, implementado 21) · modulos/app_models.md
-- `app/models/calendario.py` — Model do dia de calendário e leitura de dim_calendario. (planejado)
-- `app/models/calendario.py#DiaCalendario` — Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto). (planejado)
-- `app/models/calendario.py#listar_dias` — Lê os dias entre inicio e fim (inclusive) em ordem de data. (planejado)
+## app/models — 40 nós (planejado 2, implementado 38) · modulos/app_models.md
 - `app/models/de_para.py` — De-Para de eixos da roda (RN2) em transação. (planejado)
 - `app/models/de_para.py#aplicar_de_para` — Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca … (planejado)
+- `app/models/__init__.py` — Marca o pacote de models do app; não contém lógica. (implementado)
+- `app/models/banco.py` — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar. (implementado)
+- `app/models/banco.py#conectar` — Abre a conexão com o PostgreSQL usando as credenciais DB_* da Config, para ser reaproveitada nas leituras e gravações. (implementado)
 - +35 nós
-## app/services — 29 nós (planejado 16, implementado 13) · modulos/app_services.md
-- `app/services/calculo_logistico_service.py` — Cálculo dos dias-alvo das metas migrado de scripts/python/calc_metas_2026.py, como função pura sobre DataFrames. (planejado)
-- `app/services/calculo_logistico_service.py#calcular_dias_alvo` — Devolve cópia de df_metas com total_dias_100 e alvo_75_percent, mesmo resultado de calculate_targets (caracterizado antes); não grava arquivo. (planejado)
-- `app/services/email_service.py` — Substitui app/services/envio.py (rename): envio SMTP dos relatos e gravação da ata em diario_bordo; o caminho automático nunca grava ata. (planejado)
-- `app/services/email_service.py#enviar_com_ata` — Grava a ata e faz commit antes do SMTP. (planejado)
-- `app/services/email_service.py#enviar_email` — Mesmo comportamento de envio.enviar_email: HTML + texto por SMTP SSL; levanta exceção em falha. (planejado)
-- +24 nós
+## app/services — 17 nós (implementado 17) · modulos/app_services.md
+- `app/services/__init__.py` — Marca o pacote de serviços do app; não contém lógica. (implementado)
+- `app/services/calculo_logistico_service.py` — Cálculo dos dias-alvo das metas migrado de scripts/python/calc_metas_2026.py, como função pura sobre DataFrames. (implementado)
+- `app/services/calculo_logistico_service.py#calcular_dias_alvo` — Devolve cópia de df_metas com total_dias_100 e alvo_75_percent, mesmo resultado de calculate_targets (caracterizado antes); não grava arquivo. (implementado)
+- `app/services/email_service.py` — Substitui app/services/envio.py (rename): envio SMTP dos relatos e gravação da ata em diario_bordo; o caminho automático nunca grava ata. (implementado)
+- `app/services/email_service.py#enviar_com_ata` — Grava a ata e faz commit antes do SMTP. (implementado)
+- +12 nós
 ## app/views — 4 nós (planejado 1, implementado 3) · modulos/app_views.md
 - `app/views/janela_relato.py#construir_relato` — View Flet de envio manual: tipo, destinatário, HTML editável e envio (diário com enviar_com_ata). (planejado)
 - `app/views/__init__.py` — Marca o pacote de views do app; não contém lógica. (implementado)
@@ -79,13 +79,13 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `scripts/python/agenda_email.py` — Atalho que abre a view Flet de relato (abrir_janela); sem lógica própria. (implementado)
 - `scripts/python/calc_metas_2026.py` — Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e … (implementado)
 - +5 nós
-## tests/contract — 19 nós (implementado 19) · modulos/tests_contract.md
+## tests/contract — 22 nós (implementado 22) · modulos/tests_contract.md
 - `tests/contract/conftest.py` (implementado)
 - `tests/contract/conftest.py#schemas_validos` (implementado)
 - `tests/contract/conftest.py#validador` (implementado)
 - `tests/contract/test_contrato_google_tasks.py` (implementado)
 - `tests/contract/test_contrato_google_tasks.py#test_check_schema_dos_tres_schemas` (implementado)
-- +14 nós
+- +17 nós
 ## tests/unit/config — 1 nó (implementado 1) · modulos/tests_unit_config.md
 - `tests/unit/config/test_configuracao.py` (implementado)
 ## tests/unit/controllers — 1 nó (implementado 1) · modulos/tests_unit_controllers.md
@@ -97,17 +97,26 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `tests/unit/database/test_ddl_estrutura.py#test_schemas_antigos_nao_existem` (implementado)
 - `tests/unit/database/test_ddl_estrutura.py#test_todo_seed_tem_begin_e_commit` (implementado)
 - +1 nós
-## tests/unit/models — 4 nós (implementado 4) · modulos/tests_unit_models.md
+## tests/unit/models — 16 nós (implementado 16) · modulos/tests_unit_models.md
+- `tests/unit/models/test_calendario.py` (implementado)
 - `tests/unit/models/test_consulta.py` (implementado)
 - `tests/unit/models/test_datas.py` (implementado)
-- `tests/unit/models/test_gravacao.py` (implementado)
-- `tests/unit/models/test_periodo.py` (implementado)
-## tests/unit/scripts — 1 nó (implementado 1) · modulos/tests_unit_scripts.md
-- `tests/unit/scripts/test_seed_from_csv.py` (implementado)
-## tests/unit/services — 4 nós (implementado 4) · modulos/tests_unit_services.md
-- `tests/unit/services/test_envio.py` (implementado)
-- `tests/unit/services/test_google_api.py` (implementado)
-- `tests/unit/services/test_sync_google.py` (implementado)
-- `tests/unit/services/test_sync_mapeamento.py` (implementado)
+- `tests/unit/models/test_execucao.py` (implementado)
+- `tests/unit/models/test_frequencia.py` (implementado)
+- +11 nós
+## tests/unit/scripts — 16 nós (implementado 16) · modulos/tests_unit_scripts.md
+- `tests/unit/scripts/test_calc_metas_2026.py` (implementado)
+- `tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondado` (implementado)
+- `tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondamento_bancario` (implementado)
+- `tests/unit/scripts/test_calc_metas_2026.py#test_apenas_ano_2026_e_considerado` (implementado)
+- `tests/unit/scripts/test_calc_metas_2026.py#test_colunas_originais_preservadas_e_novas_adicionadas` (implementado)
+- +11 nós
+## tests/unit/services — 14 nós (implementado 14) · modulos/tests_unit_services.md
+- `tests/unit/services/test_calculo_logistico_service.py` (implementado)
+- `tests/unit/services/test_calculo_logistico_service.py#test_adiciona_colunas_e_valores` (implementado)
+- `tests/unit/services/test_calculo_logistico_service.py#test_ano_parametrizavel` (implementado)
+- `tests/unit/services/test_calculo_logistico_service.py#test_metas_vazias` (implementado)
+- `tests/unit/services/test_calculo_logistico_service.py#test_nao_altera_entrada` (implementado)
+- +9 nós
 ## tests/unit/views — 1 nó (implementado 1) · modulos/tests_unit_views.md
 - `tests/unit/views/test_email_relato.py` (implementado)

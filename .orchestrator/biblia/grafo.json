@@ -6,7 +6,7 @@
       "status": "implementado",
       "fase": "F02",
       "origem": "indexado",
-      "hash": "69b0e7d6b02d721836348d3d6c0c88347781685998aa7530c08f8b072cac6d00",
+      "hash": "2132501c9498772fa9aa70be5dfaa5ade5462daf91330a3e1b31815db17e95a5",
       "id": "scripts/daily_ops/seed_from_csv.py",
       "tipo": "modulo",
       "arquivo": "scripts/daily_ops/seed_from_csv.py",
@@ -18,7 +18,7 @@
       "status": "implementado",
       "fase": "F09",
       "origem": "indexado",
-      "hash": "69b0e7d6b02d721836348d3d6c0c88347781685998aa7530c08f8b072cac6d00",
+      "hash": "2132501c9498772fa9aa70be5dfaa5ade5462daf91330a3e1b31815db17e95a5",
       "id": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
       "tipo": "funcao",
       "arquivo": "scripts/daily_ops/seed_from_csv.py",
@@ -78,7 +78,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "a5b6edceb2f6c4a7d3acb69086355e882fd8db0ddf9c86806f83fc84a2c6cf36",
+      "hash": "55860698def44ad574b193320ae3163bebde375483203a20ace916ad21e9fc41",
       "id": "scripts/python/calc_metas_2026.py",
       "tipo": "modulo",
       "arquivo": "scripts/python/calc_metas_2026.py",
@@ -90,7 +90,7 @@
       "status": "implementado",
       "fase": "F09",
       "origem": "indexado",
-      "hash": "a5b6edceb2f6c4a7d3acb69086355e882fd8db0ddf9c86806f83fc84a2c6cf36",
+      "hash": "55860698def44ad574b193320ae3163bebde375483203a20ace916ad21e9fc41",
       "id": "scripts/python/calc_metas_2026.py#calculate_targets",
       "tipo": "funcao",
       "arquivo": "scripts/python/calc_metas_2026.py",
@@ -854,150 +854,6 @@
       "exportado": true
     },
     {
-      "intencao": "Envia os relatos por SMTP e grava a ata em diario_bordo; o caminho automático só envia e nunca altera o banco.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
-      "id": "app/services/envio.py",
-      "tipo": "modulo",
-      "arquivo": "app/services/envio.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Monta o e-mail com HTML e versão texto e o envia por SMTP SSL com a conta configurada; levanta exceção em caso de falha.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
-      "id": "app/services/envio.py#enviar_email",
-      "tipo": "funcao",
-      "arquivo": "app/services/envio.py",
-      "assinatura": "def enviar_email( config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL ) -> None",
-      "exportado": true
-    },
-    {
-      "intencao": "Faz upsert da ata em diario_bordo pela data, registrando também o dia do ano e a semana ISO.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
-      "id": "app/services/envio.py#salvar_ata",
-      "tipo": "funcao",
-      "arquivo": "app/services/envio.py",
-      "assinatura": "def salvar_ata(conn, dia: date, html: str) -> None",
-      "exportado": true
-    },
-    {
-      "intencao": "Grava a ata do dia e faz commit antes de enviar o e-mail, para que a ata fique salva mesmo se o SMTP falhar.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
-      "id": "app/services/envio.py#enviar_com_ata",
-      "tipo": "funcao",
-      "arquivo": "app/services/envio.py",
-      "assinatura": "def enviar_com_ata( conn, config: Config, para: list[str], assunto: str, html: str, dia: date ) -> tuple[bool, str]",
-      "exportado": true
-    },
-    {
-      "intencao": "Envia o relato por e-mail sem tocar no banco, usado pelo caminho automático.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
-      "id": "app/services/envio.py#enviar_relato",
-      "tipo": "funcao",
-      "arquivo": "app/services/envio.py",
-      "assinatura": "def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]",
-      "exportado": true
-    },
-    {
-      "intencao": "Faz a autenticação OAuth de app instalado e cria os clientes do Google Tasks e Calendar, com as bibliotecas do Google importadas só quando necessário.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "36b903820f274a9e80c1f172b3ba4c73264e65883b9496705d26ac76e294fd04",
-      "id": "app/services/google_api.py",
-      "tipo": "modulo",
-      "arquivo": "app/services/google_api.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Carrega ou renova o token OAuth (abrindo o navegador só na primeira vez) e devolve os clientes de Tasks v1 e Calendar v3.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "36b903820f274a9e80c1f172b3ba4c73264e65883b9496705d26ac76e294fd04",
-      "id": "app/services/google_api.py#obter_servicos",
-      "tipo": "funcao",
-      "arquivo": "app/services/google_api.py",
-      "assinatura": "def obter_servicos(config: Config) -> tuple[Any, Any]",
-      "exportado": true
-    },
-    {
-      "intencao": "Sincroniza Google Tasks e Calendar para o PostgreSQL; substitui o script Apps Script anterior e usa marcadores para sincronizações incrementais.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1892f08469a308a3d7d9331e51653919380f58ed91b6889c312b99a5ac184cba",
-      "id": "app/services/sync_google.py",
-      "tipo": "modulo",
-      "arquivo": "app/services/sync_google.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Padroniza o título com trim e casefold para comparar com os títulos das metas.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1892f08469a308a3d7d9331e51653919380f58ed91b6889c312b99a5ac184cba",
-      "id": "app/services/sync_google.py#normalizar_titulo",
-      "tipo": "funcao",
-      "arquivo": "app/services/sync_google.py",
-      "assinatura": "def normalizar_titulo(titulo: str) -> str",
-      "exportado": true
-    },
-    {
-      "intencao": "Converte uma tarefa do Google Tasks em linha de fact_itens_agenda, usando o prazo como data sem conversão de fuso e marcando concluídas.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1892f08469a308a3d7d9331e51653919380f58ed91b6889c312b99a5ac184cba",
-      "id": "app/services/sync_google.py#mapear_tarefa",
-      "tipo": "funcao",
-      "arquivo": "app/services/sync_google.py",
-      "assinatura": "def mapear_tarefa(tarefa: dict, lista_id: str) -> dict",
-      "exportado": true
-    },
-    {
-      "intencao": "Converte uma ocorrência do Google Calendar em linha de fact_itens_agenda, tratando eventos com horário e eventos de dia inteiro.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1892f08469a308a3d7d9331e51653919380f58ed91b6889c312b99a5ac184cba",
-      "id": "app/services/sync_google.py#mapear_evento",
-      "tipo": "funcao",
-      "arquivo": "app/services/sync_google.py",
-      "assinatura": "def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict",
-      "exportado": true
-    },
-    {
-      "intencao": "Sincroniza Tasks e Calendar numa única transação: carga inicial desde 1º de janeiro, depois incremental pelo marcador de cada fonte, gravando cancelados como 'cancelada' e nunca apagando.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1892f08469a308a3d7d9331e51653919380f58ed91b6889c312b99a5ac184cba",
-      "id": "app/services/sync_google.py#sincronizar",
-      "tipo": "funcao",
-      "arquivo": "app/services/sync_google.py",
-      "assinatura": "def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]",
-      "exportado": true
-    },
-    {
       "intencao": "Marca o pacote de views do app; não contém lógica.",
       "status": "implementado",
       "fase": null,
@@ -1150,7 +1006,7 @@
       "status": "implementado",
       "fase": "F05",
       "origem": "indexado",
-      "hash": "9035502c2e4a5799872f82b4a3befbc91668cd8d2f4ed64dd9cfd05a633bbe83",
+      "hash": "b209549be73a082d3c44458ad0ce5c8994206dd0c5b336be344717dfc2312460",
       "exportado": true
     },
     {
@@ -1162,7 +1018,7 @@
       "status": "implementado",
       "fase": "F05",
       "origem": "indexado",
-      "hash": "9035502c2e4a5799872f82b4a3befbc91668cd8d2f4ed64dd9cfd05a633bbe83",
+      "hash": "b209549be73a082d3c44458ad0ce5c8994206dd0c5b336be344717dfc2312460",
       "exportado": true
     },
     {
@@ -1174,7 +1030,7 @@
       "status": "implementado",
       "fase": "F05",
       "origem": "indexado",
-      "hash": "25af6b0ff146ace5d7951e2017d4f0674551ded9f10e27df0cf18a27de4bdd56",
+      "hash": "4ba9bd9aff67f61ec2748ae7957fd1986db06fe3a07b87714c796b0a7470d24e",
       "exportado": true
     },
     {
@@ -1186,7 +1042,7 @@
       "status": "implementado",
       "fase": "F10",
       "origem": "indexado",
-      "hash": "25af6b0ff146ace5d7951e2017d4f0674551ded9f10e27df0cf18a27de4bdd56",
+      "hash": "4ba9bd9aff67f61ec2748ae7957fd1986db06fe3a07b87714c796b0a7470d24e",
       "exportado": true
     },
     {
@@ -1267,10 +1123,10 @@
       "arquivo": "app/models/subcategoria.py",
       "assinatura": null,
       "intencao": "Model da subcategoria (área de vida) e leitura de dim_subcategorias.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a0bebb988997a0bb778fa8e4724ad88db475a72fa0f382f50c4dbb3d9e8948bc",
       "exportado": true
     },
     {
@@ -1279,10 +1135,10 @@
       "arquivo": "app/models/subcategoria.py",
       "assinatura": "class Subcategoria",
       "intencao": "Dataclass imutável de uma linha de dim_subcategorias (id, nome, area_vida).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a0bebb988997a0bb778fa8e4724ad88db475a72fa0f382f50c4dbb3d9e8948bc",
       "exportado": true
     },
     {
@@ -1291,10 +1147,10 @@
       "arquivo": "app/models/subcategoria.py",
       "assinatura": "def listar_subcategorias(conn) -> list[Subcategoria]",
       "intencao": "Lê todas as subcategorias ordenadas por id; só leitura.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a0bebb988997a0bb778fa8e4724ad88db475a72fa0f382f50c4dbb3d9e8948bc",
       "exportado": true
     },
     {
@@ -1303,10 +1159,10 @@
       "arquivo": "app/models/frequencia.py",
       "assinatura": null,
       "intencao": "Model da frequência de metas e leitura de dim_frequencias.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "f0502002df3709dc95a3109407779cf917328d9dcb8a2b209fcc1eabc7aa4a0c",
       "exportado": true
     },
     {
@@ -1315,10 +1171,10 @@
       "arquivo": "app/models/frequencia.py",
       "assinatura": "class Frequencia",
       "intencao": "Dataclass imutável de uma linha de dim_frequencias (id, nome, tipo DIARIO/SEMANAL/MENSAL).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "f0502002df3709dc95a3109407779cf917328d9dcb8a2b209fcc1eabc7aa4a0c",
       "exportado": true
     },
     {
@@ -1327,10 +1183,10 @@
       "arquivo": "app/models/frequencia.py",
       "assinatura": "def listar_frequencias(conn) -> list[Frequencia]",
       "intencao": "Lê o catálogo de frequências ordenado por id; só leitura.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "f0502002df3709dc95a3109407779cf917328d9dcb8a2b209fcc1eabc7aa4a0c",
       "exportado": true
     },
     {
@@ -1339,10 +1195,10 @@
       "arquivo": "app/models/calendario.py",
       "assinatura": null,
       "intencao": "Model do dia de calendário e leitura de dim_calendario.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b6b8ecf4a338f88ae6c78d61de70b6624ab6925b6bc2a2e42675ed4feb6edcc5",
       "exportado": true
     },
     {
@@ -1351,10 +1207,10 @@
       "arquivo": "app/models/calendario.py",
       "assinatura": "class DiaCalendario",
       "intencao": "Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b6b8ecf4a338f88ae6c78d61de70b6624ab6925b6bc2a2e42675ed4feb6edcc5",
       "exportado": true
     },
     {
@@ -1363,10 +1219,10 @@
       "arquivo": "app/models/calendario.py",
       "assinatura": "def listar_dias(conn, inicio: date, fim: date) -> list[DiaCalendario]",
       "intencao": "Lê os dias entre inicio e fim (inclusive) em ordem de data.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b6b8ecf4a338f88ae6c78d61de70b6624ab6925b6bc2a2e42675ed4feb6edcc5",
       "exportado": true
     },
     {
@@ -1375,10 +1231,10 @@
       "arquivo": "app/models/execucao.py",
       "assinatura": null,
       "intencao": "Model de execução (check-in) de meta e leitura de fact_execucoes.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a59b4fe5632ca12d6825be3d0138ae40ad063d923390e83f97f6178ca2efb491",
       "exportado": true
     },
     {
@@ -1387,10 +1243,10 @@
       "arquivo": "app/models/execucao.py",
       "assinatura": "class Execucao",
       "intencao": "Dataclass de um check-in (id, meta_id, data_conclusao, fonte_origem).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a59b4fe5632ca12d6825be3d0138ae40ad063d923390e83f97f6178ca2efb491",
       "exportado": true
     },
     {
@@ -1399,10 +1255,10 @@
       "arquivo": "app/models/execucao.py",
       "assinatura": "def listar_execucoes(conn, inicio: date, fim: date) -> list[Execucao]",
       "intencao": "Lê os check-ins entre duas datas (inclusive), ordenados por data e meta.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a59b4fe5632ca12d6825be3d0138ae40ad063d923390e83f97f6178ca2efb491",
       "exportado": true
     },
     {
@@ -1411,10 +1267,10 @@
       "arquivo": "app/models/execucao.py",
       "assinatura": "def contar_por_meta(conn, ano: int) -> dict[int, int]",
       "intencao": "Conta os check-ins do ano por meta_id, base do progresso da roda.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a59b4fe5632ca12d6825be3d0138ae40ad063d923390e83f97f6178ca2efb491",
       "exportado": true
     },
     {
@@ -1423,10 +1279,10 @@
       "arquivo": "app/models/meta.py",
       "assinatura": null,
       "intencao": "Model da meta e leitura/gravação de dim_metas.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a5534191df9f70018441b89fbeb2bb118ee2532e70ff4bd7f40ae8de14e114fa",
       "exportado": true
     },
     {
@@ -1435,10 +1291,10 @@
       "arquivo": "app/models/meta.py",
       "assinatura": "class Meta",
       "intencao": "Dataclass da meta (id, subcategoria_id, eixo_id, frequencia_id, titulo, total_dias_100, alvo_75_percent) com para_dict() conforme meta_entity.schema.json.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a5534191df9f70018441b89fbeb2bb118ee2532e70ff4bd7f40ae8de14e114fa",
       "exportado": true
     },
     {
@@ -1447,10 +1303,10 @@
       "arquivo": "app/models/meta.py",
       "assinatura": "def listar_metas(conn) -> list[Meta]",
       "intencao": "Lê todas as metas ordenadas por subcategoria e título.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a5534191df9f70018441b89fbeb2bb118ee2532e70ff4bd7f40ae8de14e114fa",
       "exportado": true
     },
     {
@@ -1459,10 +1315,10 @@
       "arquivo": "app/models/meta.py",
       "assinatura": "def salvar_meta(conn, meta: Meta) -> int",
       "intencao": "Insere (id None) ou atualiza a meta e devolve o id; não faz commit (quem chama controla a transação).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "a5534191df9f70018441b89fbeb2bb118ee2532e70ff4bd7f40ae8de14e114fa",
       "exportado": true
     },
     {
@@ -1471,22 +1327,22 @@
       "arquivo": "app/services/email_service.py",
       "assinatura": null,
       "intencao": "Substitui app/services/envio.py (rename): envio SMTP dos relatos e gravação da ata em diario_bordo; o caminho automático nunca grava ata.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
       "exportado": true
     },
     {
       "id": "app/services/email_service.py#enviar_email",
       "tipo": "funcao",
       "arquivo": "app/services/email_service.py",
-      "assinatura": "def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None",
+      "assinatura": "def enviar_email( config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL ) -> None",
       "intencao": "Mesmo comportamento de envio.enviar_email: HTML + texto por SMTP SSL; levanta exceção em falha.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
       "exportado": true
     },
     {
@@ -1495,10 +1351,10 @@
       "arquivo": "app/services/email_service.py",
       "assinatura": "def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]",
       "intencao": "Envia o relato sem tocar no banco (caminho automático).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
       "exportado": true
     },
     {
@@ -1507,22 +1363,22 @@
       "arquivo": "app/services/email_service.py",
       "assinatura": "def salvar_ata(conn, dia: date, html: str) -> None",
       "intencao": "Upsert da ata em diario_bordo por data, com dia do ano e semana ISO.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
       "exportado": true
     },
     {
       "id": "app/services/email_service.py#enviar_com_ata",
       "tipo": "funcao",
       "arquivo": "app/services/email_service.py",
-      "assinatura": "def enviar_com_ata(conn, config: Config, para: list[str], assunto: str, html: str, dia: date) -> tuple[bool, str]",
+      "assinatura": "def enviar_com_ata( conn, config: Config, para: list[str], assunto: str, html: str, dia: date ) -> tuple[bool, str]",
       "intencao": "Grava a ata e faz commit antes do SMTP.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4975a080ad81a9a8b990fe0b80c65bb7b0160e3445a4faceec0734d518a9bca8",
       "exportado": true
     },
     {
@@ -1531,10 +1387,10 @@
       "arquivo": "app/services/google_tasks_service.py",
       "assinatura": null,
       "intencao": "Une app/services/sync_google.py e google_api.py (rename): OAuth de app instalado e sync incremental de Google Tasks e Calendar para o PostgreSQL.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "daf5df426ea1f10cc8dc7392b4b33e0ffe3ad98decb8c14e4c456249a0a897e9",
       "exportado": true
     },
     {
@@ -1543,10 +1399,10 @@
       "arquivo": "app/services/google_tasks_service.py",
       "assinatura": "def obter_servicos(config: Config) -> tuple[Any, Any]",
       "intencao": "Carrega/renova o token OAuth e devolve os clientes Tasks v1 e Calendar v3 (libs Google importadas sob demanda).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "daf5df426ea1f10cc8dc7392b4b33e0ffe3ad98decb8c14e4c456249a0a897e9",
       "exportado": true
     },
     {
@@ -1555,10 +1411,10 @@
       "arquivo": "app/services/google_tasks_service.py",
       "assinatura": "def mapear_tarefa(tarefa: dict, lista_id: str) -> dict",
       "intencao": "Converte um Task (google_tasks.schema.json) em linha de fact_itens_agenda; prazo vira data sem fuso.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "daf5df426ea1f10cc8dc7392b4b33e0ffe3ad98decb8c14e4c456249a0a897e9",
       "exportado": true
     },
     {
@@ -1567,10 +1423,10 @@
       "arquivo": "app/services/google_tasks_service.py",
       "assinatura": "def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict",
       "intencao": "Converte uma ocorrência do Calendar em linha de fact_itens_agenda (horário ou dia inteiro).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "daf5df426ea1f10cc8dc7392b4b33e0ffe3ad98decb8c14e4c456249a0a897e9",
       "exportado": true
     },
     {
@@ -1579,10 +1435,10 @@
       "arquivo": "app/services/google_tasks_service.py",
       "assinatura": "def normalizar_titulo(titulo: str) -> str",
       "intencao": "Trim + casefold para casar títulos com metas.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "daf5df426ea1f10cc8dc7392b4b33e0ffe3ad98decb8c14e4c456249a0a897e9",
       "exportado": true
     },
     {
@@ -1591,10 +1447,10 @@
       "arquivo": "app/services/google_tasks_service.py",
       "assinatura": "def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]",
       "intencao": "Sync em uma transação: carga desde 1/jan e depois incremental por marcador; nunca apaga.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "daf5df426ea1f10cc8dc7392b4b33e0ffe3ad98decb8c14e4c456249a0a897e9",
       "exportado": true
     },
     {
@@ -1603,10 +1459,10 @@
       "arquivo": "app/services/calculo_logistico_service.py",
       "assinatura": null,
       "intencao": "Cálculo dos dias-alvo das metas migrado de scripts/python/calc_metas_2026.py, como função pura sobre DataFrames.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "5451d444b4227978850daf3bbab39723608236285c48090a14fcb3c4ada9415f",
       "exportado": true
     },
     {
@@ -1615,10 +1471,10 @@
       "arquivo": "app/services/calculo_logistico_service.py",
       "assinatura": "def calcular_dias_alvo(df_metas: pd.DataFrame, df_cal: pd.DataFrame, ano: int = 2026) -> pd.DataFrame",
       "intencao": "Devolve cópia de df_metas com total_dias_100 e alvo_75_percent, mesmo resultado de calculate_targets (caracterizado antes); não grava arquivo.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "5451d444b4227978850daf3bbab39723608236285c48090a14fcb3c4ada9415f",
       "exportado": true
     },
     {
@@ -1627,10 +1483,10 @@
       "arquivo": "app/services/notion_import_service.py",
       "assinatura": null,
       "intencao": "Importação de metas a partir do CSV (lógica migrada de scripts/daily_ops/seed_from_csv.py).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "121a3225381c200e4a6b21e8a6c189a3644a3166fd527c9f82d12ff4afe612cf",
       "exportado": true
     },
     {
@@ -1639,10 +1495,10 @@
       "arquivo": "app/services/notion_import_service.py",
       "assinatura": "def ler_csv_metas(caminho_csv: str | Path) -> list[dict]",
       "intencao": "Lê o CSV de metas (UTF-8) em lista de dicts conforme notion_import.schema.json.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "121a3225381c200e4a6b21e8a6c189a3644a3166fd527c9f82d12ff4afe612cf",
       "exportado": true
     },
     {
@@ -1651,10 +1507,10 @@
       "arquivo": "app/services/notion_import_service.py",
       "assinatura": "def importar_metas(conn, linhas: list[dict]) -> int",
       "intencao": "Resolve/cria a subcategoria de cada área e insere as metas numa transação (commit no fim, rollback e relança em erro); devolve nº de metas.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F09",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "121a3225381c200e4a6b21e8a6c189a3644a3166fd527c9f82d12ff4afe612cf",
       "exportado": true
     },
     {
@@ -1938,7 +1794,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "00acf042db879a028a02a1236378bd596be912b160b246bc2dc65e0f66701246",
+      "hash": "87a3d0dc12cffa9b6f6470a0fbea823b753ff1422023d9df04f42202fab2f27b",
       "id": "tests/unit/controllers/test_relatos_cli.py",
       "tipo": "modulo",
       "arquivo": "tests/unit/controllers/test_relatos_cli.py",
@@ -2010,54 +1866,6 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "9c15330655a0dcfaecb57815260588b27f98133cfba2698f1c76cd557f5af01a",
-      "id": "tests/unit/services/test_envio.py",
-      "tipo": "modulo",
-      "arquivo": "tests/unit/services/test_envio.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": null,
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "0d438db5d9d739f2564361a6d0e75ae22f3458a03660f58a98ced7097274865e",
-      "id": "tests/unit/services/test_google_api.py",
-      "tipo": "modulo",
-      "arquivo": "tests/unit/services/test_google_api.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": null,
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1b9ed101ddb4b7f1a725fee80531c33e101278adbbfafc885a4293e89339a723",
-      "id": "tests/unit/services/test_sync_google.py",
-      "tipo": "modulo",
-      "arquivo": "tests/unit/services/test_sync_google.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": null,
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "ba79a46f7f4471f0f76f2fce78f77ed8522ff6700130611f1555c5a00b45acd6",
-      "id": "tests/unit/services/test_sync_mapeamento.py",
-      "tipo": "modulo",
-      "arquivo": "tests/unit/services/test_sync_mapeamento.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": null,
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
       "hash": "51df19324c518e832b0cfae8bebd172d8214fba0ab5ae32ee3e7af3a88fb0c07",
       "id": "tests/unit/views/test_email_relato.py",
       "tipo": "modulo",
@@ -2106,7 +1914,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "hash": "e3bc5f7f0842232d0eecb1211cf8ec136dca6c47941e538277e19acb1cad677d",
       "id": "tests/contract/test_contrato_google_tasks.py",
       "tipo": "modulo",
       "arquivo": "tests/contract/test_contrato_google_tasks.py",
@@ -2118,7 +1926,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "hash": "e3bc5f7f0842232d0eecb1211cf8ec136dca6c47941e538277e19acb1cad677d",
       "id": "tests/contract/test_contrato_google_tasks.py#test_check_schema_dos_tres_schemas",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_google_tasks.py",
@@ -2130,7 +1938,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "hash": "e3bc5f7f0842232d0eecb1211cf8ec136dca6c47941e538277e19acb1cad677d",
       "id": "tests/contract/test_contrato_google_tasks.py#test_exemplos_validam_no_schema",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_google_tasks.py",
@@ -2142,7 +1950,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "hash": "e3bc5f7f0842232d0eecb1211cf8ec136dca6c47941e538277e19acb1cad677d",
       "id": "tests/contract/test_contrato_google_tasks.py#test_mapear_tarefa_respeita_contrato",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_google_tasks.py",
@@ -2154,7 +1962,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "hash": "e3bc5f7f0842232d0eecb1211cf8ec136dca6c47941e538277e19acb1cad677d",
       "id": "tests/contract/test_contrato_google_tasks.py#test_tarefa_sem_id_rejeitada",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_google_tasks.py",
@@ -2166,7 +1974,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
       "id": "tests/contract/test_contrato_meta_entity.py",
       "tipo": "modulo",
       "arquivo": "tests/contract/test_contrato_meta_entity.py",
@@ -2178,7 +1986,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
       "id": "tests/contract/test_contrato_meta_entity.py#test_insert_do_seed_valida_no_schema",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_meta_entity.py",
@@ -2190,7 +1998,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
       "id": "tests/contract/test_contrato_meta_entity.py#test_meta_valida_aceita",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_meta_entity.py",
@@ -2202,7 +2010,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
       "id": "tests/contract/test_contrato_meta_entity.py#test_alvo_negativo_rejeitado",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_meta_entity.py",
@@ -2214,7 +2022,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
       "id": "tests/contract/test_contrato_meta_entity.py#test_campo_extra_rejeitado",
       "tipo": "funcao",
       "arquivo": "tests/contract/test_contrato_meta_entity.py",
@@ -2363,6 +2171,534 @@
       "tipo": "funcao",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
       "assinatura": "def test_documentacao_lista_ordem_ddl_seeds_e_views(doc)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "3c918db1b473f622a679fdde07172b5dcc89fc540ab5c5ceab6210dd97a71aca",
+      "id": "tests/unit/models/test_frequencia.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_frequencia.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "5f22d7d84c7d78fc6115db28f13f36cdff1e4ad87111b69aac949ab30ca91b32",
+      "id": "tests/unit/models/test_subcategoria.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_subcategoria.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "4dec29a947fbce2dc4b88d14b1bb7a64694fff22181c9a0356b63c4a518083b4",
+      "id": "tests/unit/models/test_calendario.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_calendario.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "608aa02a4911371c9f55a1a4d9b307d56ea695ffdc417e28e8dc5a7858eea681",
+      "id": "tests/unit/models/test_execucao.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_execucao.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_meta_para_dict_sem_id_valida_no_schema",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_meta_para_dict_sem_id_valida_no_schema(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_meta_para_dict_com_id_e_eixo_valida_no_schema",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_meta_para_dict_com_id_e_eixo_valida_no_schema(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0ce297207bcb82a9ac1b9dcfa38c0000db2b0a4d72ee736f98e6206f5903a5a0",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_meta_para_dict_com_titulo_vazio_e_rejeitado_pelo_schema",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_meta_para_dict_com_titulo_vazio_e_rejeitado_pelo_schema(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_meta_para_dict_devolve_todos_os_campos",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_meta_para_dict_devolve_todos_os_campos()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_meta_e_imutavel",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_meta_e_imutavel()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_listar_metas_faz_select_ordenado_e_fecha_cursor",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_listar_metas_faz_select_ordenado_e_fecha_cursor()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_listar_metas_devolve_dataclasses",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_listar_metas_devolve_dataclasses()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_listar_metas_vazio",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_listar_metas_vazio()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_salvar_meta_sem_id_faz_insert_returning_id_sem_commit",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_salvar_meta_sem_id_faz_insert_returning_id_sem_commit()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "79cc21d393bbb8fe2b1671aff5edcf9262472cdb58fa99e2052411d4b62dfefa",
+      "id": "tests/unit/models/test_meta.py#test_salvar_meta_com_id_faz_update_e_devolve_o_mesmo_id",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_meta.py",
+      "assinatura": "def test_salvar_meta_com_id_faz_update_e_devolve_o_mesmo_id()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "abcecd026ebcd0539bbcc697354bdf37f81e0ae674b9a0152387d4d3190795d5",
+      "id": "tests/unit/services/test_email_service.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_email_service.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9270dab3c95e16a0c27ee749ea071f3e0e59bc210c2b368064269c1cf7996c76",
+      "id": "tests/unit/services/test_google_tasks_mapeamento.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_google_tasks_mapeamento.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "687ee198579464fbdd8e85fefb2904a1d3c8095dcc74e32b14e4586f81f94782",
+      "id": "tests/unit/services/test_google_tasks_oauth.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_google_tasks_oauth.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9ce6f2c5b4d58e231675aefaf5a6af5cfeaba1772c794acf5623607ad4f748ba",
+      "id": "tests/unit/services/test_google_tasks_service.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_google_tasks_service.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_colunas_originais_preservadas_e_novas_adicionadas",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_colunas_originais_preservadas_e_novas_adicionadas(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_diaria_conta_todos_os_dias_de_2026",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_diaria_conta_todos_os_dias_de_2026(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_todo_dia_no_detalhe_conta_todos_os_dias_de_2026",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_todo_dia_no_detalhe_conta_todos_os_dias_de_2026(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_semanal_com_dias_em_ingles",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_semanal_com_dias_em_ingles(_saida): # monday=1, wednesday=3 -> 2 ocorrências de cada em 14 dias",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_semanal_com_dias_em_portugues",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_semanal_com_dias_em_portugues(_saida): # segunda=1, sexta=5",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_domingo_mapeia_para_zero",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_domingo_mapeia_para_zero(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_dois_semanal_sem_dias_retorna_104",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_dois_semanal_sem_dias_retorna_104(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_mensal_retorna_12",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_mensal_retorna_12(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_sem_regra_retorna_zero",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_sem_regra_retorna_zero(_saida)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondado",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_alvo_75_percent_arredondado(_saida): # 104*0.75=78; 12*0.75=9; 4*0.75=3; 2*0.75=1.5 -> 2; 14*0.75=10.5 -> 10 (round half to even)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondamento_bancario",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_alvo_75_percent_arredondamento_bancario(tmp_path, monkeypatch): # 6 dias -> 4.5 -> 4 (pandas round: metade para par)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_mapa_de_dias_e_zero_based_com_domingo_zero_sem_correcao",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_mapa_de_dias_e_zero_based_com_domingo_zero_sem_correcao(tmp_path, monkeypatch): # Documenta: o script assume dia_semana 0 = domingo. Se o calendário usar # 0 = segunda (convenção weekday() do",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_dias_citados_tem_prioridade_sobre_fallback",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_dias_citados_tem_prioridade_sobre_fallback(tmp_path, monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ef5ccdd0d3c432aa2f1f53cfc779cdb45166d9f3b8f0e867dcfcae5df5484b9b",
+      "id": "tests/unit/scripts/test_calc_metas_2026.py#test_apenas_ano_2026_e_considerado",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/scripts/test_calc_metas_2026.py",
+      "assinatura": "def test_apenas_ano_2026_e_considerado(tmp_path, monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6023483b3dec327178c0a797fff001ce9d1441e12afc4aa04bb1ec1642b73f06",
+      "id": "tests/unit/services/test_calculo_logistico_service.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_calculo_logistico_service.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6023483b3dec327178c0a797fff001ce9d1441e12afc4aa04bb1ec1642b73f06",
+      "id": "tests/unit/services/test_calculo_logistico_service.py#test_adiciona_colunas_e_valores",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_calculo_logistico_service.py",
+      "assinatura": "def test_adiciona_colunas_e_valores()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6023483b3dec327178c0a797fff001ce9d1441e12afc4aa04bb1ec1642b73f06",
+      "id": "tests/unit/services/test_calculo_logistico_service.py#test_nao_altera_entrada",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_calculo_logistico_service.py",
+      "assinatura": "def test_nao_altera_entrada()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6023483b3dec327178c0a797fff001ce9d1441e12afc4aa04bb1ec1642b73f06",
+      "id": "tests/unit/services/test_calculo_logistico_service.py#test_nao_grava_arquivo",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_calculo_logistico_service.py",
+      "assinatura": "def test_nao_grava_arquivo(tmp_path, monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6023483b3dec327178c0a797fff001ce9d1441e12afc4aa04bb1ec1642b73f06",
+      "id": "tests/unit/services/test_calculo_logistico_service.py#test_ano_parametrizavel",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_calculo_logistico_service.py",
+      "assinatura": "def test_ano_parametrizavel()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6023483b3dec327178c0a797fff001ce9d1441e12afc4aa04bb1ec1642b73f06",
+      "id": "tests/unit/services/test_calculo_logistico_service.py#test_metas_vazias",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_calculo_logistico_service.py",
+      "assinatura": "def test_metas_vazias()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "52def893e6e34e977df55ace155da59372f5a67891251f96a0d06465d01015e3",
+      "id": "tests/unit/services/test_notion_import_service.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_notion_import_service.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "52def893e6e34e977df55ace155da59372f5a67891251f96a0d06465d01015e3",
+      "id": "tests/unit/services/test_notion_import_service.py#test_ler_csv_metas_devolve_dicts",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_notion_import_service.py",
+      "assinatura": "def test_ler_csv_metas_devolve_dicts(tmp_path)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "52def893e6e34e977df55ace155da59372f5a67891251f96a0d06465d01015e3",
+      "id": "tests/unit/services/test_notion_import_service.py#test_importar_metas_insere_e_cria_subcategoria",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_notion_import_service.py",
+      "assinatura": "def test_importar_metas_insere_e_cria_subcategoria(tmp_path)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "52def893e6e34e977df55ace155da59372f5a67891251f96a0d06465d01015e3",
+      "id": "tests/unit/services/test_notion_import_service.py#test_importar_metas_rollback_e_relanca",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/services/test_notion_import_service.py",
+      "assinatura": "def test_importar_metas_rollback_e_relanca(tmp_path)",
       "exportado": true
     }
   ],
@@ -2634,13 +2970,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/services/sync_google.py#sincronizar",
-      "para": "entidade:itens-agenda",
-      "tipo": "escreve",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/models/gravacao.py#ler_marcador",
       "para": "entidade:sync-google-estado",
       "tipo": "le",
@@ -2658,34 +2987,6 @@
       "de": "app/views/email/relato.py#montar_relato",
       "para": "contrato:email-relato-periodico",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/envio.py#enviar_relato",
-      "para": "contrato:email-relato-periodico",
-      "tipo": "depende",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_api.py#obter_servicos",
-      "para": "contrato:api-google",
-      "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/sync_google.py#sincronizar",
-      "para": "contrato:api-google",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/envio.py#salvar_ata",
-      "para": "entidade:diario-bordo",
-      "tipo": "escreve",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2739,20 +3040,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/models/subcategoria.py#Subcategoria",
-      "para": "app/models/subcategoria.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/subcategoria.py#listar_subcategorias",
-      "para": "app/models/subcategoria.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/models/subcategoria.py#listar_subcategorias",
       "para": "entidade:dim-subcategorias",
       "tipo": "le",
@@ -2760,37 +3047,9 @@
       "origem": "planejado"
     },
     {
-      "de": "app/models/frequencia.py#Frequencia",
-      "para": "app/models/frequencia.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/frequencia.py#listar_frequencias",
-      "para": "app/models/frequencia.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/models/frequencia.py#listar_frequencias",
       "para": "entidade:dim-frequencias",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/calendario.py#DiaCalendario",
-      "para": "app/models/calendario.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/calendario.py#listar_dias",
-      "para": "app/models/calendario.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2809,30 +3068,9 @@
       "origem": "planejado"
     },
     {
-      "de": "app/models/execucao.py#Execucao",
-      "para": "app/models/execucao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/execucao.py#listar_execucoes",
-      "para": "app/models/execucao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/models/execucao.py#listar_execucoes",
       "para": "entidade:fact-execucoes",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/execucao.py#contar_por_meta",
-      "para": "app/models/execucao.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2852,13 +3090,6 @@
     },
     {
       "de": "app/models/meta.py#Meta",
-      "para": "app/models/meta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/meta.py#Meta",
       "para": "contrato:schema-meta-entity",
       "tipo": "implementa",
       "melhor_esforco": false,
@@ -2873,13 +3104,6 @@
     },
     {
       "de": "app/models/meta.py#listar_metas",
-      "para": "app/models/meta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/meta.py#listar_metas",
       "para": "entidade:dim-metas",
       "tipo": "le",
       "melhor_esforco": false,
@@ -2887,43 +3111,8 @@
     },
     {
       "de": "app/models/meta.py#salvar_meta",
-      "para": "app/models/meta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/meta.py#salvar_meta",
       "para": "entidade:dim-metas",
       "tipo": "escreve",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/email_service.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/email_service.py",
-      "para": "app/models/datas.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/email_service.py#enviar_email",
-      "para": "app/services/email_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/email_service.py#enviar_relato",
-      "para": "app/services/email_service.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2943,13 +3132,6 @@
     },
     {
       "de": "app/services/email_service.py#salvar_ata",
-      "para": "app/services/email_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/email_service.py#salvar_ata",
       "para": "entidade:diario-bordo",
       "tipo": "escreve",
       "melhor_esforco": false,
@@ -2964,22 +3146,8 @@
     },
     {
       "de": "app/services/email_service.py#enviar_com_ata",
-      "para": "app/services/email_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/email_service.py#enviar_com_ata",
       "para": "regra:salvar-antes-de-enviar",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_tasks_service.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2992,22 +3160,8 @@
     },
     {
       "de": "app/services/google_tasks_service.py#obter_servicos",
-      "para": "app/services/google_tasks_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_tasks_service.py#obter_servicos",
       "para": "contrato:api-google",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_tasks_service.py#mapear_tarefa",
-      "para": "app/services/google_tasks_service.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3034,29 +3188,8 @@
     },
     {
       "de": "app/services/google_tasks_service.py#mapear_evento",
-      "para": "app/services/google_tasks_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_tasks_service.py#mapear_evento",
       "para": "regra:data-local-itens",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_tasks_service.py#normalizar_titulo",
-      "para": "app/services/google_tasks_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/google_tasks_service.py#sincronizar",
-      "para": "app/services/google_tasks_service.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3078,13 +3211,6 @@
       "de": "app/services/google_tasks_service.py#sincronizar",
       "para": "regra:checkin-meta-por-titulo",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
-      "para": "app/services/calculo_logistico_service.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3118,13 +3244,6 @@
     },
     {
       "de": "app/services/notion_import_service.py#ler_csv_metas",
-      "para": "app/services/notion_import_service.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/notion_import_service.py#ler_csv_metas",
       "para": "contrato:schema-notion-import",
       "tipo": "le",
       "melhor_esforco": false,
@@ -3134,13 +3253,6 @@
       "de": "app/services/notion_import_service.py#ler_csv_metas",
       "para": "contrato:csv-metas-12-areas",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/services/notion_import_service.py#importar_metas",
-      "para": "app/services/notion_import_service.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3664,42 +3776,35 @@
     },
     {
       "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/envio.py",
+      "para": "app/services/email_service.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
       "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/envio.py#enviar_relato",
+      "para": "app/services/email_service.py#enviar_relato",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
       "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/google_api.py",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
       "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/google_api.py#obter_servicos",
+      "para": "app/services/google_tasks_service.py#obter_servicos",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
       "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/sync_google.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/sync_google.py#sincronizar",
+      "para": "app/services/google_tasks_service.py#sincronizar",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
@@ -3736,6 +3841,20 @@
       "de": "app/models/banco.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/calendario.py#DiaCalendario",
+      "para": "app/models/calendario.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/calendario.py#listar_dias",
+      "para": "app/models/calendario.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
@@ -3796,6 +3915,41 @@
       "origem": "indexado"
     },
     {
+      "de": "app/models/execucao.py#Execucao",
+      "para": "app/models/execucao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/execucao.py#contar_por_meta",
+      "para": "app/models/execucao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/execucao.py#listar_execucoes",
+      "para": "app/models/execucao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/frequencia.py#Frequencia",
+      "para": "app/models/frequencia.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/frequencia.py#listar_frequencias",
+      "para": "app/models/frequencia.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "app/models/gravacao.py#gravar_marcador",
       "para": "app/models/gravacao.py",
       "tipo": "pertence",
@@ -3819,6 +3973,27 @@
     {
       "de": "app/models/gravacao.py#upsert_itens",
       "para": "app/models/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/meta.py#Meta",
+      "para": "app/models/meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/meta.py#listar_metas",
+      "para": "app/models/meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/meta.py#salvar_meta",
+      "para": "app/models/meta.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
@@ -3859,114 +4034,142 @@
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py#enviar_com_ata",
-      "para": "app/services/envio.py",
+      "de": "app/models/subcategoria.py#Subcategoria",
+      "para": "app/models/subcategoria.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py#enviar_email",
-      "para": "app/services/envio.py",
+      "de": "app/models/subcategoria.py#listar_subcategorias",
+      "para": "app/models/subcategoria.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py#enviar_relato",
-      "para": "app/services/envio.py",
+      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "para": "app/services/calculo_logistico_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py#salvar_ata",
-      "para": "app/services/envio.py",
+      "de": "app/services/email_service.py#enviar_com_ata",
+      "para": "app/services/email_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py",
+      "de": "app/services/email_service.py#enviar_email",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_relato",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/email_service.py#salvar_ata",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/email_service.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py",
+      "de": "app/services/email_service.py",
       "para": "app/models/datas.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py",
+      "de": "app/services/email_service.py",
       "para": "app/models/datas.py#dia_do_ano",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "app/services/envio.py",
+      "de": "app/services/email_service.py",
       "para": "app/models/datas.py#semana_iso",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "app/services/google_api.py#obter_servicos",
-      "para": "app/services/google_api.py",
+      "de": "app/services/google_tasks_service.py#mapear_evento",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/google_api.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py#mapear_evento",
-      "para": "app/services/sync_google.py",
+      "de": "app/services/google_tasks_service.py#mapear_tarefa",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/sync_google.py#mapear_tarefa",
-      "para": "app/services/sync_google.py",
+      "de": "app/services/google_tasks_service.py#normalizar_titulo",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/sync_google.py#normalizar_titulo",
-      "para": "app/services/sync_google.py",
+      "de": "app/services/google_tasks_service.py#obter_servicos",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/sync_google.py#sincronizar",
-      "para": "app/services/sync_google.py",
+      "de": "app/services/google_tasks_service.py#sincronizar",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/sync_google.py",
+      "de": "app/services/google_tasks_service.py",
       "para": "app/models/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "app/services/sync_google.py",
+      "de": "app/services/google_tasks_service.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#importar_metas",
+      "para": "app/services/notion_import_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#ler_csv_metas",
+      "para": "app/services/notion_import_service.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
@@ -4119,21 +4322,21 @@
     },
     {
       "de": "app/views/janela_relato.py",
-      "para": "app/services/envio.py",
+      "para": "app/services/email_service.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
       "de": "app/views/janela_relato.py",
-      "para": "app/services/envio.py#enviar_com_ata",
+      "para": "app/services/email_service.py#enviar_com_ata",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
       "de": "app/views/janela_relato.py",
-      "para": "app/services/envio.py#enviar_email",
+      "para": "app/services/email_service.py#enviar_email",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
@@ -4199,6 +4402,20 @@
       "para": "scripts/python/calc_metas_2026.py",
       "tipo": "pertence",
       "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py",
+      "para": "app/services/calculo_logistico_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py",
+      "para": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "tipo": "chama",
+      "melhor_esforco": true,
       "origem": "indexado"
     },
     {
@@ -4273,14 +4490,14 @@
     },
     {
       "de": "tests/contract/test_contrato_google_tasks.py",
-      "para": "app/services/sync_google.py",
+      "para": "app/services/google_tasks_service.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
       "de": "tests/contract/test_contrato_google_tasks.py",
-      "para": "app/services/sync_google.py#mapear_tarefa",
+      "para": "app/services/google_tasks_service.py#mapear_tarefa",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
@@ -4307,10 +4524,45 @@
       "origem": "indexado"
     },
     {
+      "de": "tests/contract/test_contrato_meta_entity.py#test_meta_para_dict_com_id_e_eixo_valida_no_schema",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py#test_meta_para_dict_com_titulo_vazio_e_rejeitado_pelo_schema",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py#test_meta_para_dict_sem_id_valida_no_schema",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "tests/contract/test_contrato_meta_entity.py#test_meta_valida_aceita",
       "para": "tests/contract/test_contrato_meta_entity.py",
       "tipo": "pertence",
       "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py",
+      "para": "app/models/meta.py#Meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
       "origem": "indexado"
     },
     {
@@ -4419,6 +4671,34 @@
       "origem": "indexado"
     },
     {
+      "de": "tests/unit/models/test_calendario.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_calendario.py",
+      "para": "app/models/calendario.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_calendario.py",
+      "para": "app/models/calendario.py#DiaCalendario",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_calendario.py",
+      "para": "app/models/calendario.py#listar_dias",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
       "de": "tests/unit/models/test_consulta.py",
       "para": "app/models/consulta.py",
       "tipo": "importa",
@@ -4451,6 +4731,62 @@
       "para": "app/models/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_execucao.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_execucao.py",
+      "para": "app/models/execucao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_execucao.py",
+      "para": "app/models/execucao.py#Execucao",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_execucao.py",
+      "para": "app/models/execucao.py#contar_por_meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_execucao.py",
+      "para": "app/models/execucao.py#listar_execucoes",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_frequencia.py",
+      "para": "app/models/frequencia.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_frequencia.py",
+      "para": "app/models/frequencia.py#Frequencia",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_frequencia.py",
+      "para": "app/models/frequencia.py#listar_frequencias",
+      "tipo": "chama",
+      "melhor_esforco": true,
       "origem": "indexado"
     },
     {
@@ -4489,6 +4825,83 @@
       "origem": "indexado"
     },
     {
+      "de": "tests/unit/models/test_meta.py#test_listar_metas_devolve_dataclasses",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py#test_listar_metas_faz_select_ordenado_e_fecha_cursor",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py#test_listar_metas_vazio",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py#test_meta_e_imutavel",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py#test_meta_para_dict_devolve_todos_os_campos",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py#test_salvar_meta_com_id_faz_update_e_devolve_o_mesmo_id",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py#test_salvar_meta_sem_id_faz_insert_returning_id_sem_commit",
+      "para": "tests/unit/models/test_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py",
+      "para": "app/models/meta.py#Meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py",
+      "para": "app/models/meta.py#listar_metas",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_meta.py",
+      "para": "app/models/meta.py#salvar_meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
       "de": "tests/unit/models/test_periodo.py",
       "para": "app/models/__init__.py",
       "tipo": "importa",
@@ -4517,134 +4930,344 @@
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
+      "de": "tests/unit/models/test_subcategoria.py",
+      "para": "app/models/subcategoria.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_subcategoria.py",
+      "para": "app/models/subcategoria.py#Subcategoria",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_subcategoria.py",
+      "para": "app/models/subcategoria.py#listar_subcategorias",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondado",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondamento_bancario",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_apenas_ano_2026_e_considerado",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_colunas_originais_preservadas_e_novas_adicionadas",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_diaria_conta_todos_os_dias_de_2026",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_dias_citados_tem_prioridade_sobre_fallback",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_dois_semanal_sem_dias_retorna_104",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_domingo_mapeia_para_zero",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_mapa_de_dias_e_zero_based_com_domingo_zero_sem_correcao",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_mensal_retorna_12",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_sem_regra_retorna_zero",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_semanal_com_dias_em_ingles",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_semanal_com_dias_em_portugues",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/scripts/test_calc_metas_2026.py#test_todo_dia_no_detalhe_conta_todos_os_dias_de_2026",
+      "para": "tests/unit/scripts/test_calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py#test_adiciona_colunas_e_valores",
+      "para": "tests/unit/services/test_calculo_logistico_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py#test_ano_parametrizavel",
+      "para": "tests/unit/services/test_calculo_logistico_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py#test_metas_vazias",
+      "para": "tests/unit/services/test_calculo_logistico_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py#test_nao_altera_entrada",
+      "para": "tests/unit/services/test_calculo_logistico_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py#test_nao_grava_arquivo",
+      "para": "tests/unit/services/test_calculo_logistico_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py",
+      "para": "app/services/calculo_logistico_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_calculo_logistico_service.py",
+      "para": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_email_service.py",
       "para": "app/services/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
+      "de": "tests/unit/services/test_email_service.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
+      "de": "tests/unit/services/test_email_service.py",
       "para": "app/config/configuracao.py#carregar_config",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
-      "para": "app/services/envio.py",
+      "de": "tests/unit/services/test_email_service.py",
+      "para": "app/services/email_service.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_com_ata",
+      "de": "tests/unit/services/test_email_service.py",
+      "para": "app/services/email_service.py#enviar_com_ata",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_email",
+      "de": "tests/unit/services/test_email_service.py",
+      "para": "app/services/email_service.py#enviar_email",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_relato",
+      "de": "tests/unit/services/test_email_service.py",
+      "para": "app/services/email_service.py#enviar_relato",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_envio.py",
-      "para": "app/services/envio.py#salvar_ata",
+      "de": "tests/unit/services/test_email_service.py",
+      "para": "app/services/email_service.py#salvar_ata",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_google_api.py",
+      "de": "tests/unit/services/test_google_tasks_mapeamento.py",
       "para": "app/services/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_google_api.py",
+      "de": "tests/unit/services/test_google_tasks_mapeamento.py",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_tasks_mapeamento.py",
+      "para": "app/services/google_tasks_service.py#mapear_evento",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_tasks_mapeamento.py",
+      "para": "app/services/google_tasks_service.py#mapear_tarefa",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_tasks_mapeamento.py",
+      "para": "app/services/google_tasks_service.py#normalizar_titulo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_tasks_oauth.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_tasks_oauth.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_google_api.py",
+      "de": "tests/unit/services/test_google_tasks_oauth.py",
       "para": "app/config/configuracao.py#carregar_config",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_sync_google.py",
+      "de": "tests/unit/services/test_google_tasks_service.py",
       "para": "app/models/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_sync_google.py",
+      "de": "tests/unit/services/test_google_tasks_service.py",
       "para": "app/services/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_sync_google.py",
+      "de": "tests/unit/services/test_google_tasks_service.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_sync_mapeamento.py",
-      "para": "app/services/__init__.py",
+      "de": "tests/unit/services/test_notion_import_service.py#test_importar_metas_insere_e_cria_subcategoria",
+      "para": "tests/unit/services/test_notion_import_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_notion_import_service.py#test_importar_metas_rollback_e_relanca",
+      "para": "tests/unit/services/test_notion_import_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_notion_import_service.py#test_ler_csv_metas_devolve_dicts",
+      "para": "tests/unit/services/test_notion_import_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_notion_import_service.py",
+      "para": "app/services/notion_import_service.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/unit/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#mapear_evento",
+      "de": "tests/unit/services/test_notion_import_service.py",
+      "para": "app/services/notion_import_service.py#importar_metas",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/unit/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#mapear_tarefa",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/unit/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#normalizar_titulo",
+      "de": "tests/unit/services/test_notion_import_service.py",
+      "para": "app/services/notion_import_service.py#ler_csv_metas",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"

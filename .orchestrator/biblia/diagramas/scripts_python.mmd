@@ -1,6 +1,7 @@
 flowchart LR
   n_app_models_datas_py["app/models/datas.py"]
   n_app_models_datas_py_semana_iso["app/models/datas.py#35;semana_iso"]
+  n_app_services_calculo_logistico_service_py["app/services/calculo_logistico_service.py"]
   n_app_services_calculo_logistico_service_py_calcular_dias_alvo["app/services/calculo_logistico_service.py#35;calcular_dias_alvo"]
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
   n_app_views_janela_relato_py_abrir_janela["app/views/janela_relato.py#35;abrir_janela"]
@@ -37,6 +38,8 @@ flowchart LR
   n_scripts_python_agenda_email_py -->|importa| n_app_views_janela_relato_py
   n_scripts_python_agenda_email_py -.->|chama| n_app_views_janela_relato_py_abrir_janela
   n_scripts_python_calc_metas_2026_py_calculate_targets -->|pertence| n_scripts_python_calc_metas_2026_py
+  n_scripts_python_calc_metas_2026_py -->|importa| n_app_services_calculo_logistico_service_py
+  n_scripts_python_calc_metas_2026_py -.->|chama| n_app_services_calculo_logistico_service_py_calcular_dias_alvo
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|pertence| n_scripts_python_generate_calendar_py
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|pertence| n_scripts_python_gerar_data_padrao_py
   n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py

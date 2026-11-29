@@ -30,16 +30,11 @@ flowchart LR
   n_app_models_periodo_py["app/models/periodo.py"]
   n_app_models_periodo_py_periodo["app/models/periodo.py#35;periodo"]
   n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
+  n_app_services_email_service_py["app/services/email_service.py"]
   n_app_services_email_service_py_enviar_relato["app/services/email_service.py#35;enviar_relato"]
-  n_app_services_envio_py["app/services/envio.py"]
-  n_app_services_envio_py_enviar_relato["app/services/envio.py#35;enviar_relato"]
-  n_app_services_google_api_py["app/services/google_api.py"]
-  n_app_services_google_api_py_obter_servicos["app/services/google_api.py#35;obter_servicos"]
   n_app_services_google_tasks_service_py["app/services/google_tasks_service.py"]
   n_app_services_google_tasks_service_py_obter_servicos["app/services/google_tasks_service.py#35;obter_servicos"]
   n_app_services_google_tasks_service_py_sincronizar["app/services/google_tasks_service.py#35;sincronizar"]
-  n_app_services_sync_google_py["app/services/sync_google.py"]
-  n_app_services_sync_google_py_sincronizar["app/services/sync_google.py#35;sincronizar"]
   n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
   n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
@@ -105,12 +100,11 @@ flowchart LR
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_periodo_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_periodo
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_referencia_padrao
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_envio_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_envio_py_enviar_relato
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_api_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_api_py_obter_servicos
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_sync_google_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_sync_google_py_sincronizar
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_email_service_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_email_service_py_enviar_relato
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_tasks_service_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_tasks_service_py_obter_servicos
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_tasks_service_py_sincronizar
   n_app_controllers_relatos_cli_py -->|importa| n_app_views_email_relato_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_assunto_relato
   n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_montar_relato
