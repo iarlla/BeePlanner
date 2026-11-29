@@ -156,8 +156,12 @@
       "biblia_vazia": false
     },
     "F16": {
-      "status": "aprovada",
-      "nivel": "padrao"
+      "status": "concluida",
+      "branch": "orq/F16",
+      "base": "main",
+      "base_sha": "59cf38c79c7daf6d2c7cf8996ddbc8d7a345190b",
+      "nivel": "padrao",
+      "biblia_vazia": false
     }
   },
   "tarefas": {
@@ -624,57 +628,57 @@
       "untracked_antes": []
     },
     "F16/T01": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T02": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T03": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T04": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T05": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T06": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T07": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F16/T08": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

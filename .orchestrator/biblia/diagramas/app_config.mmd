@@ -24,8 +24,11 @@ flowchart LR
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_config_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_config_configuracao_py_Config -->|pertence| n_app_config_configuracao_py
   n_app_config_configuracao_py_carregar_config -->|pertence| n_app_config_configuracao_py
+  n_app_controllers_metas_cli_py -->|importa| n_app_config_configuracao_py
+  n_app_controllers_metas_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
   n_app_controllers_relatos_cli_py -->|importa| n_app_config_configuracao_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
   n_app_main_py -->|importa| n_app_config_configuracao_py
@@ -48,5 +51,3 @@ flowchart LR
   n_tests_unit_test_main_py -.->|chama| n_app_config_configuracao_py_Config
   n_tests_unit_views_test_janela_relato_py -->|importa| n_app_config_configuracao_py
   n_tests_unit_views_test_janela_relato_py -.->|chama| n_app_config_configuracao_py_Config
-  n_app_controllers_metas_cli_py -->|importa| n_app_config_configuracao_py
-  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_config_configuracao_py_carregar_config

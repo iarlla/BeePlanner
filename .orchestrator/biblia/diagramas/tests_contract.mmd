@@ -1,4 +1,6 @@
 flowchart LR
+  n_app_controllers_metas_cli_py["app/controllers/metas_cli.py"]
+  n_app_controllers_metas_cli_py_importar_csv["app/controllers/metas_cli.py#35;importar_csv"]
   n_app_models_meta_py["app/models/meta.py"]
   n_app_models_meta_py_Meta["app/models/meta.py#35;Meta"]
   n_app_services_google_tasks_service_py["app/services/google_tasks_service.py"]
@@ -40,6 +42,8 @@ flowchart LR
   n_tests_contract_test_contrato_meta_entity_py_test_meta_para_dict_com_titulo_vazio_e_rejeitado_pelo_schema -->|pertence| n_tests_contract_test_contrato_meta_entity_py
   n_tests_contract_test_contrato_meta_entity_py_test_meta_para_dict_sem_id_valida_no_schema -->|pertence| n_tests_contract_test_contrato_meta_entity_py
   n_tests_contract_test_contrato_meta_entity_py_test_meta_valida_aceita -->|pertence| n_tests_contract_test_contrato_meta_entity_py
+  n_tests_contract_test_contrato_meta_entity_py -->|importa| n_app_controllers_metas_cli_py
+  n_tests_contract_test_contrato_meta_entity_py -.->|chama| n_app_controllers_metas_cli_py_importar_csv
   n_tests_contract_test_contrato_meta_entity_py -->|importa| n_app_models_meta_py
   n_tests_contract_test_contrato_meta_entity_py -.->|chama| n_app_models_meta_py_Meta
   n_tests_contract_test_contrato_notion_import_py_test_linha_com_frequencia_zero_rejeitada -->|pertence| n_tests_contract_test_contrato_notion_import_py

@@ -72,8 +72,6 @@ flowchart LR
   n_regra_dml_em_transacao["regra:dml-em-transacao"]
   n_regra_semana_iso["regra:semana-iso"]
   n_regra_um_checkin_por_meta_dia["regra:um-checkin-por-meta-dia"]
-  n_scripts_python_gerar_data_padrao_py["scripts/python/gerar_data_padrao.py"]
-  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual["scripts/python/gerar_data_padrao.py#35;formatar_data_hora_atual"]
   n_tests_contract_test_contrato_meta_entity_py["tests/contract/test_contrato_meta_entity.py"]
   n_tests_unit_controllers_test_calendario_controller_py["tests/unit/controllers/test_calendario_controller.py"]
   n_tests_unit_controllers_test_dashboard_controller_py["tests/unit/controllers/test_dashboard_controller.py"]
@@ -123,6 +121,10 @@ flowchart LR
   n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_de_para_eixos
   n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_dml_em_transacao
   n_app_models_de_para_py_aplicar_de_para -->|escreve| n_entidade_dim_metas
+  n_app_models_datas_py_formatar_data_padrao -->|chama| n_app_models_datas_py_semana_iso
+  n_app_models_datas_py_formatar_data_padrao -->|chama| n_app_models_datas_py_dia_do_ano
+  n_app_models_datas_py_formatar_data_padrao -->|implementa| n_regra_semana_iso
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_models_banco_py_conectar
   n_app_controllers_calendario_controller_py -->|importa| n_app_models_calendario_py
   n_app_controllers_calendario_controller_py -.->|chama| n_app_models_calendario_py_listar_dias
   n_app_controllers_calendario_controller_py -->|importa| n_app_models_consulta_py
@@ -142,6 +144,8 @@ flowchart LR
   n_app_controllers_meta_controller_py -.->|chama| n_app_models_meta_py_salvar_meta
   n_app_controllers_meta_controller_py -->|importa| n_app_models_subcategoria_py
   n_app_controllers_meta_controller_py -.->|chama| n_app_models_subcategoria_py_listar_subcategorias
+  n_app_controllers_metas_cli_py -->|importa| n_app_models_banco_py
+  n_app_controllers_metas_cli_py -.->|chama| n_app_models_banco_py_conectar
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_banco_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_banco_py_conectar
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_consulta_py
@@ -161,6 +165,7 @@ flowchart LR
   n_app_models_consulta_py_buscar_itens -->|pertence| n_app_models_consulta_py
   n_app_models_datas_py_dia_do_ano -->|pertence| n_app_models_datas_py
   n_app_models_datas_py_dia_semana_iso -->|pertence| n_app_models_datas_py
+  n_app_models_datas_py_formatar_data_padrao -->|pertence| n_app_models_datas_py
   n_app_models_datas_py_rotulo_semana -->|pertence| n_app_models_datas_py
   n_app_models_datas_py_semana_iso -->|pertence| n_app_models_datas_py
   n_app_models_datas_py_semanas_no_ano -->|pertence| n_app_models_datas_py
@@ -202,8 +207,6 @@ flowchart LR
   n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_referencia_padrao
   n_app_views_metas_metas_view_py -->|importa| n_app_models_meta_py
   n_app_views_metas_metas_view_py -.->|chama| n_app_models_meta_py_Meta
-  n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py
-  n_scripts_python_gerar_data_padrao_py -.->|chama| n_app_models_datas_py_semana_iso
   n_tests_contract_test_contrato_meta_entity_py -->|importa| n_app_models_meta_py
   n_tests_contract_test_contrato_meta_entity_py -.->|chama| n_app_models_meta_py_Meta
   n_tests_unit_controllers_test_calendario_controller_py -->|importa| n_app_models_calendario_py
@@ -229,6 +232,8 @@ flowchart LR
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
   n_tests_unit_models_test_datas_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_datas_py -->|importa| n_app_models_datas_py
+  n_tests_unit_models_test_datas_py -.->|chama| n_app_models_datas_py_formatar_data_padrao
   n_tests_unit_models_test_de_para_py -->|importa| n_app_models_de_para_py
   n_tests_unit_models_test_de_para_py -.->|chama| n_app_models_de_para_py_aplicar_de_para
   n_tests_unit_models_test_execucao_py -->|importa| n_app_models___init___py
@@ -260,10 +265,3 @@ flowchart LR
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
   n_tests_unit_views_test_metas_view_py -->|importa| n_app_models_meta_py
   n_tests_unit_views_test_metas_view_py -.->|chama| n_app_models_meta_py_Meta
-  n_app_models_datas_py_formatar_data_padrao -->|pertence| n_app_models_datas_py
-  n_app_models_datas_py_formatar_data_padrao -->|chama| n_app_models_datas_py_semana_iso
-  n_app_models_datas_py_formatar_data_padrao -->|chama| n_app_models_datas_py_dia_do_ano
-  n_app_models_datas_py_formatar_data_padrao -->|implementa| n_regra_semana_iso
-  n_app_models_datas_py_formatar_data_padrao -->|depende| n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual
-  n_app_controllers_metas_cli_py -->|importa| n_app_models_banco_py
-  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_models_banco_py_conectar

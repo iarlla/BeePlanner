@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 302 (planejado: 27, implementado: 275, validado: 0) · módulos: 23
+Nós: 304 (planejado: 22, implementado: 282, validado: 0) · módulos: 20
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 41 nós (planejado 22, implementado 19) · modulos/Conceitos.md
@@ -20,19 +20,19 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/config/configuracao.py` — Lê o .env dos relatos (banco, SMTP, destinatários, fuso, agendas Google e caminho do token OAuth) e monta a configuração … (implementado)
 - `app/config/configuracao.py#Config` — Guarda as configurações imutáveis do app: credenciais do banco e do e-mail, destinatários, fuso do relato, agendas do Google e … (implementado)
 - `app/config/configuracao.py#carregar_config` — Monta a Config a partir de um mapa informado ou, se nenhum for dado, do .env da raiz somado às … (implementado)
-## app/controllers — 15 nós (planejado 4, implementado 11) · modulos/app_controllers.md
-- `app/controllers/metas_cli.py` — Linha de comando das metas (python -m app.controllers.metas_cli): calcula os dias-alvo a partir dos CSVs e importa o CSV de … (planejado)
-- `app/controllers/metas_cli.py#calcular_metas` — Lê os CSVs de metas e de calendário, delega a calcular_dias_alvo e grava o resultado em caminho_saida (sem nome fixo); … (planejado)
-- `app/controllers/metas_cli.py#importar_csv` — Lê o CSV com ler_csv_metas e grava com importar_metas (transação com rollback e relança); sem conn, abre via carregar_config + … (planejado)
-- `app/controllers/metas_cli.py#main` — Interpreta contrato:cli-metas (subcomandos calcular e importar com argparse), chama calcular_metas ou importar_csv e devolve 0, ou != 0 com mensagem … (planejado)
+## app/controllers — 15 nós (implementado 15) · modulos/app_controllers.md
 - `app/controllers/__init__.py` — Marca o pacote de controllers; ainda sem lógica. (implementado)
+- `app/controllers/calendario_controller.py` — Controller do calendário: dias do mês com itens da agenda e check-ins. (implementado)
+- `app/controllers/calendario_controller.py#CalendarioController` — mes(ano, mes) devolve os dias do mês (dim_calendario) com itens de fact_itens_agenda e check-ins de cada dia. (implementado)
+- `app/controllers/dashboard_controller.py` — Controller do dashboard: progresso anual por eixo para a roda da vida. (implementado)
+- `app/controllers/dashboard_controller.py#DashboardController` — resumo(ano) devolve 3 a 12 eixos com percentual = check-ins / alvo_75_percent (limitado a 100) e totais do ano. (implementado)
 - +10 nós
-## app/models — 41 nós (planejado 1, implementado 40) · modulos/app_models.md
-- `app/models/datas.py#formatar_data_padrao` — Função pura que formata um momento como 'Dia 001, Semana 01, quinta-feira, 01 de janeiro de 2026, 08:30:00', com nomes … (planejado)
+## app/models — 41 nós (implementado 41) · modulos/app_models.md
 - `app/models/__init__.py` — Marca o pacote de models do app; não contém lógica. (implementado)
 - `app/models/banco.py` — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar. (implementado)
 - `app/models/banco.py#conectar` — Abre a conexão com o PostgreSQL usando as credenciais DB_* da Config, para ser reaproveitada nas leituras e gravações. (implementado)
 - `app/models/calendario.py` — Model do dia de calendário e leitura de dim_calendario. (implementado)
+- `app/models/calendario.py#DiaCalendario` — Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto). (implementado)
 - +36 nós
 ## app/services — 17 nós (implementado 17) · modulos/app_services.md
 - `app/services/__init__.py` — Marca o pacote de serviços do app; não contém lógica. (implementado)
@@ -69,16 +69,6 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/views/metas/metas_view.py#construir_metas` — Monta a lista de metas agrupada por eixo com cartões, formulário de edição e ação de De-Para. (implementado)
 ## prototypes/view — 1 nó (implementado 1) · modulos/prototypes_view.md
 - `prototypes/view/beeplanner.js` — JS compartilhado pelas páginas do protótipo (índice, dashboard, metas, tarefas e roda da vida), incluindo a data do cabeçalho em … (implementado)
-## scripts/daily_ops — 2 nós (implementado 2) · modulos/scripts_daily_ops.md
-- `scripts/daily_ops/seed_from_csv.py` — Script de carga que lê metas_12_areas.csv e popula o banco SQLite local do MVP com a configuração mestre da roda … (implementado)
-- `scripts/daily_ops/seed_from_csv.py#rodar_seed` — Wrapper de compatibilidade: abre a conexão (se não dada) e delega a ler_csv_metas + importar_metas. (implementado)
-## scripts/python — 10 nós (implementado 10) · modulos/scripts_python.md
-- `scripts/python/Gerador_de_Calendário.py` — Módulo que gera a dimensão de calendário do ano e calcula a quantidade de dias-alvo de cada meta a partir … (implementado)
-- `scripts/python/Gerador_de_Calendário.py#calculate_goal_target` — Calcula quantos dias uma meta deve ser cumprida no ano: metas diárias contam todos os dias do calendário, e metas … (implementado)
-- `scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension` — Gera um DataFrame com um registro por dia entre dois anos, com ano, mês, dia da semana (0 = segunda) … (implementado)
-- `scripts/python/agenda_email.py` — Atalho que abre a view Flet de relato (abrir_janela); sem lógica própria. (implementado)
-- `scripts/python/calc_metas_2026.py` — Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e … (implementado)
-- +5 nós
 ## tests/contract — 22 nós (implementado 22) · modulos/tests_contract.md
 - `tests/contract/conftest.py` (implementado)
 - `tests/contract/conftest.py#schemas_validos` (implementado)
@@ -95,13 +85,13 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - +1 nós
 ## tests/unit/config — 1 nó (implementado 1) · modulos/tests_unit_config.md
 - `tests/unit/config/test_configuracao.py` (implementado)
-## tests/unit/controllers — 21 nós (implementado 21) · modulos/tests_unit_controllers.md
+## tests/unit/controllers — 49 nós (implementado 49) · modulos/tests_unit_controllers.md
 - `tests/unit/controllers/test_calendario_controller.py` (implementado)
 - `tests/unit/controllers/test_calendario_controller.py#test_mes_agrupa_itens_e_checkins_por_dia` (implementado)
 - `tests/unit/controllers/test_calendario_controller.py#test_mes_fecha_conexao_em_erro` (implementado)
 - `tests/unit/controllers/test_dashboard_controller.py` (implementado)
 - `tests/unit/controllers/test_dashboard_controller.py#test_modulos_nao_importam_flet` (implementado)
-- +16 nós
+- +44 nós
 ## tests/unit/database — 11 nós (implementado 11) · modulos/tests_unit_database.md
 - `tests/unit/database/test_ddl_estrutura.py` (implementado)
 - `tests/unit/database/test_ddl_estrutura.py#test_ddl_contem_exatamente_os_10_arquivos_na_ordem` (implementado)
@@ -109,20 +99,13 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `tests/unit/database/test_ddl_estrutura.py#test_documentacao_lista_views_em_ordem_de_dependencia` (implementado)
 - `tests/unit/database/test_ddl_estrutura.py#test_schemas_antigos_nao_existem` (implementado)
 - +6 nós
-## tests/unit/models — 22 nós (implementado 22) · modulos/tests_unit_models.md
+## tests/unit/models — 25 nós (implementado 25) · modulos/tests_unit_models.md
 - `tests/unit/models/test_calendario.py` (implementado)
 - `tests/unit/models/test_consulta.py` (implementado)
 - `tests/unit/models/test_datas.py` (implementado)
-- `tests/unit/models/test_de_para.py` (implementado)
-- `tests/unit/models/test_de_para.py#test_destino_inexistente_levanta_value_error_antes_de_alterar` (implementado)
-- +17 nós
-## tests/unit/scripts — 16 nós (implementado 16) · modulos/tests_unit_scripts.md
-- `tests/unit/scripts/test_calc_metas_2026.py` (implementado)
-- `tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondado` (implementado)
-- `tests/unit/scripts/test_calc_metas_2026.py#test_alvo_75_percent_arredondamento_bancario` (implementado)
-- `tests/unit/scripts/test_calc_metas_2026.py#test_apenas_ano_2026_e_considerado` (implementado)
-- `tests/unit/scripts/test_calc_metas_2026.py#test_colunas_originais_preservadas_e_novas_adicionadas` (implementado)
-- +11 nós
+- `tests/unit/models/test_datas.py#test_formatar_data_padrao_data_fixa_completa` (implementado)
+- `tests/unit/models/test_datas.py#test_formatar_data_padrao_dia_do_ano_bissexto` (implementado)
+- +20 nós
 ## tests/unit/services — 14 nós (implementado 14) · modulos/tests_unit_services.md
 - `tests/unit/services/test_calculo_logistico_service.py` (implementado)
 - `tests/unit/services/test_calculo_logistico_service.py#test_adiciona_colunas_e_valores` (implementado)
@@ -130,10 +113,10 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `tests/unit/services/test_calculo_logistico_service.py#test_metas_vazias` (implementado)
 - `tests/unit/services/test_calculo_logistico_service.py#test_nao_altera_entrada` (implementado)
 - +9 nós
-## tests/unit/views — 32 nós (implementado 32) · modulos/tests_unit_views.md
+## tests/unit/views — 31 nós (implementado 31) · modulos/tests_unit_views.md
 - `tests/unit/views/test_dashboard_view.py` (implementado)
 - `tests/unit/views/test_dashboard_view.py#test_botao_sync_chama_controller_e_mostra_mensagem` (implementado)
 - `tests/unit/views/test_dashboard_view.py#test_monta_roda_com_valores_do_controller` (implementado)
 - `tests/unit/views/test_dashboard_view.py#test_mostra_totais_e_cartoes_por_eixo` (implementado)
 - `tests/unit/views/test_dashboard_view.py#test_roda_invalida_mostra_aviso_sem_canvas` (implementado)
-- +27 nós
+- +26 nós
