@@ -1,0 +1,33 @@
+flowchart LR
+  n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
+  n_app_controllers___init___py["app/controllers/__init__.py"]
+  n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
+  n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
+  n_app_models_banco_py_conectar["app/models/banco.py#35;conectar"]
+  n_app_models_consulta_py_buscar_ata["app/models/consulta.py#35;buscar_ata"]
+  n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_periodo_py_periodo["app/models/periodo.py#35;periodo"]
+  n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
+  n_app_services_envio_py_enviar_relato["app/services/envio.py#35;enviar_relato"]
+  n_app_services_google_api_py_obter_servicos["app/services/google_api.py#35;obter_servicos"]
+  n_app_services_sync_google_py_sincronizar["app/services/sync_google.py#35;sincronizar"]
+  n_app_views_email_relato_py_assunto_relato["app/views/email/relato.py#35;assunto_relato"]
+  n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
+  n_contrato_cli_relatos["contrato:cli-relatos"]
+  n_regra_automatico_nao_grava_ata["regra:automatico-nao-grava-ata"]
+  n_regra_sync_antes_do_relato["regra:sync-antes-do-relato"]
+  n_app_controllers_relatos_cli_py_main -->|pertence| n_app_controllers_relatos_cli_py
+  n_app_controllers_relatos_cli_py_main -->|implementa| n_contrato_cli_relatos
+  n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_sync_antes_do_relato
+  n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_automatico_nao_grava_ata
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_config_configuracao_py_carregar_config
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_banco_py_conectar
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_periodo
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_referencia_padrao
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_ata
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_api_py_obter_servicos
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_sync_google_py_sincronizar
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_montar_relato
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_assunto_relato
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_envio_py_enviar_relato

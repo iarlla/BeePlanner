@@ -3,7 +3,7 @@
 33 nós (planejado 15, implementado 18)
 
 - `contrato:api-google` (contrato, planejado) — APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via OAuth de app instalado.
-- `contrato:cli-relatos` (contrato, planejado) — python -m relatos --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m relatos sync. --simular gera HTML sem enviar; erro → saída != 0.
+- `contrato:cli-relatos` (contrato, planejado) — python -m app.controllers.relatos_cli --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m app.controllers.relatos_cli sync. Roda a partir da raiz. --simular gera HTML sem enviar; erro → saída != 0.
 - `contrato:csv-dim-calendario` (contrato, implementado) — CSV dim_calendario.csv gerado por generate_calendar: data, ano, mês, dia da semana ISO (segunda=1 ... domingo=7), fim de semana, bissexto.
 - `contrato:csv-metas-12-areas` (contrato, implementado) — CSV metas_12_areas.csv consumido pelo seed: area, titulo, frequencia_id, total_dias_100, alvo_75_percent.
 - `contrato:csv-metas-notion` (contrato, implementado) — CSV exportado do Notion (data/raw/notion_metas_export.csv): colunas Meta, Categoria, Frequência (ex.: '2 Semanal'), Roda da vida, Status, Week/day/month etc.

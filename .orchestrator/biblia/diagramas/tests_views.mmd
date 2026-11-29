@@ -1,0 +1,18 @@
+flowchart LR
+  n_app_models_consulta_py["app/models/consulta.py"]
+  n_app_models_consulta_py_Item["app/models/consulta.py#35;Item"]
+  n_app_views_email_relato_py["app/views/email/relato.py"]
+  n_app_views_email_relato_py_agrupar_itens["app/views/email/relato.py#35;agrupar_itens"]
+  n_app_views_email_relato_py_assunto_relato["app/views/email/relato.py#35;assunto_relato"]
+  n_app_views_email_relato_py_blocos_rotina["app/views/email/relato.py#35;blocos_rotina"]
+  n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
+  n_app_views_email_relato_py_resumo_status["app/views/email/relato.py#35;resumo_status"]
+  n_tests_views_test_email_relato_py["tests/views/test_email_relato.py"]
+  n_tests_views_test_email_relato_py -->|importa| n_app_models_consulta_py
+  n_tests_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
+  n_tests_views_test_email_relato_py -->|importa| n_app_views_email_relato_py
+  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_agrupar_itens
+  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_assunto_relato
+  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_blocos_rotina
+  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
+  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_resumo_status

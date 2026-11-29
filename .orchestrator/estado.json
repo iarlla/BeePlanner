@@ -28,7 +28,7 @@
       "biblia_vazia": false
     },
     "F04": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F04",
       "base": "main",
       "base_sha": "b6296c15e8a6cc4d7ca74731bcb0e5d0a8bb4007",
@@ -112,7 +112,7 @@
       "status": "bloqueada",
       "tentativas": 2,
       "modelo": null,
-      "motivo": "pedido_de_mudanca",
+      "motivo": "pedido fechado: Resolvido na F02b: módulo renomeado para relatos/configuracao.py; mesclado.",
       "untracked_antes": []
     },
     "F02/T03": {
@@ -196,7 +196,7 @@
       "status": "bloqueada",
       "tentativas": 2,
       "modelo": null,
-      "motivo": "pedido_de_mudanca",
+      "motivo": "pedido fechado: Resolvido na F01c: testes nomeados _test_*; periodo.py mesclado.",
       "untracked_antes": []
     },
     "F01c/T01": {
@@ -232,12 +232,14 @@
     {
       "fase": "F01b",
       "tarefa": "T01",
-      "texto": "tests/relatos/test_periodo.py precisa de funções de teste, e o `checar` acusa cada `test_*` como \"simbolo_fora\" (exportado fora de nos_alvo e da bíblia). O projeto usa a convenção `_test_*` (pytest.ini: python_functions = test_* _test_*, como em test_datas.py), mas o classificador de permissões bloqueou a escrita com esse padrão por considerá-lo um drible do checker. Pedido: incluir os testes de test_periodo.py nos nós-alvo da tarefa, ou fazer o `checar` ignorar funções de teste, ou o usuário aprovar explicitamente a convenção `_test_*`."
+      "texto": "tests/relatos/test_periodo.py precisa de funções de teste, e o `checar` acusa cada `test_*` como \"simbolo_fora\" (exportado fora de nos_alvo e da bíblia). O projeto usa a convenção `_test_*` (pytest.ini: python_functions = test_* _test_*, como em test_datas.py), mas o classificador de permissões bloqueou a escrita com esse padrão por considerá-lo um drible do checker. Pedido: incluir os testes de test_periodo.py nos nós-alvo da tarefa, ou fazer o `checar` ignorar funções de teste, ou o usuário aprovar explicitamente a convenção `_test_*`.",
+      "fechado": "Resolvido na F01c: testes nomeados _test_*; periodo.py mesclado."
     },
     {
       "fase": "F02",
       "tarefa": "T02",
-      "texto": "O nó-alvo scripts/python/relatos/config.py é ignorado pela regra `config.py` na linha 17 do .gitignore (confirmado com git check-ignore -v), por isso nunca entra no commit. Correção: incluir .gitignore nos arquivos permitidos da tarefa, para acrescentar `!scripts/python/relatos/config.py`, ou renomear o módulo (ex.: ajustes.py) nos nós-alvo. Observação: há uma cópia ignorada de scripts/python/relatos/config.py no disco, da tentativa 1, que o descarte não removeu."
+      "texto": "O nó-alvo scripts/python/relatos/config.py é ignorado pela regra `config.py` na linha 17 do .gitignore (confirmado com git check-ignore -v), por isso nunca entra no commit. Correção: incluir .gitignore nos arquivos permitidos da tarefa, para acrescentar `!scripts/python/relatos/config.py`, ou renomear o módulo (ex.: ajustes.py) nos nós-alvo. Observação: há uma cópia ignorada de scripts/python/relatos/config.py no disco, da tentativa 1, que o descarte não removeu.",
+      "fechado": "Resolvido na F02b: módulo renomeado para relatos/configuracao.py; mesclado."
     }
   ]
 }

@@ -5,20 +5,19 @@
  "tarefas": [
   {
    "id": "T01",
-   "titulo": "CLI python -m relatos",
+   "titulo": "CLI python -m app.controllers.relatos_cli",
    "tipo_tarefa": "implementar",
    "nos_alvo": [
-    "scripts/python/relatos/cli.py",
-    "scripts/python/relatos/cli.py#main",
-    "scripts/python/relatos/__main__.py"
+    "app/controllers/relatos_cli.py",
+    "app/controllers/relatos_cli.py#main"
    ],
    "arquivos_permitidos": [
-    "scripts/python/relatos/cli.py",
-    "scripts/python/relatos/__main__.py",
-    "tests/relatos/test_cli.py"
+    "app/controllers/relatos_cli.py",
+    "tests/controllers/test_relatos_cli.py"
    ],
    "criterios_aceite": [
-    "Config e carregar_config vêm de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore)",
+    "Config e carregar_config vêm de app.config.configuracao; imports a partir da raiz (from app.models..., app.services..., app.views.email.relato)",
+    "Executável por `python -m app.controllers.relatos_cli` a partir da raiz (bloco if __name__ == '__main__' com sys.exit(main()))",
     "Aceita --periodo diario|semanal|mensal|anual, --data, --para, --simular, --sem-sync e o subcomando sync",
     "Sem --data usa referencia_padrao; sync roda antes do relato salvo --sem-sync",
     "--simular imprime/grava o HTML sem enviar; nunca chama salvar_ata nem abre Tkinter",
@@ -33,20 +32,21 @@
    "titulo": "Janela Tkinter e atalho agenda_email",
    "tipo_tarefa": "implementar",
    "nos_alvo": [
-    "scripts/python/relatos/janela.py",
-    "scripts/python/relatos/janela.py#abrir_janela",
+    "app/views/janela_relato.py",
+    "app/views/janela_relato.py#abrir_janela",
     "scripts/python/agenda_email.py"
    ],
    "arquivos_permitidos": [
-    "scripts/python/relatos/janela.py",
+    "app/views/janela_relato.py",
     "scripts/python/agenda_email.py"
    ],
    "criterios_aceite": [
-    "Config e carregar_config vêm de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore)",
+    "Config e carregar_config vêm de app.config.configuracao; imports a partir da raiz (from app.services.envio, app.views.email.relato...)",
     "Janela permite escolher tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML e envia",
     "Relato diário pela janela usa enviar_com_ata (ata gravada antes do envio); demais usam enviar_email",
-    "Importar janela.py não abre janela; agenda_email.py só importa e chama abrir_janela sob __main__, sem SMTP/SQL próprios",
-    "`pytest -q` continua passando"
+    "Importar app.views.janela_relato não abre janela; agenda_email.py só importa e chama abrir_janela sob __main__, sem SMTP/SQL próprios",
+    "`python scripts/python/agenda_email.py` funciona a partir da raiz (garante a raiz do repositório no sys.path antes de importar app)",
+    "`venv/bin/python -m pytest -q` na raiz continua passando"
    ],
    "depende_de": [
     "T01"
@@ -63,9 +63,10 @@
     "scripts/apps_script/google_tasks_sync.gs"
    ],
    "criterios_aceite": [
-    "README documenta 1a autorização OAuth, python -m relatos sync e exemplos de cron e do Agendador de Tarefas (diário à noite, semanal domingo à noite, mensal dia 1º, anual 1º/jan)",
-    "Comandos rodam a partir de scripts/python (ou com PYTHONPATH) e funcionam igual no Linux e no Windows",
-    "google_tasks_sync.gs ganha cabeçalho OBSOLETO apontando para relatos/sync_google.py"
+    "README documenta 1a autorização OAuth, `python -m app.controllers.relatos_cli sync` e exemplos de cron e do Agendador de Tarefas (diário à noite, semanal domingo à noite, mensal dia 1º, anual 1º/jan) com `python -m app.controllers.relatos_cli --periodo ...`",
+    "Comandos rodam a partir da raiz do repositório (cron com `cd <raiz> && venv/bin/python -m app.controllers.relatos_cli ...`; no Windows, 'Iniciar em' = raiz) e funcionam igual no Linux e no Windows",
+    "google_tasks_sync.gs ganha cabeçalho OBSOLETO apontando para app/services/sync_google.py",
+    "Nenhuma menção restante a `python -m relatos` ou scripts/python/relatos/ no README"
    ],
    "depende_de": [],
    "risco": "baixo"
