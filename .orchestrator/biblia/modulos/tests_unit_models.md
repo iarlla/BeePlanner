@@ -1,10 +1,16 @@
 # Módulo tests/unit/models
 
-16 nós (implementado 16)
+22 nós (implementado 22)
 
 - `tests/unit/models/test_calendario.py` (modulo, implementado)
 - `tests/unit/models/test_consulta.py` (modulo, implementado)
 - `tests/unit/models/test_datas.py` (modulo, implementado)
+- `tests/unit/models/test_de_para.py` (modulo, implementado)
+- `tests/unit/models/test_de_para.py#test_destino_inexistente_levanta_value_error_antes_de_alterar` (funcao, implementado) · `def test_destino_inexistente_levanta_value_error_antes_de_alterar()`
+- `tests/unit/models/test_de_para.py#test_erro_faz_rollback_e_relanca` (funcao, implementado) · `def test_erro_faz_rollback_e_relanca()`
+- `tests/unit/models/test_de_para.py#test_mapa_vazio_levanta_value_error_sem_tocar` (funcao, implementado) · `def test_mapa_vazio_levanta_value_error_sem_tocar()`
+- `tests/unit/models/test_de_para.py#test_nunca_delete` (funcao, implementado) · `def test_nunca_delete()`
+- `tests/unit/models/test_de_para.py#test_sucesso_um_update_por_par_e_commit` (funcao, implementado) · `def test_sucesso_um_update_por_par_e_commit()`
 - `tests/unit/models/test_execucao.py` (modulo, implementado)
 - `tests/unit/models/test_frequencia.py` (modulo, implementado)
 - `tests/unit/models/test_gravacao.py` (modulo, implementado)

@@ -1,0 +1,18 @@
+flowchart LR
+  n_app___init___py["app/__init__.py"]
+  n_app_config_configuracao_py["app/config/configuracao.py"]
+  n_app_config_configuracao_py_Config["app/config/configuracao.py#35;Config"]
+  n_tests_unit_test_main_py["tests/unit/test_main.py"]
+  n_tests_unit_test_main_py_test_executar_chama_ft_app["tests/unit/test_main.py#35;test_executar_chama_ft_app"]
+  n_tests_unit_test_main_py_test_main_configura_pagina_e_adiciona_dashboard["tests/unit/test_main.py#35;test_main_configura_pagina_e_adiciona_dashboard"]
+  n_tests_unit_test_main_py_test_modulo_tem_guarda_main["tests/unit/test_main.py#35;test_modulo_tem_guarda_main"]
+  n_tests_unit_test_main_py_test_navegacao_troca_view["tests/unit/test_main.py#35;test_navegacao_troca_view"]
+  n_tests_unit_test_main_py_test_view_com_erro_mostra_mensagem["tests/unit/test_main.py#35;test_view_com_erro_mostra_mensagem"]
+  n_tests_unit_test_main_py_test_executar_chama_ft_app -->|pertence| n_tests_unit_test_main_py
+  n_tests_unit_test_main_py_test_main_configura_pagina_e_adiciona_dashboard -->|pertence| n_tests_unit_test_main_py
+  n_tests_unit_test_main_py_test_modulo_tem_guarda_main -->|pertence| n_tests_unit_test_main_py
+  n_tests_unit_test_main_py_test_navegacao_troca_view -->|pertence| n_tests_unit_test_main_py
+  n_tests_unit_test_main_py_test_view_com_erro_mostra_mensagem -->|pertence| n_tests_unit_test_main_py
+  n_tests_unit_test_main_py -->|importa| n_app___init___py
+  n_tests_unit_test_main_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_test_main_py -.->|chama| n_app_config_configuracao_py_Config

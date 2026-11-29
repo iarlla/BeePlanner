@@ -7,6 +7,8 @@ flowchart LR
   n_app_models_consulta_py_Item["app/models/consulta.py#35;Item"]
   n_app_models_consulta_py_buscar_ata["app/models/consulta.py#35;buscar_ata"]
   n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_de_para_py["app/models/de_para.py"]
+  n_app_models_de_para_py_aplicar_de_para["app/models/de_para.py#35;aplicar_de_para"]
   n_app_models_execucao_py["app/models/execucao.py"]
   n_app_models_execucao_py_Execucao["app/models/execucao.py#35;Execucao"]
   n_app_models_execucao_py_contar_por_meta["app/models/execucao.py#35;contar_por_meta"]
@@ -32,6 +34,12 @@ flowchart LR
   n_tests_unit_models_test_calendario_py["tests/unit/models/test_calendario.py"]
   n_tests_unit_models_test_consulta_py["tests/unit/models/test_consulta.py"]
   n_tests_unit_models_test_datas_py["tests/unit/models/test_datas.py"]
+  n_tests_unit_models_test_de_para_py["tests/unit/models/test_de_para.py"]
+  n_tests_unit_models_test_de_para_py_test_destino_inexistente_levanta_value_error_antes_de_alterar["tests/unit/models/test_de_para.py#35;test_destino_inexistente_levanta_value_error_antes_de_alterar"]
+  n_tests_unit_models_test_de_para_py_test_erro_faz_rollback_e_relanca["tests/unit/models/test_de_para.py#35;test_erro_faz_rollback_e_relanca"]
+  n_tests_unit_models_test_de_para_py_test_mapa_vazio_levanta_value_error_sem_tocar["tests/unit/models/test_de_para.py#35;test_mapa_vazio_levanta_value_error_sem_tocar"]
+  n_tests_unit_models_test_de_para_py_test_nunca_delete["tests/unit/models/test_de_para.py#35;test_nunca_delete"]
+  n_tests_unit_models_test_de_para_py_test_sucesso_um_update_por_par_e_commit["tests/unit/models/test_de_para.py#35;test_sucesso_um_update_por_par_e_commit"]
   n_tests_unit_models_test_execucao_py["tests/unit/models/test_execucao.py"]
   n_tests_unit_models_test_frequencia_py["tests/unit/models/test_frequencia.py"]
   n_tests_unit_models_test_gravacao_py["tests/unit/models/test_gravacao.py"]
@@ -54,6 +62,13 @@ flowchart LR
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
   n_tests_unit_models_test_datas_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_de_para_py_test_destino_inexistente_levanta_value_error_antes_de_alterar -->|pertence| n_tests_unit_models_test_de_para_py
+  n_tests_unit_models_test_de_para_py_test_erro_faz_rollback_e_relanca -->|pertence| n_tests_unit_models_test_de_para_py
+  n_tests_unit_models_test_de_para_py_test_mapa_vazio_levanta_value_error_sem_tocar -->|pertence| n_tests_unit_models_test_de_para_py
+  n_tests_unit_models_test_de_para_py_test_nunca_delete -->|pertence| n_tests_unit_models_test_de_para_py
+  n_tests_unit_models_test_de_para_py_test_sucesso_um_update_por_par_e_commit -->|pertence| n_tests_unit_models_test_de_para_py
+  n_tests_unit_models_test_de_para_py -->|importa| n_app_models_de_para_py
+  n_tests_unit_models_test_de_para_py -.->|chama| n_app_models_de_para_py_aplicar_de_para
   n_tests_unit_models_test_execucao_py -->|importa| n_app_models___init___py
   n_tests_unit_models_test_execucao_py -->|importa| n_app_models_execucao_py
   n_tests_unit_models_test_execucao_py -.->|chama| n_app_models_execucao_py_Execucao

@@ -66,7 +66,7 @@
       "status": "implementado",
       "fase": "F10",
       "origem": "indexado",
-      "hash": "d2ae853007e75812f2cc7b728ed7dbcf55a848297a98d38da7793d9aa029f533",
+      "hash": "7939a1254bbd8ed41ec375190d52bbb88037de8d7d5e49a59726e68fe2179066",
       "id": "scripts/python/agenda_email.py",
       "tipo": "modulo",
       "arquivo": "scripts/python/agenda_email.py",
@@ -882,7 +882,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "8b6b8c96fdc5e51039c22511b6cf4e1ab653e819226d394618b6fe60a238a6be",
+      "hash": "42289943b829c481a40ded27e6662f72d5a2c4886f14fb9f06020e0a9449f032",
       "id": "app/views/components/roda_da_vida.py",
       "tipo": "modulo",
       "arquivo": "app/views/components/roda_da_vida.py",
@@ -894,11 +894,11 @@
       "status": "implementado",
       "fase": "F10",
       "origem": "indexado",
-      "hash": "8b6b8c96fdc5e51039c22511b6cf4e1ab653e819226d394618b6fe60a238a6be",
+      "hash": "42289943b829c481a40ded27e6662f72d5a2c4886f14fb9f06020e0a9449f032",
       "id": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
       "tipo": "funcao",
       "arquivo": "app/views/components/roda_da_vida.py",
-      "assinatura": "def desenhar_roda_dinamica(quantidade_eixos: int, raio: float = 100, centro_x: float = 150, centro_y: float = 150, valores: list[float] | None = None) -> list",
+      "assinatura": "def desenhar_roda_dinamica( quantidade_eixos: int, raio: float = 100, centro_x: float = 150, centro_y: float = 150, valores: list[float] | None = None, ) -> list",
       "exportado": true
     },
     {
@@ -1030,7 +1030,7 @@
       "status": "implementado",
       "fase": "F05",
       "origem": "indexado",
-      "hash": "4ba9bd9aff67f61ec2748ae7957fd1986db06fe3a07b87714c796b0a7470d24e",
+      "hash": "afefdfd0a7fbfd04e57ed3b0aff423a4fc9d51a45136ae98a53ba655b3cc7a9c",
       "exportado": true
     },
     {
@@ -1042,7 +1042,7 @@
       "status": "implementado",
       "fase": "F10",
       "origem": "indexado",
-      "hash": "4ba9bd9aff67f61ec2748ae7957fd1986db06fe3a07b87714c796b0a7470d24e",
+      "hash": "afefdfd0a7fbfd04e57ed3b0aff423a4fc9d51a45136ae98a53ba655b3cc7a9c",
       "exportado": true
     },
     {
@@ -1519,10 +1519,10 @@
       "arquivo": "app/controllers/meta_controller.py",
       "assinatura": null,
       "intencao": "Controller das metas para a UI Flet: lista, salva e reatribui eixos sem SQL próprio.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b8ff9a26a17c3a8548f6efc3099a4a2033b10e7401cba727ddf0fb040db00ce9",
       "exportado": true
     },
     {
@@ -1531,10 +1531,10 @@
       "arquivo": "app/controllers/meta_controller.py",
       "assinatura": "class MetaController",
       "intencao": "Recebe uma fábrica de conexão; listar() devolve metas com frequência e subcategoria, salvar(meta) grava com commit/rollback, trocar_eixos(mapa) chama aplicar_de_para.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b8ff9a26a17c3a8548f6efc3099a4a2033b10e7401cba727ddf0fb040db00ce9",
       "exportado": true
     },
     {
@@ -1543,10 +1543,10 @@
       "arquivo": "app/controllers/calendario_controller.py",
       "assinatura": null,
       "intencao": "Controller do calendário: dias do mês com itens da agenda e check-ins.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "0e5aaacc4c37e738540e5f4050f58e746c8df6aaa108fbb794c94acf55ddafa5",
       "exportado": true
     },
     {
@@ -1555,10 +1555,10 @@
       "arquivo": "app/controllers/calendario_controller.py",
       "assinatura": "class CalendarioController",
       "intencao": "mes(ano, mes) devolve os dias do mês (dim_calendario) com itens de fact_itens_agenda e check-ins de cada dia.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "0e5aaacc4c37e738540e5f4050f58e746c8df6aaa108fbb794c94acf55ddafa5",
       "exportado": true
     },
     {
@@ -1567,10 +1567,10 @@
       "arquivo": "app/controllers/sync_controller.py",
       "assinatura": null,
       "intencao": "Controller do botão de sync na UI.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "12dbded1b2711a1f78043ea0e5887aea6e6ce2984e9ef556501632ea891f157f",
       "exportado": true
     },
     {
@@ -1579,10 +1579,10 @@
       "arquivo": "app/controllers/sync_controller.py",
       "assinatura": "class SyncController",
       "intencao": "sincronizar_agora() abre conexão, obtém serviços e roda o sync; devolve (ok, mensagem com contagens) sem levantar exceção para a view.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "12dbded1b2711a1f78043ea0e5887aea6e6ce2984e9ef556501632ea891f157f",
       "exportado": true
     },
     {
@@ -1591,10 +1591,10 @@
       "arquivo": "app/controllers/dashboard_controller.py",
       "assinatura": null,
       "intencao": "Controller do dashboard: progresso anual por eixo para a roda da vida.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "59483a7a6e065f43d0d0f13792ca30aefef78749c55f453de6d4d86b3bea6725",
       "exportado": true
     },
     {
@@ -1603,10 +1603,10 @@
       "arquivo": "app/controllers/dashboard_controller.py",
       "assinatura": "class DashboardController",
       "intencao": "resumo(ano) devolve 3 a 12 eixos com percentual = check-ins / alvo_75_percent (limitado a 100) e totais do ano.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "59483a7a6e065f43d0d0f13792ca30aefef78749c55f453de6d4d86b3bea6725",
       "exportado": true
     },
     {
@@ -1615,10 +1615,10 @@
       "arquivo": "app/models/de_para.py",
       "assinatura": null,
       "intencao": "De-Para de eixos da roda (RN2) em transação.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "40463530251cd0a1728d779ebb44024227ee5c379c798dd995e1bb42d4ee6b49",
       "exportado": true
     },
     {
@@ -1627,10 +1627,10 @@
       "arquivo": "app/models/de_para.py",
       "assinatura": "def aplicar_de_para(conn, mapa: dict[int, int]) -> int",
       "intencao": "Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca DELETE; devolve metas movidas.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "40463530251cd0a1728d779ebb44024227ee5c379c798dd995e1bb42d4ee6b49",
       "exportado": true
     },
     {
@@ -1639,10 +1639,10 @@
       "arquivo": "app/views/dashboard/__init__.py",
       "assinatura": null,
       "intencao": "Pacote da view de dashboard em Flet.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b14e39eb7e513979c36cf2eba1564c79b29b17351dc4b821cb1e3275f167eb5a",
       "exportado": true
     },
     {
@@ -1651,22 +1651,22 @@
       "arquivo": "app/views/dashboard/dashboard_view.py",
       "assinatura": null,
       "intencao": "View Flet do dashboard (mobile-first) a partir de prototypes/: roda da vida, totais e botão de sync.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4922e90dac3139aa6d99c6cbbc3dd7b46459a9e5a52a0385d20ef33c7ded2577",
       "exportado": true
     },
     {
       "id": "app/views/dashboard/dashboard_view.py#construir_dashboard",
       "tipo": "funcao",
       "arquivo": "app/views/dashboard/dashboard_view.py",
-      "assinatura": "def construir_dashboard(controller: DashboardController, sync: SyncController | None = None) -> ft.Control",
+      "assinatura": "def construir_dashboard( controller: DashboardController, sync: SyncController | None = None ) -> ft.Control",
       "intencao": "Monta a coluna do dashboard com a roda (desenhar_roda_dinamica) e cartões de progresso por eixo.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4922e90dac3139aa6d99c6cbbc3dd7b46459a9e5a52a0385d20ef33c7ded2577",
       "exportado": true
     },
     {
@@ -1675,10 +1675,10 @@
       "arquivo": "app/views/metas/__init__.py",
       "assinatura": null,
       "intencao": "Pacote da view de metas em Flet.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "205c31fc4cc9f0c2a0a1f917088132e6454161ef2785fe7d51bea761f85c26dc",
       "exportado": true
     },
     {
@@ -1687,10 +1687,10 @@
       "arquivo": "app/views/metas/metas_view.py",
       "assinatura": null,
       "intencao": "View Flet de metas (mobile-first) a partir de prototypes/: lista por eixo, edição e troca de eixos.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "036a07d37cdae5ea425a78feca04fec6a2b8ab874599f96d72d9faf837cfcaca",
       "exportado": true
     },
     {
@@ -1699,10 +1699,10 @@
       "arquivo": "app/views/metas/metas_view.py",
       "assinatura": "def construir_metas(controller: MetaController) -> ft.Control",
       "intencao": "Monta a lista de metas agrupada por eixo com cartões, formulário de edição e ação de De-Para.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "036a07d37cdae5ea425a78feca04fec6a2b8ab874599f96d72d9faf837cfcaca",
       "exportado": true
     },
     {
@@ -1711,10 +1711,10 @@
       "arquivo": "app/views/components/cartao_meta.py",
       "assinatura": null,
       "intencao": "Componente Flet reutilizável de cartão de meta.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "31ec462e0d5a1577772c9b62048f65e64e6294ac9204fc01ead70c732324fd0a",
       "exportado": true
     },
     {
@@ -1723,10 +1723,10 @@
       "arquivo": "app/views/components/cartao_meta.py",
       "assinatura": "def cartao_meta(meta: Meta, progresso: float | None = None) -> ft.Control",
       "intencao": "Cartão com título, frequência e barra de progresso (0 a 1) da meta.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "31ec462e0d5a1577772c9b62048f65e64e6294ac9204fc01ead70c732324fd0a",
       "exportado": true
     },
     {
@@ -1735,10 +1735,10 @@
       "arquivo": "app/main.py",
       "assinatura": null,
       "intencao": "Entrypoint Flet do BeePlanner (python -m app.main): navegação entre dashboard, metas e relato.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "0facc5d4bc382d18e86231d251c9f8be81d277a7bad946584c78181f066ab863",
       "exportado": true
     },
     {
@@ -1747,10 +1747,10 @@
       "arquivo": "app/main.py",
       "assinatura": "def main(page: ft.Page) -> None",
       "intencao": "Configura a página (título, tema, mobile-first) e a navegação entre dashboard, metas e relato, criando os controllers.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "0facc5d4bc382d18e86231d251c9f8be81d277a7bad946584c78181f066ab863",
       "exportado": true
     },
     {
@@ -1759,10 +1759,10 @@
       "arquivo": "app/main.py",
       "assinatura": "def executar() -> None",
       "intencao": "Chama ft.app(target=main); usado sob __main__.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "0facc5d4bc382d18e86231d251c9f8be81d277a7bad946584c78181f066ab863",
       "exportado": true
     },
     {
@@ -1771,10 +1771,10 @@
       "arquivo": "app/views/janela_relato.py",
       "assinatura": "def construir_relato(config: Config) -> ft.Control",
       "intencao": "View Flet de envio manual: tipo, destinatário, HTML editável e envio (diário com enviar_com_ata).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F10",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "afefdfd0a7fbfd04e57ed3b0aff423a4fc9d51a45136ae98a53ba655b3cc7a9c",
       "exportado": true
     },
     {
@@ -2700,6 +2700,750 @@
       "arquivo": "tests/unit/services/test_notion_import_service.py",
       "assinatura": "def test_importar_metas_rollback_e_relanca(tmp_path)",
       "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py#test_fora_da_faixa_gera_value_error",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": "def test_fora_da_faixa_gera_value_error(n)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py#test_um_eixo_por_area_mais_teia",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": "def test_um_eixo_por_area_mais_teia(n)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py#test_primeiro_eixo_aponta_para_cima",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": "def test_primeiro_eixo_aponta_para_cima()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py#test_valores_desenham_poligono_de_progresso",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": "def test_valores_desenham_poligono_de_progresso()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py#test_valores_fora_de_0_1_sao_limitados",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": "def test_valores_fora_de_0_1_sao_limitados()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "d2af3588e3704bef2faf6f86c76186bb2597ca693e1fb10449463e1a47659a40",
+      "id": "tests/unit/views/test_roda_da_vida.py#test_valores_com_tamanho_errado_gera_value_error",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_roda_da_vida.py",
+      "assinatura": "def test_valores_com_tamanho_errado_gera_value_error()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1c451311569e1d300b5c2adc082fc305445cfbe4db488a173ee44668c7351174",
+      "id": "tests/unit/models/test_de_para.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_de_para.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1c451311569e1d300b5c2adc082fc305445cfbe4db488a173ee44668c7351174",
+      "id": "tests/unit/models/test_de_para.py#test_sucesso_um_update_por_par_e_commit",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_de_para.py",
+      "assinatura": "def test_sucesso_um_update_por_par_e_commit()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1c451311569e1d300b5c2adc082fc305445cfbe4db488a173ee44668c7351174",
+      "id": "tests/unit/models/test_de_para.py#test_nunca_delete",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_de_para.py",
+      "assinatura": "def test_nunca_delete()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1c451311569e1d300b5c2adc082fc305445cfbe4db488a173ee44668c7351174",
+      "id": "tests/unit/models/test_de_para.py#test_erro_faz_rollback_e_relanca",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_de_para.py",
+      "assinatura": "def test_erro_faz_rollback_e_relanca()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1c451311569e1d300b5c2adc082fc305445cfbe4db488a173ee44668c7351174",
+      "id": "tests/unit/models/test_de_para.py#test_mapa_vazio_levanta_value_error_sem_tocar",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_de_para.py",
+      "assinatura": "def test_mapa_vazio_levanta_value_error_sem_tocar()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1c451311569e1d300b5c2adc082fc305445cfbe4db488a173ee44668c7351174",
+      "id": "tests/unit/models/test_de_para.py#test_destino_inexistente_levanta_value_error_antes_de_alterar",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/models/test_de_para.py",
+      "assinatura": "def test_destino_inexistente_levanta_value_error_antes_de_alterar()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "f615e52d39ad5d5f147f2c6679f0179548d55393508fc1145b8260fd63fb45cb",
+      "id": "tests/unit/controllers/test_calendario_controller.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/controllers/test_calendario_controller.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "f615e52d39ad5d5f147f2c6679f0179548d55393508fc1145b8260fd63fb45cb",
+      "id": "tests/unit/controllers/test_calendario_controller.py#test_mes_agrupa_itens_e_checkins_por_dia",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_calendario_controller.py",
+      "assinatura": "def test_mes_agrupa_itens_e_checkins_por_dia(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "f615e52d39ad5d5f147f2c6679f0179548d55393508fc1145b8260fd63fb45cb",
+      "id": "tests/unit/controllers/test_calendario_controller.py#test_mes_fecha_conexao_em_erro",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_calendario_controller.py",
+      "assinatura": "def test_mes_fecha_conexao_em_erro(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6b11c9c7d62504704052b3caf97833784c358d5b66940d10ed56abb03ba8189e",
+      "id": "tests/unit/controllers/test_meta_controller.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/controllers/test_meta_controller.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6b11c9c7d62504704052b3caf97833784c358d5b66940d10ed56abb03ba8189e",
+      "id": "tests/unit/controllers/test_meta_controller.py#test_listar_junta_frequencia_e_subcategoria",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_meta_controller.py",
+      "assinatura": "def test_listar_junta_frequencia_e_subcategoria(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6b11c9c7d62504704052b3caf97833784c358d5b66940d10ed56abb03ba8189e",
+      "id": "tests/unit/controllers/test_meta_controller.py#test_salvar_faz_commit_e_fecha",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_meta_controller.py",
+      "assinatura": "def test_salvar_faz_commit_e_fecha(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6b11c9c7d62504704052b3caf97833784c358d5b66940d10ed56abb03ba8189e",
+      "id": "tests/unit/controllers/test_meta_controller.py#test_salvar_faz_rollback_em_erro",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_meta_controller.py",
+      "assinatura": "def test_salvar_faz_rollback_em_erro(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6b11c9c7d62504704052b3caf97833784c358d5b66940d10ed56abb03ba8189e",
+      "id": "tests/unit/controllers/test_meta_controller.py#test_trocar_eixos_delega_a_aplicar_de_para",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_meta_controller.py",
+      "assinatura": "def test_trocar_eixos_delega_a_aplicar_de_para(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6b11c9c7d62504704052b3caf97833784c358d5b66940d10ed56abb03ba8189e",
+      "id": "tests/unit/controllers/test_meta_controller.py#test_nao_importa_flet",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_meta_controller.py",
+      "assinatura": "def test_nao_importa_flet()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "id": "tests/unit/controllers/test_dashboard_controller.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_agrupa_por_eixo_e_calcula_percentual",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
+      "assinatura": "def test_resumo_agrupa_por_eixo_e_calcula_percentual(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_menos_de_3_eixos_marca_roda_invalida",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
+      "assinatura": "def test_resumo_menos_de_3_eixos_marca_roda_invalida(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_limita_a_12_eixos",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
+      "assinatura": "def test_resumo_limita_a_12_eixos(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "id": "tests/unit/controllers/test_dashboard_controller.py#test_modulos_nao_importam_flet",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
+      "assinatura": "def test_modulos_nao_importam_flet()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0c95d178c7c7592d359dbe6512546c5195652b0aeac97ae2931d367352fffc8b",
+      "id": "tests/unit/controllers/test_sync_controller.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/controllers/test_sync_controller.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0c95d178c7c7592d359dbe6512546c5195652b0aeac97ae2931d367352fffc8b",
+      "id": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_sucesso",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_sync_controller.py",
+      "assinatura": "def test_sincronizar_agora_sucesso(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0c95d178c7c7592d359dbe6512546c5195652b0aeac97ae2931d367352fffc8b",
+      "id": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_erro_no_sync_nao_propaga",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_sync_controller.py",
+      "assinatura": "def test_sincronizar_agora_erro_no_sync_nao_propaga(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0c95d178c7c7592d359dbe6512546c5195652b0aeac97ae2931d367352fffc8b",
+      "id": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_erro_na_conexao_nao_propaga",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_sync_controller.py",
+      "assinatura": "def test_sincronizar_agora_erro_na_conexao_nao_propaga(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0c95d178c7c7592d359dbe6512546c5195652b0aeac97ae2931d367352fffc8b",
+      "id": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_erro_no_oauth_nao_propaga",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_sync_controller.py",
+      "assinatura": "def test_sincronizar_agora_erro_no_oauth_nao_propaga(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "121ac54a19c89c7e729728dfc9066d247d1c0f888824eed0b30a748304df87f7",
+      "id": "tests/unit/views/test_dashboard_view.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/views/test_dashboard_view.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "121ac54a19c89c7e729728dfc9066d247d1c0f888824eed0b30a748304df87f7",
+      "id": "tests/unit/views/test_dashboard_view.py#test_monta_roda_com_valores_do_controller",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_dashboard_view.py",
+      "assinatura": "def test_monta_roda_com_valores_do_controller()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "121ac54a19c89c7e729728dfc9066d247d1c0f888824eed0b30a748304df87f7",
+      "id": "tests/unit/views/test_dashboard_view.py#test_roda_invalida_mostra_aviso_sem_canvas",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_dashboard_view.py",
+      "assinatura": "def test_roda_invalida_mostra_aviso_sem_canvas()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "121ac54a19c89c7e729728dfc9066d247d1c0f888824eed0b30a748304df87f7",
+      "id": "tests/unit/views/test_dashboard_view.py#test_mostra_totais_e_cartoes_por_eixo",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_dashboard_view.py",
+      "assinatura": "def test_mostra_totais_e_cartoes_por_eixo()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "121ac54a19c89c7e729728dfc9066d247d1c0f888824eed0b30a748304df87f7",
+      "id": "tests/unit/views/test_dashboard_view.py#test_sem_sync_nao_tem_botao",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_dashboard_view.py",
+      "assinatura": "def test_sem_sync_nao_tem_botao()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "121ac54a19c89c7e729728dfc9066d247d1c0f888824eed0b30a748304df87f7",
+      "id": "tests/unit/views/test_dashboard_view.py#test_botao_sync_chama_controller_e_mostra_mensagem",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_dashboard_view.py",
+      "assinatura": "def test_botao_sync_chama_controller_e_mostra_mensagem()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_cartao_meta_mostra_titulo_frequencia_e_progresso",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_cartao_meta_mostra_titulo_frequencia_e_progresso()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_cartao_meta_limita_progresso",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_cartao_meta_limita_progresso()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_um_cartao_por_meta_agrupado_por_eixo",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_um_cartao_por_meta_agrupado_por_eixo()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_salvar_envia_meta_ao_controller",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_salvar_envia_meta_ao_controller()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_editar_preenche_formulario_e_salva_com_id",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_editar_preenche_formulario_e_salva_com_id()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_salvar_invalido_nao_chama_controller",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_salvar_invalido_nao_chama_controller()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ea45485d4d9499e15f79459d9133937057852733332897177444a4b0d3e84d1c",
+      "id": "tests/unit/views/test_metas_view.py#test_trocar_eixos_chama_controller",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_metas_view.py",
+      "assinatura": "def test_trocar_eixos_chama_controller()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_construir_relato_preenche_campos",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_construir_relato_preenche_campos(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_diario_envia_com_ata",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_diario_envia_com_ata(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_semanal_envia_sem_ata",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_semanal_envia_sem_ata(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_campos_vazios_nao_envia",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_campos_vazios_nao_envia(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_falha_no_email_mostra_erro",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_falha_no_email_mostra_erro(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_abrir_janela_usa_flet",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_abrir_janela_usa_flet(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_sem_tkinter_em_app_e_scripts",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_sem_tkinter_em_app_e_scripts()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_importar_nao_abre_janela",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_importar_nao_abre_janela()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "6d8137be7b40388690062e9611d937970b23d04fd9a45aa169928c1c70a673c4",
+      "id": "tests/unit/views/test_janela_relato.py#test_agenda_email_so_chama_abrir_janela",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/views/test_janela_relato.py",
+      "assinatura": "def test_agenda_email_so_chama_abrir_janela()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b1437198ec0430dcb45bbaf57da82d62cd71e1f50a8bdaf9a3abdc2f659f6c07",
+      "id": "tests/unit/test_main.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/test_main.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b1437198ec0430dcb45bbaf57da82d62cd71e1f50a8bdaf9a3abdc2f659f6c07",
+      "id": "tests/unit/test_main.py#test_main_configura_pagina_e_adiciona_dashboard",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/test_main.py",
+      "assinatura": "def test_main_configura_pagina_e_adiciona_dashboard(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b1437198ec0430dcb45bbaf57da82d62cd71e1f50a8bdaf9a3abdc2f659f6c07",
+      "id": "tests/unit/test_main.py#test_navegacao_troca_view",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/test_main.py",
+      "assinatura": "def test_navegacao_troca_view(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b1437198ec0430dcb45bbaf57da82d62cd71e1f50a8bdaf9a3abdc2f659f6c07",
+      "id": "tests/unit/test_main.py#test_view_com_erro_mostra_mensagem",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/test_main.py",
+      "assinatura": "def test_view_com_erro_mostra_mensagem(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b1437198ec0430dcb45bbaf57da82d62cd71e1f50a8bdaf9a3abdc2f659f6c07",
+      "id": "tests/unit/test_main.py#test_executar_chama_ft_app",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/test_main.py",
+      "assinatura": "def test_executar_chama_ft_app(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b1437198ec0430dcb45bbaf57da82d62cd71e1f50a8bdaf9a3abdc2f659f6c07",
+      "id": "tests/unit/test_main.py#test_modulo_tem_guarda_main",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/test_main.py",
+      "assinatura": "def test_modulo_tem_guarda_main()",
+      "exportado": true
     }
   ],
   "arestas": [
@@ -3278,27 +4022,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/controllers/meta_controller.py",
-      "para": "app/models/meta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/meta_controller.py",
-      "para": "app/models/de_para.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/meta_controller.py#MetaController",
-      "para": "app/controllers/meta_controller.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/controllers/meta_controller.py#MetaController",
       "para": "app/models/meta.py#listar_metas",
       "tipo": "chama",
@@ -3316,27 +4039,6 @@
       "de": "app/controllers/meta_controller.py#MetaController",
       "para": "app/models/de_para.py#aplicar_de_para",
       "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/calendario_controller.py",
-      "para": "app/models/calendario.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/calendario_controller.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/calendario_controller.py#CalendarioController",
-      "para": "app/controllers/calendario_controller.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3362,20 +4064,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/controllers/sync_controller.py",
-      "para": "app/services/google_tasks_service.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/sync_controller.py#SyncController",
-      "para": "app/controllers/sync_controller.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/controllers/sync_controller.py#SyncController",
       "para": "app/services/google_tasks_service.py#sincronizar",
       "tipo": "chama",
@@ -3386,27 +4074,6 @@
       "de": "app/controllers/sync_controller.py#SyncController",
       "para": "app/services/google_tasks_service.py#obter_servicos",
       "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/dashboard_controller.py",
-      "para": "app/models/meta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/dashboard_controller.py",
-      "para": "app/models/execucao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/dashboard_controller.py#DashboardController",
-      "para": "app/controllers/dashboard_controller.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3440,13 +4107,6 @@
     },
     {
       "de": "app/models/de_para.py#aplicar_de_para",
-      "para": "app/models/de_para.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/models/de_para.py#aplicar_de_para",
       "para": "regra:de-para-eixos",
       "tipo": "implementa",
       "melhor_esforco": false,
@@ -3468,22 +4128,8 @@
     },
     {
       "de": "app/views/dashboard/dashboard_view.py",
-      "para": "app/views/components/roda_da_vida.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/dashboard/dashboard_view.py",
       "para": "app/controllers/dashboard_controller.py",
       "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/dashboard/dashboard_view.py#construir_dashboard",
-      "para": "app/views/dashboard/dashboard_view.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3509,20 +4155,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/views/metas/metas_view.py",
-      "para": "app/views/components/cartao_meta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/metas/metas_view.py#construir_metas",
-      "para": "app/views/metas/metas_view.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/views/metas/metas_view.py#construir_metas",
       "para": "app/controllers/meta_controller.py#MetaController",
       "tipo": "chama",
@@ -3533,41 +4165,6 @@
       "de": "app/views/metas/metas_view.py#construir_metas",
       "para": "app/views/components/cartao_meta.py#cartao_meta",
       "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/components/cartao_meta.py#cartao_meta",
-      "para": "app/views/components/cartao_meta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/main.py",
-      "para": "app/views/dashboard/dashboard_view.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/main.py",
-      "para": "app/views/metas/metas_view.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/main.py",
-      "para": "app/views/janela_relato.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/main.py#main",
-      "para": "app/main.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3589,13 +4186,6 @@
       "de": "app/main.py#main",
       "para": "app/views/janela_relato.py#construir_relato",
       "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/main.py#executar",
-      "para": "app/main.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -3695,6 +4285,160 @@
       "para": "app/config/configuracao.py",
       "tipo": "pertence",
       "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py#CalendarioController",
+      "para": "app/controllers/calendario_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/calendario.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/calendario.py#listar_dias",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/execucao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/execucao.py#listar_execucoes",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py#DashboardController",
+      "para": "app/controllers/dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py",
+      "para": "app/models/execucao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py",
+      "para": "app/models/execucao.py#contar_por_meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py",
+      "para": "app/models/meta.py#listar_metas",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py#MetaController",
+      "para": "app/controllers/meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/de_para.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/de_para.py#aplicar_de_para",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/frequencia.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/frequencia.py#listar_frequencias",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/meta.py#listar_metas",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/meta.py#salvar_meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/subcategoria.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/subcategoria.py#listar_subcategorias",
+      "tipo": "chama",
+      "melhor_esforco": true,
       "origem": "indexado"
     },
     {
@@ -3831,6 +4575,160 @@
       "origem": "indexado"
     },
     {
+      "de": "app/controllers/sync_controller.py#SyncController",
+      "para": "app/controllers/sync_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py",
+      "para": "app/services/google_tasks_service.py#obter_servicos",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py",
+      "para": "app/services/google_tasks_service.py#sincronizar",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py#executar",
+      "para": "app/main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py#main",
+      "para": "app/main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/controllers/dashboard_controller.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/controllers/dashboard_controller.py#DashboardController",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/controllers/meta_controller.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/controllers/meta_controller.py#MetaController",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/controllers/sync_controller.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/controllers/sync_controller.py#SyncController",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/models/banco.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/models/banco.py#conectar",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/dashboard/dashboard_view.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/janela_relato.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/janela_relato.py#construir_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/metas/metas_view.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/metas/metas_view.py#construir_metas",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
       "de": "app/models/banco.py#conectar",
       "para": "app/models/banco.py",
       "tipo": "pertence",
@@ -3910,6 +4808,13 @@
     {
       "de": "app/models/datas.py#semanas_no_ano",
       "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/de_para.py#aplicar_de_para",
+      "para": "app/models/de_para.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
@@ -4174,10 +5079,45 @@
       "origem": "indexado"
     },
     {
+      "de": "app/views/components/cartao_meta.py#cartao_meta",
+      "para": "app/views/components/cartao_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/components/cartao_meta.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
       "para": "app/views/components/roda_da_vida.py",
       "tipo": "pertence",
       "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "para": "app/views/dashboard/dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py",
+      "para": "app/views/components/roda_da_vida.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py",
+      "para": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
+      "tipo": "chama",
+      "melhor_esforco": true,
       "origem": "indexado"
     },
     {
@@ -4358,6 +5298,41 @@
     {
       "de": "app/views/janela_relato.py",
       "para": "app/views/email/relato.py#montar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py#construir_metas",
+      "para": "app/views/metas/metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/models/meta.py#Meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/views/components/cartao_meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/views/components/cartao_meta.py#cartao_meta",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
@@ -4615,6 +5590,202 @@
       "origem": "indexado"
     },
     {
+      "de": "tests/unit/controllers/test_calendario_controller.py#test_mes_agrupa_itens_e_checkins_por_dia",
+      "para": "tests/unit/controllers/test_calendario_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py#test_mes_fecha_conexao_em_erro",
+      "para": "tests/unit/controllers/test_calendario_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/controllers/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/models/calendario.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/models/calendario.py#DiaCalendario",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/models/consulta.py#Item",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/models/execucao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_calendario_controller.py",
+      "para": "app/models/execucao.py#Execucao",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py#test_modulos_nao_importam_flet",
+      "para": "tests/unit/controllers/test_dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_agrupa_por_eixo_e_calcula_percentual",
+      "para": "tests/unit/controllers/test_dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_limita_a_12_eixos",
+      "para": "tests/unit/controllers/test_dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_menos_de_3_eixos_marca_roda_invalida",
+      "para": "tests/unit/controllers/test_dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py",
+      "para": "app/controllers/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py",
+      "para": "app/models/meta.py#Meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py#test_listar_junta_frequencia_e_subcategoria",
+      "para": "tests/unit/controllers/test_meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py#test_nao_importa_flet",
+      "para": "tests/unit/controllers/test_meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py#test_salvar_faz_commit_e_fecha",
+      "para": "tests/unit/controllers/test_meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py#test_salvar_faz_rollback_em_erro",
+      "para": "tests/unit/controllers/test_meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py#test_trocar_eixos_delega_a_aplicar_de_para",
+      "para": "tests/unit/controllers/test_meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/controllers/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/models/frequencia.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/models/frequencia.py#Frequencia",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/models/meta.py#Meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/models/subcategoria.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_meta_controller.py",
+      "para": "app/models/subcategoria.py#Subcategoria",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
       "de": "tests/unit/controllers/test_relatos_cli.py",
       "para": "app/config/configuracao.py",
       "tipo": "importa",
@@ -4630,6 +5801,41 @@
     },
     {
       "de": "tests/unit/controllers/test_relatos_cli.py",
+      "para": "app/controllers/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_erro_na_conexao_nao_propaga",
+      "para": "tests/unit/controllers/test_sync_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_erro_no_oauth_nao_propaga",
+      "para": "tests/unit/controllers/test_sync_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_erro_no_sync_nao_propaga",
+      "para": "tests/unit/controllers/test_sync_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_sync_controller.py#test_sincronizar_agora_sucesso",
+      "para": "tests/unit/controllers/test_sync_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_sync_controller.py",
       "para": "app/controllers/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
@@ -4731,6 +5937,55 @@
       "para": "app/models/__init__.py",
       "tipo": "importa",
       "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py#test_destino_inexistente_levanta_value_error_antes_de_alterar",
+      "para": "tests/unit/models/test_de_para.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py#test_erro_faz_rollback_e_relanca",
+      "para": "tests/unit/models/test_de_para.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py#test_mapa_vazio_levanta_value_error_sem_tocar",
+      "para": "tests/unit/models/test_de_para.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py#test_nunca_delete",
+      "para": "tests/unit/models/test_de_para.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py#test_sucesso_um_update_por_par_e_commit",
+      "para": "tests/unit/models/test_de_para.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py",
+      "para": "app/models/de_para.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_de_para.py",
+      "para": "app/models/de_para.py#aplicar_de_para",
+      "tipo": "chama",
+      "melhor_esforco": true,
       "origem": "indexado"
     },
     {
@@ -5273,6 +6528,111 @@
       "origem": "indexado"
     },
     {
+      "de": "tests/unit/test_main.py#test_executar_chama_ft_app",
+      "para": "tests/unit/test_main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py#test_main_configura_pagina_e_adiciona_dashboard",
+      "para": "tests/unit/test_main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py#test_modulo_tem_guarda_main",
+      "para": "tests/unit/test_main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py#test_navegacao_troca_view",
+      "para": "tests/unit/test_main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py#test_view_com_erro_mostra_mensagem",
+      "para": "tests/unit/test_main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py",
+      "para": "app/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/test_main.py",
+      "para": "app/config/configuracao.py#Config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py#test_botao_sync_chama_controller_e_mostra_mensagem",
+      "para": "tests/unit/views/test_dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py#test_monta_roda_com_valores_do_controller",
+      "para": "tests/unit/views/test_dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py#test_mostra_totais_e_cartoes_por_eixo",
+      "para": "tests/unit/views/test_dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py#test_roda_invalida_mostra_aviso_sem_canvas",
+      "para": "tests/unit/views/test_dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py#test_sem_sync_nao_tem_botao",
+      "para": "tests/unit/views/test_dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py",
+      "para": "app/views/dashboard/dashboard_view.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_dashboard_view.py",
+      "para": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
       "de": "tests/unit/views/test_email_relato.py",
       "para": "app/models/consulta.py",
       "tipo": "importa",
@@ -5324,6 +6684,237 @@
     {
       "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py#resumo_status",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_abrir_janela_usa_flet",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_agenda_email_so_chama_abrir_janela",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_campos_vazios_nao_envia",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_construir_relato_preenche_campos",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_diario_envia_com_ata",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_falha_no_email_mostra_erro",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_importar_nao_abre_janela",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_sem_tkinter_em_app_e_scripts",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py#test_semanal_envia_sem_ata",
+      "para": "tests/unit/views/test_janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py",
+      "para": "app/config/configuracao.py#Config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_janela_relato.py",
+      "para": "app/views/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_cartao_meta_limita_progresso",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_cartao_meta_mostra_titulo_frequencia_e_progresso",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_editar_preenche_formulario_e_salva_com_id",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_salvar_envia_meta_ao_controller",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_salvar_invalido_nao_chama_controller",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_trocar_eixos_chama_controller",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py#test_um_cartao_por_meta_agrupado_por_eixo",
+      "para": "tests/unit/views/test_metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py",
+      "para": "app/models/meta.py#Meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py",
+      "para": "app/views/components/cartao_meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py",
+      "para": "app/views/components/cartao_meta.py#cartao_meta",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py",
+      "para": "app/views/metas/metas_view.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_metas_view.py",
+      "para": "app/views/metas/metas_view.py#construir_metas",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py#test_fora_da_faixa_gera_value_error",
+      "para": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py#test_primeiro_eixo_aponta_para_cima",
+      "para": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py#test_um_eixo_por_area_mais_teia",
+      "para": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py#test_valores_com_tamanho_errado_gera_value_error",
+      "para": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py#test_valores_desenham_poligono_de_progresso",
+      "para": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py#test_valores_fora_de_0_1_sao_limitados",
+      "para": "tests/unit/views/test_roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py",
+      "para": "app/views/components/roda_da_vida.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_roda_da_vida.py",
+      "para": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"

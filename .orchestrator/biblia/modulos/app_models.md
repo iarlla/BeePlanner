@@ -1,6 +1,6 @@
 # Módulo app/models
 
-40 nós (planejado 2, implementado 38)
+40 nós (implementado 40)
 
 - `app/models/__init__.py` (modulo, implementado) — Marca o pacote de models do app; não contém lógica.
 - `app/models/banco.py` (modulo, implementado) — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar.
@@ -18,8 +18,8 @@
 - `app/models/datas.py#rotulo_semana` (funcao, implementado) — Gera o rótulo da semana ISO no formato AAAA-Www, usado para identificar relatos semanais. · `def rotulo_semana(d: date) -> str`
 - `app/models/datas.py#semana_iso` (funcao, implementado) — Devolve o par (ano ISO, semana ISO) de uma data, base para o rótulo e a gravação da ata. · `def semana_iso(d: date) -> tuple[int, int]`
 - `app/models/datas.py#semanas_no_ano` (funcao, implementado) — Informa quantas semanas ISO tem o ano (52 ou 53), tomando 28 de dezembro como referência. · `def semanas_no_ano(ano: int) -> int`
-- `app/models/de_para.py` (modulo, planejado) — De-Para de eixos da roda (RN2) em transação.
-- `app/models/de_para.py#aplicar_de_para` (funcao, planejado) — Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca DELETE; devolve metas movidas. · `def aplicar_de_para(conn, mapa: dict[int, int]) -> int`
+- `app/models/de_para.py` (modulo, implementado) — De-Para de eixos da roda (RN2) em transação.
+- `app/models/de_para.py#aplicar_de_para` (funcao, implementado) — Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca DELETE; devolve metas movidas. · `def aplicar_de_para(conn, mapa: dict[int, int]) -> int`
 - `app/models/execucao.py` (modulo, implementado) — Model de execução (check-in) de meta e leitura de fact_execucoes.
 - `app/models/execucao.py#Execucao` (funcao, implementado) — Dataclass de um check-in (id, meta_id, data_conclusao, fonte_origem). · `class Execucao`
 - `app/models/execucao.py#contar_por_meta` (funcao, implementado) — Conta os check-ins do ano por meta_id, base do progresso da roda. · `def contar_por_meta(conn, ano: int) -> dict[int, int]`
