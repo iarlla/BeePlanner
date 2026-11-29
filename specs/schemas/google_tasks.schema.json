@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beeplanner.local/schemas/google_tasks.schema.json",
+  "title": "Google Tasks API - recurso Task",
+  "type": "object",
+  "required": ["id", "title"],
+  "properties": {
+    "kind": { "type": "string" },
+    "id": { "type": "string", "minLength": 1 },
+    "etag": { "type": "string" },
+    "title": { "type": "string" },
+    "updated": { "type": "string", "format": "date-time" },
+    "selfLink": { "type": "string" },
+    "parent": { "type": "string" },
+    "position": { "type": "string" },
+    "notes": { "type": "string" },
+    "status": { "type": "string", "enum": ["needsAction", "completed"] },
+    "due": { "type": "string", "format": "date-time" },
+    "completed": { "type": "string", "format": "date-time" },
+    "deleted": { "type": "boolean" },
+    "hidden": { "type": "boolean" },
+    "links": { "type": "array" },
+    "webViewLink": { "type": "string" }
+  },
+  "additionalProperties": true
+}
