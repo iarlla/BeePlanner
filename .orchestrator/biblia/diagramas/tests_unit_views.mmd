@@ -1,13 +1,64 @@
 flowchart LR
+  n_app_config_configuracao_py["app/config/configuracao.py"]
+  n_app_config_configuracao_py_Config["app/config/configuracao.py#35;Config"]
   n_app_models_consulta_py["app/models/consulta.py"]
   n_app_models_consulta_py_Item["app/models/consulta.py#35;Item"]
+  n_app_models_meta_py["app/models/meta.py"]
+  n_app_models_meta_py_Meta["app/models/meta.py#35;Meta"]
+  n_app_views___init___py["app/views/__init__.py"]
+  n_app_views_components_cartao_meta_py["app/views/components/cartao_meta.py"]
+  n_app_views_components_cartao_meta_py_cartao_meta["app/views/components/cartao_meta.py#35;cartao_meta"]
+  n_app_views_components_roda_da_vida_py["app/views/components/roda_da_vida.py"]
+  n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica["app/views/components/roda_da_vida.py#35;desenhar_roda_dinamica"]
+  n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
   n_app_views_email_relato_py_agrupar_itens["app/views/email/relato.py#35;agrupar_itens"]
   n_app_views_email_relato_py_assunto_relato["app/views/email/relato.py#35;assunto_relato"]
   n_app_views_email_relato_py_blocos_rotina["app/views/email/relato.py#35;blocos_rotina"]
   n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
   n_app_views_email_relato_py_resumo_status["app/views/email/relato.py#35;resumo_status"]
+  n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
+  n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
+  n_tests_unit_views_test_dashboard_view_py["tests/unit/views/test_dashboard_view.py"]
+  n_tests_unit_views_test_dashboard_view_py_test_botao_sync_chama_controller_e_mostra_mensagem["tests/unit/views/test_dashboard_view.py#35;test_botao_sync_chama_controller_e_mostra_mensagem"]
+  n_tests_unit_views_test_dashboard_view_py_test_monta_roda_com_valores_do_controller["tests/unit/views/test_dashboard_view.py#35;test_monta_roda_com_valores_do_controller"]
+  n_tests_unit_views_test_dashboard_view_py_test_mostra_totais_e_cartoes_por_eixo["tests/unit/views/test_dashboard_view.py#35;test_mostra_totais_e_cartoes_por_eixo"]
+  n_tests_unit_views_test_dashboard_view_py_test_roda_invalida_mostra_aviso_sem_canvas["tests/unit/views/test_dashboard_view.py#35;test_roda_invalida_mostra_aviso_sem_canvas"]
+  n_tests_unit_views_test_dashboard_view_py_test_sem_sync_nao_tem_botao["tests/unit/views/test_dashboard_view.py#35;test_sem_sync_nao_tem_botao"]
   n_tests_unit_views_test_email_relato_py["tests/unit/views/test_email_relato.py"]
+  n_tests_unit_views_test_janela_relato_py["tests/unit/views/test_janela_relato.py"]
+  n_tests_unit_views_test_janela_relato_py_test_abrir_janela_usa_flet["tests/unit/views/test_janela_relato.py#35;test_abrir_janela_usa_flet"]
+  n_tests_unit_views_test_janela_relato_py_test_agenda_email_so_chama_abrir_janela["tests/unit/views/test_janela_relato.py#35;test_agenda_email_so_chama_abrir_janela"]
+  n_tests_unit_views_test_janela_relato_py_test_campos_vazios_nao_envia["tests/unit/views/test_janela_relato.py#35;test_campos_vazios_nao_envia"]
+  n_tests_unit_views_test_janela_relato_py_test_construir_relato_preenche_campos["tests/unit/views/test_janela_relato.py#35;test_construir_relato_preenche_campos"]
+  n_tests_unit_views_test_janela_relato_py_test_diario_envia_com_ata["tests/unit/views/test_janela_relato.py#35;test_diario_envia_com_ata"]
+  n_tests_unit_views_test_janela_relato_py_test_falha_no_email_mostra_erro["tests/unit/views/test_janela_relato.py#35;test_falha_no_email_mostra_erro"]
+  n_tests_unit_views_test_janela_relato_py_test_importar_nao_abre_janela["tests/unit/views/test_janela_relato.py#35;test_importar_nao_abre_janela"]
+  n_tests_unit_views_test_janela_relato_py_test_sem_tkinter_em_app_e_scripts["tests/unit/views/test_janela_relato.py#35;test_sem_tkinter_em_app_e_scripts"]
+  n_tests_unit_views_test_janela_relato_py_test_semanal_envia_sem_ata["tests/unit/views/test_janela_relato.py#35;test_semanal_envia_sem_ata"]
+  n_tests_unit_views_test_metas_view_py["tests/unit/views/test_metas_view.py"]
+  n_tests_unit_views_test_metas_view_py_test_cartao_meta_limita_progresso["tests/unit/views/test_metas_view.py#35;test_cartao_meta_limita_progresso"]
+  n_tests_unit_views_test_metas_view_py_test_cartao_meta_mostra_titulo_frequencia_e_progresso["tests/unit/views/test_metas_view.py#35;test_cartao_meta_mostra_titulo_frequencia_e_progresso"]
+  n_tests_unit_views_test_metas_view_py_test_editar_preenche_formulario_e_salva_com_id["tests/unit/views/test_metas_view.py#35;test_editar_preenche_formulario_e_salva_com_id"]
+  n_tests_unit_views_test_metas_view_py_test_salvar_envia_meta_ao_controller["tests/unit/views/test_metas_view.py#35;test_salvar_envia_meta_ao_controller"]
+  n_tests_unit_views_test_metas_view_py_test_salvar_invalido_nao_chama_controller["tests/unit/views/test_metas_view.py#35;test_salvar_invalido_nao_chama_controller"]
+  n_tests_unit_views_test_metas_view_py_test_trocar_eixos_chama_controller["tests/unit/views/test_metas_view.py#35;test_trocar_eixos_chama_controller"]
+  n_tests_unit_views_test_metas_view_py_test_um_cartao_por_meta_agrupado_por_eixo["tests/unit/views/test_metas_view.py#35;test_um_cartao_por_meta_agrupado_por_eixo"]
+  n_tests_unit_views_test_roda_da_vida_py["tests/unit/views/test_roda_da_vida.py"]
+  n_tests_unit_views_test_roda_da_vida_py_test_fora_da_faixa_gera_value_error["tests/unit/views/test_roda_da_vida.py#35;test_fora_da_faixa_gera_value_error"]
+  n_tests_unit_views_test_roda_da_vida_py_test_primeiro_eixo_aponta_para_cima["tests/unit/views/test_roda_da_vida.py#35;test_primeiro_eixo_aponta_para_cima"]
+  n_tests_unit_views_test_roda_da_vida_py_test_um_eixo_por_area_mais_teia["tests/unit/views/test_roda_da_vida.py#35;test_um_eixo_por_area_mais_teia"]
+  n_tests_unit_views_test_roda_da_vida_py_test_valores_com_tamanho_errado_gera_value_error["tests/unit/views/test_roda_da_vida.py#35;test_valores_com_tamanho_errado_gera_value_error"]
+  n_tests_unit_views_test_roda_da_vida_py_test_valores_desenham_poligono_de_progresso["tests/unit/views/test_roda_da_vida.py#35;test_valores_desenham_poligono_de_progresso"]
+  n_tests_unit_views_test_roda_da_vida_py_test_valores_fora_de_0_1_sao_limitados["tests/unit/views/test_roda_da_vida.py#35;test_valores_fora_de_0_1_sao_limitados"]
+  n_tests_unit_views_test_dashboard_view_py_test_botao_sync_chama_controller_e_mostra_mensagem -->|pertence| n_tests_unit_views_test_dashboard_view_py
+  n_tests_unit_views_test_dashboard_view_py_test_monta_roda_com_valores_do_controller -->|pertence| n_tests_unit_views_test_dashboard_view_py
+  n_tests_unit_views_test_dashboard_view_py_test_mostra_totais_e_cartoes_por_eixo -->|pertence| n_tests_unit_views_test_dashboard_view_py
+  n_tests_unit_views_test_dashboard_view_py_test_roda_invalida_mostra_aviso_sem_canvas -->|pertence| n_tests_unit_views_test_dashboard_view_py
+  n_tests_unit_views_test_dashboard_view_py_test_sem_sync_nao_tem_botao -->|pertence| n_tests_unit_views_test_dashboard_view_py
+  n_tests_unit_views_test_dashboard_view_py -->|importa| n_app_views_dashboard_dashboard_view_py
+  n_tests_unit_views_test_dashboard_view_py -.->|chama| n_app_views_dashboard_dashboard_view_py_construir_dashboard
   n_tests_unit_views_test_email_relato_py -->|importa| n_app_models_consulta_py
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
   n_tests_unit_views_test_email_relato_py -->|importa| n_app_views_email_relato_py
@@ -16,3 +67,36 @@ flowchart LR
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_blocos_rotina
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_resumo_status
+  n_tests_unit_views_test_janela_relato_py_test_abrir_janela_usa_flet -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_agenda_email_so_chama_abrir_janela -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_campos_vazios_nao_envia -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_construir_relato_preenche_campos -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_diario_envia_com_ata -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_falha_no_email_mostra_erro -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_importar_nao_abre_janela -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_sem_tkinter_em_app_e_scripts -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_semanal_envia_sem_ata -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_views_test_janela_relato_py -.->|chama| n_app_config_configuracao_py_Config
+  n_tests_unit_views_test_janela_relato_py -->|importa| n_app_views___init___py
+  n_tests_unit_views_test_metas_view_py_test_cartao_meta_limita_progresso -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py_test_cartao_meta_mostra_titulo_frequencia_e_progresso -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py_test_editar_preenche_formulario_e_salva_com_id -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py_test_salvar_envia_meta_ao_controller -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py_test_salvar_invalido_nao_chama_controller -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py_test_trocar_eixos_chama_controller -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py_test_um_cartao_por_meta_agrupado_por_eixo -->|pertence| n_tests_unit_views_test_metas_view_py
+  n_tests_unit_views_test_metas_view_py -->|importa| n_app_models_meta_py
+  n_tests_unit_views_test_metas_view_py -.->|chama| n_app_models_meta_py_Meta
+  n_tests_unit_views_test_metas_view_py -->|importa| n_app_views_components_cartao_meta_py
+  n_tests_unit_views_test_metas_view_py -.->|chama| n_app_views_components_cartao_meta_py_cartao_meta
+  n_tests_unit_views_test_metas_view_py -->|importa| n_app_views_metas_metas_view_py
+  n_tests_unit_views_test_metas_view_py -.->|chama| n_app_views_metas_metas_view_py_construir_metas
+  n_tests_unit_views_test_roda_da_vida_py_test_fora_da_faixa_gera_value_error -->|pertence| n_tests_unit_views_test_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py_test_primeiro_eixo_aponta_para_cima -->|pertence| n_tests_unit_views_test_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py_test_um_eixo_por_area_mais_teia -->|pertence| n_tests_unit_views_test_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py_test_valores_com_tamanho_errado_gera_value_error -->|pertence| n_tests_unit_views_test_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py_test_valores_desenham_poligono_de_progresso -->|pertence| n_tests_unit_views_test_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py_test_valores_fora_de_0_1_sao_limitados -->|pertence| n_tests_unit_views_test_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py -->|importa| n_app_views_components_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py -.->|chama| n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica

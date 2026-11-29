@@ -1,4 +1,4 @@
-"""Atalho da janela de envio manual do BeePlanner.
+"""Atalho da view Flet de envio manual do BeePlanner (abrir_janela).
 
 Uso (a partir da raiz): python scripts/python/agenda_email.py
 Toda a lógica (relato, ata em diario_bordo e SMTP) fica em app/.

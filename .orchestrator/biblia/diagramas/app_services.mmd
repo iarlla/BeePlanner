@@ -82,7 +82,6 @@ flowchart LR
   n_app_services_notion_import_service_py_importar_metas -->|escreve| n_entidade_dim_metas
   n_app_services_notion_import_service_py_importar_metas -->|escreve| n_entidade_dim_subcategorias
   n_app_services_notion_import_service_py_importar_metas -->|implementa| n_regra_dml_em_transacao
-  n_app_controllers_sync_controller_py -->|importa| n_app_services_google_tasks_service_py
   n_app_controllers_sync_controller_py_SyncController -->|chama| n_app_services_google_tasks_service_py_sincronizar
   n_app_controllers_sync_controller_py_SyncController -->|chama| n_app_services_google_tasks_service_py_obter_servicos
   n_app_views_janela_relato_py_construir_relato -->|chama| n_app_services_email_service_py_enviar_com_ata
@@ -97,6 +96,9 @@ flowchart LR
   n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_tasks_service_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_tasks_service_py_obter_servicos
   n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_tasks_service_py_sincronizar
+  n_app_controllers_sync_controller_py -->|importa| n_app_services_google_tasks_service_py
+  n_app_controllers_sync_controller_py -.->|chama| n_app_services_google_tasks_service_py_obter_servicos
+  n_app_controllers_sync_controller_py -.->|chama| n_app_services_google_tasks_service_py_sincronizar
   n_app_services_calculo_logistico_service_py_calcular_dias_alvo -->|pertence| n_app_services_calculo_logistico_service_py
   n_app_services_email_service_py_enviar_com_ata -->|pertence| n_app_services_email_service_py
   n_app_services_email_service_py_enviar_email -->|pertence| n_app_services_email_service_py

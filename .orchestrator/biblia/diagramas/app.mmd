@@ -1,20 +1,45 @@
 flowchart LR
   n_app___init___py["app/__init__.py"]
+  n_app_config_configuracao_py["app/config/configuracao.py"]
+  n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
+  n_app_controllers_dashboard_controller_py["app/controllers/dashboard_controller.py"]
+  n_app_controllers_dashboard_controller_py_DashboardController["app/controllers/dashboard_controller.py#35;DashboardController"]
+  n_app_controllers_meta_controller_py["app/controllers/meta_controller.py"]
+  n_app_controllers_meta_controller_py_MetaController["app/controllers/meta_controller.py#35;MetaController"]
+  n_app_controllers_sync_controller_py["app/controllers/sync_controller.py"]
+  n_app_controllers_sync_controller_py_SyncController["app/controllers/sync_controller.py#35;SyncController"]
   n_app_main_py["app/main.py"]
   n_app_main_py_executar["app/main.py#35;executar"]
   n_app_main_py_main["app/main.py#35;main"]
+  n_app_models_banco_py["app/models/banco.py"]
+  n_app_models_banco_py_conectar["app/models/banco.py#35;conectar"]
   n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
   n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
   n_app_views_janela_relato_py_construir_relato["app/views/janela_relato.py#35;construir_relato"]
   n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
   n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
-  n_app_main_py -->|importa| n_app_views_dashboard_dashboard_view_py
-  n_app_main_py -->|importa| n_app_views_metas_metas_view_py
-  n_app_main_py -->|importa| n_app_views_janela_relato_py
-  n_app_main_py_main -->|pertence| n_app_main_py
+  n_tests_unit_test_main_py["tests/unit/test_main.py"]
   n_app_main_py_main -->|chama| n_app_views_dashboard_dashboard_view_py_construir_dashboard
   n_app_main_py_main -->|chama| n_app_views_metas_metas_view_py_construir_metas
   n_app_main_py_main -->|chama| n_app_views_janela_relato_py_construir_relato
-  n_app_main_py_executar -->|pertence| n_app_main_py
   n_app_main_py_executar -->|chama| n_app_main_py_main
+  n_app_main_py_executar -->|pertence| n_app_main_py
+  n_app_main_py_main -->|pertence| n_app_main_py
+  n_app_main_py -->|importa| n_app_config_configuracao_py
+  n_app_main_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_app_main_py -->|importa| n_app_controllers_dashboard_controller_py
+  n_app_main_py -.->|chama| n_app_controllers_dashboard_controller_py_DashboardController
+  n_app_main_py -->|importa| n_app_controllers_meta_controller_py
+  n_app_main_py -.->|chama| n_app_controllers_meta_controller_py_MetaController
+  n_app_main_py -->|importa| n_app_controllers_sync_controller_py
+  n_app_main_py -.->|chama| n_app_controllers_sync_controller_py_SyncController
+  n_app_main_py -->|importa| n_app_models_banco_py
+  n_app_main_py -.->|chama| n_app_models_banco_py_conectar
+  n_app_main_py -->|importa| n_app_views_dashboard_dashboard_view_py
+  n_app_main_py -.->|chama| n_app_views_dashboard_dashboard_view_py_construir_dashboard
+  n_app_main_py -->|importa| n_app_views_janela_relato_py
+  n_app_main_py -.->|chama| n_app_views_janela_relato_py_construir_relato
+  n_app_main_py -->|importa| n_app_views_metas_metas_view_py
+  n_app_main_py -.->|chama| n_app_views_metas_metas_view_py_construir_metas
+  n_tests_unit_test_main_py -->|importa| n_app___init___py

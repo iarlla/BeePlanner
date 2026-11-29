@@ -44,19 +44,13 @@ source venv/bin/activate
 ```
 
 ## 4. Instalação de Dependências
-Crie um arquivo requirements.txt na raiz e instale:
+O projeto já tem um `requirements.txt` na raiz, com as dependências fixadas (incluindo `flet==1.1.4` para a UI). Instale:
 
 ```bash
-pandas
-psycopg2-binary
-pytest
+venv/bin/pip install -r requirements.txt
 ```
 
-Execute:
-
-```bash
-pip install -r requirements.txt
-```
+A UI é feita em Flet. Para abri-la, rode `venv/bin/python -m app.main` a partir da raiz do repositório.
 
 ## 5. Configuração do Google Cloud (Opcional para Fase 1)
 Para o script de sincronização (google_tasks_sync.gs):

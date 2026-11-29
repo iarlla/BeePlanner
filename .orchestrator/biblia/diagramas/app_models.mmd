@@ -8,6 +8,7 @@ flowchart LR
   n_app_controllers_meta_controller_py_MetaController["app/controllers/meta_controller.py#35;MetaController"]
   n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
+  n_app_main_py["app/main.py"]
   n_app_models___init___py["app/models/__init__.py"]
   n_app_models_banco_py["app/models/banco.py"]
   n_app_models_banco_py_conectar["app/models/banco.py#35;conectar"]
@@ -50,8 +51,10 @@ flowchart LR
   n_app_models_subcategoria_py_listar_subcategorias["app/models/subcategoria.py#35;listar_subcategorias"]
   n_app_services_email_service_py["app/services/email_service.py"]
   n_app_services_google_tasks_service_py["app/services/google_tasks_service.py"]
+  n_app_views_components_cartao_meta_py["app/views/components/cartao_meta.py"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
+  n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
   n_contrato_schema_meta_entity["contrato:schema-meta-entity"]
   n_entidade_dim_calendario["entidade:dim-calendario"]
   n_entidade_dim_frequencias["entidade:dim-frequencias"]
@@ -67,9 +70,13 @@ flowchart LR
   n_regra_um_checkin_por_meta_dia["regra:um-checkin-por-meta-dia"]
   n_scripts_python_gerar_data_padrao_py["scripts/python/gerar_data_padrao.py"]
   n_tests_contract_test_contrato_meta_entity_py["tests/contract/test_contrato_meta_entity.py"]
+  n_tests_unit_controllers_test_calendario_controller_py["tests/unit/controllers/test_calendario_controller.py"]
+  n_tests_unit_controllers_test_dashboard_controller_py["tests/unit/controllers/test_dashboard_controller.py"]
+  n_tests_unit_controllers_test_meta_controller_py["tests/unit/controllers/test_meta_controller.py"]
   n_tests_unit_models_test_calendario_py["tests/unit/models/test_calendario.py"]
   n_tests_unit_models_test_consulta_py["tests/unit/models/test_consulta.py"]
   n_tests_unit_models_test_datas_py["tests/unit/models/test_datas.py"]
+  n_tests_unit_models_test_de_para_py["tests/unit/models/test_de_para.py"]
   n_tests_unit_models_test_execucao_py["tests/unit/models/test_execucao.py"]
   n_tests_unit_models_test_frequencia_py["tests/unit/models/test_frequencia.py"]
   n_tests_unit_models_test_gravacao_py["tests/unit/models/test_gravacao.py"]
@@ -78,6 +85,7 @@ flowchart LR
   n_tests_unit_models_test_subcategoria_py["tests/unit/models/test_subcategoria.py"]
   n_tests_unit_services_test_google_tasks_service_py["tests/unit/services/test_google_tasks_service.py"]
   n_tests_unit_views_test_email_relato_py["tests/unit/views/test_email_relato.py"]
+  n_tests_unit_views_test_metas_view_py["tests/unit/views/test_metas_view.py"]
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_banco_py_conectar
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_periodo
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_referencia_padrao
@@ -99,24 +107,36 @@ flowchart LR
   n_app_models_meta_py_listar_metas -->|le| n_entidade_dim_metas
   n_app_models_meta_py_salvar_meta -->|escreve| n_entidade_dim_metas
   n_app_services_google_tasks_service_py -->|importa| n_app_models_gravacao_py
-  n_app_controllers_meta_controller_py -->|importa| n_app_models_meta_py
-  n_app_controllers_meta_controller_py -->|importa| n_app_models_de_para_py
   n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_listar_metas
   n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_salvar_meta
   n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_de_para_py_aplicar_de_para
-  n_app_controllers_calendario_controller_py -->|importa| n_app_models_calendario_py
-  n_app_controllers_calendario_controller_py -->|importa| n_app_models_consulta_py
   n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_calendario_py_listar_dias
   n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_consulta_py_buscar_itens
   n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_execucao_py_listar_execucoes
-  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_meta_py
-  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_execucao_py
   n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_execucao_py_contar_por_meta
   n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_meta_py_listar_metas
-  n_app_models_de_para_py_aplicar_de_para -->|pertence| n_app_models_de_para_py
   n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_de_para_eixos
   n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_dml_em_transacao
   n_app_models_de_para_py_aplicar_de_para -->|escreve| n_entidade_dim_metas
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_calendario_py
+  n_app_controllers_calendario_controller_py -.->|chama| n_app_models_calendario_py_listar_dias
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_consulta_py
+  n_app_controllers_calendario_controller_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_execucao_py
+  n_app_controllers_calendario_controller_py -.->|chama| n_app_models_execucao_py_listar_execucoes
+  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_execucao_py
+  n_app_controllers_dashboard_controller_py -.->|chama| n_app_models_execucao_py_contar_por_meta
+  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_meta_py
+  n_app_controllers_dashboard_controller_py -.->|chama| n_app_models_meta_py_listar_metas
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_de_para_py
+  n_app_controllers_meta_controller_py -.->|chama| n_app_models_de_para_py_aplicar_de_para
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_frequencia_py
+  n_app_controllers_meta_controller_py -.->|chama| n_app_models_frequencia_py_listar_frequencias
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_meta_py
+  n_app_controllers_meta_controller_py -.->|chama| n_app_models_meta_py_listar_metas
+  n_app_controllers_meta_controller_py -.->|chama| n_app_models_meta_py_salvar_meta
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_subcategoria_py
+  n_app_controllers_meta_controller_py -.->|chama| n_app_models_subcategoria_py_listar_subcategorias
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_banco_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_banco_py_conectar
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_consulta_py
@@ -125,6 +145,8 @@ flowchart LR
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_periodo_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_periodo
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_referencia_padrao
+  n_app_main_py -->|importa| n_app_models_banco_py
+  n_app_main_py -.->|chama| n_app_models_banco_py_conectar
   n_app_models_banco_py_conectar -->|pertence| n_app_models_banco_py
   n_app_models_banco_py -->|importa| n_app_config_configuracao_py
   n_app_models_calendario_py_DiaCalendario -->|pertence| n_app_models_calendario_py
@@ -137,6 +159,7 @@ flowchart LR
   n_app_models_datas_py_rotulo_semana -->|pertence| n_app_models_datas_py
   n_app_models_datas_py_semana_iso -->|pertence| n_app_models_datas_py
   n_app_models_datas_py_semanas_no_ano -->|pertence| n_app_models_datas_py
+  n_app_models_de_para_py_aplicar_de_para -->|pertence| n_app_models_de_para_py
   n_app_models_execucao_py_Execucao -->|pertence| n_app_models_execucao_py
   n_app_models_execucao_py_contar_por_meta -->|pertence| n_app_models_execucao_py
   n_app_models_execucao_py_listar_execucoes -->|pertence| n_app_models_execucao_py
@@ -160,6 +183,7 @@ flowchart LR
   n_app_services_email_service_py -.->|chama| n_app_models_datas_py_dia_do_ano
   n_app_services_email_service_py -.->|chama| n_app_models_datas_py_semana_iso
   n_app_services_google_tasks_service_py -->|importa| n_app_models___init___py
+  n_app_views_components_cartao_meta_py -->|importa| n_app_models_meta_py
   n_app_views_email_relato_py -->|importa| n_app_models_consulta_py
   n_app_views_email_relato_py -->|importa| n_app_models_datas_py
   n_app_views_email_relato_py -.->|chama| n_app_models_datas_py_rotulo_semana
@@ -171,10 +195,26 @@ flowchart LR
   n_app_views_janela_relato_py -->|importa| n_app_models_periodo_py
   n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_periodo
   n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_referencia_padrao
+  n_app_views_metas_metas_view_py -->|importa| n_app_models_meta_py
+  n_app_views_metas_metas_view_py -.->|chama| n_app_models_meta_py_Meta
   n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py
   n_scripts_python_gerar_data_padrao_py -.->|chama| n_app_models_datas_py_semana_iso
   n_tests_contract_test_contrato_meta_entity_py -->|importa| n_app_models_meta_py
   n_tests_contract_test_contrato_meta_entity_py -.->|chama| n_app_models_meta_py_Meta
+  n_tests_unit_controllers_test_calendario_controller_py -->|importa| n_app_models_calendario_py
+  n_tests_unit_controllers_test_calendario_controller_py -.->|chama| n_app_models_calendario_py_DiaCalendario
+  n_tests_unit_controllers_test_calendario_controller_py -->|importa| n_app_models_consulta_py
+  n_tests_unit_controllers_test_calendario_controller_py -.->|chama| n_app_models_consulta_py_Item
+  n_tests_unit_controllers_test_calendario_controller_py -->|importa| n_app_models_execucao_py
+  n_tests_unit_controllers_test_calendario_controller_py -.->|chama| n_app_models_execucao_py_Execucao
+  n_tests_unit_controllers_test_dashboard_controller_py -->|importa| n_app_models_meta_py
+  n_tests_unit_controllers_test_dashboard_controller_py -.->|chama| n_app_models_meta_py_Meta
+  n_tests_unit_controllers_test_meta_controller_py -->|importa| n_app_models_frequencia_py
+  n_tests_unit_controllers_test_meta_controller_py -.->|chama| n_app_models_frequencia_py_Frequencia
+  n_tests_unit_controllers_test_meta_controller_py -->|importa| n_app_models_meta_py
+  n_tests_unit_controllers_test_meta_controller_py -.->|chama| n_app_models_meta_py_Meta
+  n_tests_unit_controllers_test_meta_controller_py -->|importa| n_app_models_subcategoria_py
+  n_tests_unit_controllers_test_meta_controller_py -.->|chama| n_app_models_subcategoria_py_Subcategoria
   n_tests_unit_models_test_calendario_py -->|importa| n_app_models___init___py
   n_tests_unit_models_test_calendario_py -->|importa| n_app_models_calendario_py
   n_tests_unit_models_test_calendario_py -.->|chama| n_app_models_calendario_py_DiaCalendario
@@ -184,6 +224,8 @@ flowchart LR
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
   n_tests_unit_models_test_datas_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_de_para_py -->|importa| n_app_models_de_para_py
+  n_tests_unit_models_test_de_para_py -.->|chama| n_app_models_de_para_py_aplicar_de_para
   n_tests_unit_models_test_execucao_py -->|importa| n_app_models___init___py
   n_tests_unit_models_test_execucao_py -->|importa| n_app_models_execucao_py
   n_tests_unit_models_test_execucao_py -.->|chama| n_app_models_execucao_py_Execucao
@@ -211,3 +253,5 @@ flowchart LR
   n_tests_unit_services_test_google_tasks_service_py -->|importa| n_app_models___init___py
   n_tests_unit_views_test_email_relato_py -->|importa| n_app_models_consulta_py
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
+  n_tests_unit_views_test_metas_view_py -->|importa| n_app_models_meta_py
+  n_tests_unit_views_test_metas_view_py -.->|chama| n_app_models_meta_py_Meta

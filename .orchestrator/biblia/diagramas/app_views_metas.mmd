@@ -3,16 +3,25 @@ flowchart LR
   n_app_controllers_meta_controller_py_MetaController["app/controllers/meta_controller.py#35;MetaController"]
   n_app_main_py["app/main.py"]
   n_app_main_py_main["app/main.py#35;main"]
+  n_app_models_meta_py["app/models/meta.py"]
+  n_app_models_meta_py_Meta["app/models/meta.py#35;Meta"]
   n_app_views_components_cartao_meta_py["app/views/components/cartao_meta.py"]
   n_app_views_components_cartao_meta_py_cartao_meta["app/views/components/cartao_meta.py#35;cartao_meta"]
   n_app_views_metas___init___py["app/views/metas/__init__.py"]
   n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
   n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
+  n_tests_unit_views_test_metas_view_py["tests/unit/views/test_metas_view.py"]
   n_app_views_metas_metas_view_py -->|importa| n_app_controllers_meta_controller_py
-  n_app_views_metas_metas_view_py -->|importa| n_app_views_components_cartao_meta_py
-  n_app_views_metas_metas_view_py_construir_metas -->|pertence| n_app_views_metas_metas_view_py
   n_app_views_metas_metas_view_py_construir_metas -->|chama| n_app_controllers_meta_controller_py_MetaController
   n_app_views_metas_metas_view_py_construir_metas -->|chama| n_app_views_components_cartao_meta_py_cartao_meta
-  n_app_main_py -->|importa| n_app_views_metas_metas_view_py
   n_app_main_py_main -->|chama| n_app_views_metas_metas_view_py_construir_metas
   n_app_views_metas_metas_view_py -->|pertence| n_app_views_metas___init___py
+  n_app_main_py -->|importa| n_app_views_metas_metas_view_py
+  n_app_main_py -.->|chama| n_app_views_metas_metas_view_py_construir_metas
+  n_app_views_metas_metas_view_py_construir_metas -->|pertence| n_app_views_metas_metas_view_py
+  n_app_views_metas_metas_view_py -->|importa| n_app_models_meta_py
+  n_app_views_metas_metas_view_py -.->|chama| n_app_models_meta_py_Meta
+  n_app_views_metas_metas_view_py -->|importa| n_app_views_components_cartao_meta_py
+  n_app_views_metas_metas_view_py -.->|chama| n_app_views_components_cartao_meta_py_cartao_meta
+  n_tests_unit_views_test_metas_view_py -->|importa| n_app_views_metas_metas_view_py
+  n_tests_unit_views_test_metas_view_py -.->|chama| n_app_views_metas_metas_view_py_construir_metas

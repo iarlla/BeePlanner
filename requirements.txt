@@ -5,4 +5,5 @@ google-api-python-client
 google-auth-oauthlib
 tzdata
 pytest
-jsonschema
+jsonschema==4.26.0
+flet==1.1.4

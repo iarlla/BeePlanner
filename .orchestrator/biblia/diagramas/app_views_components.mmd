@@ -1,4 +1,5 @@
 flowchart LR
+  n_app_models_meta_py["app/models/meta.py"]
   n_app_views_components___init___py["app/views/components/__init__.py"]
   n_app_views_components_cartao_meta_py["app/views/components/cartao_meta.py"]
   n_app_views_components_cartao_meta_py_cartao_meta["app/views/components/cartao_meta.py#35;cartao_meta"]
@@ -8,9 +9,18 @@ flowchart LR
   n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
   n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
   n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
-  n_app_views_dashboard_dashboard_view_py -->|importa| n_app_views_components_roda_da_vida_py
+  n_tests_unit_views_test_metas_view_py["tests/unit/views/test_metas_view.py"]
+  n_tests_unit_views_test_roda_da_vida_py["tests/unit/views/test_roda_da_vida.py"]
   n_app_views_dashboard_dashboard_view_py_construir_dashboard -->|chama| n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica
-  n_app_views_metas_metas_view_py -->|importa| n_app_views_components_cartao_meta_py
   n_app_views_metas_metas_view_py_construir_metas -->|chama| n_app_views_components_cartao_meta_py_cartao_meta
   n_app_views_components_cartao_meta_py_cartao_meta -->|pertence| n_app_views_components_cartao_meta_py
+  n_app_views_components_cartao_meta_py -->|importa| n_app_models_meta_py
   n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica -->|pertence| n_app_views_components_roda_da_vida_py
+  n_app_views_dashboard_dashboard_view_py -->|importa| n_app_views_components_roda_da_vida_py
+  n_app_views_dashboard_dashboard_view_py -.->|chama| n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica
+  n_app_views_metas_metas_view_py -->|importa| n_app_views_components_cartao_meta_py
+  n_app_views_metas_metas_view_py -.->|chama| n_app_views_components_cartao_meta_py_cartao_meta
+  n_tests_unit_views_test_metas_view_py -->|importa| n_app_views_components_cartao_meta_py
+  n_tests_unit_views_test_metas_view_py -.->|chama| n_app_views_components_cartao_meta_py_cartao_meta
+  n_tests_unit_views_test_roda_da_vida_py -->|importa| n_app_views_components_roda_da_vida_py
+  n_tests_unit_views_test_roda_da_vida_py -.->|chama| n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica

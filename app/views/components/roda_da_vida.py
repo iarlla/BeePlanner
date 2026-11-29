@@ -1,49 +1,66 @@
-import flet as ft
-import flet.canvas as cv
+"""Componente visual da Roda da Vida: teia, eixos e polígono de progresso."""
+
 import math
 
-def desenhar_roda_dinamica(quantidade_eixos, raio=100, centro_x=150, centro_y=150):
-    elementos_desenho = []
-    
-    # Prevenção de erro (mínimo de 3 eixos)
-    n_eixos = max(3, quantidade_eixos)
-    angulo_base = (2 * math.pi) / n_eixos
-    
-    # 1. Desenhar a Teia (Polígono de Fundo)
-    caminho_poligono = cv.Path(
-        elements=[],
-        paint=ft.Paint(
-            style=ft.PaintStyle.STROKE,
-            color=ft.colors.BLUE_GREY_700,
-            stroke_width=1
-        )
-    )
-    
-    for i in range(n_eixos):
-        angulo_atual = (i * angulo_base) - (math.pi / 2)
-        
-        # Aplicando a fórmula matemática
-        x = centro_x + raio * math.cos(angulo_atual)
-        y = centro_y + raio * math.sin(angulo_atual)
-        
-        # Se for o primeiro ponto, movemos o "pincel" para lá
-        if i == 0:
-            caminho_poligono.elements.append(cv.Path.MoveTo(x, y))
-        else:
-            caminho_poligono.elements.append(cv.Path.LineTo(x, y))
-            
-        # 2. Desenhar as linhas saindo do centro até a borda (os Eixos)
-        linha_eixo = cv.Path(
-            elements=[cv.Path.MoveTo(centro_x, centro_y), cv.Path.LineTo(x, y)],
-            paint=ft.Paint(style=ft.PaintStyle.STROKE, color=ft.colors.BLUE_GREY_700)
-        )
-        elementos_desenho.append(linha_eixo)
-        
-    # Fechar o polígono ligando o último ponto ao primeiro
-    caminho_poligono.elements.append(cv.Path.Close())
-    elementos_desenho.append(caminho_poligono)
-    
-    return elementos_desenho
+import flet as ft
+import flet.canvas as cv
 
-# Exemplo de uso na página principal do Flet:
-# tela_canvas = cv.Canvas(shapes=desenhar_roda_dinamica(6)) # Hexágono
+MIN_EIXOS = 3
+MAX_EIXOS = 12
+
+
+def _ponto(i: int, n: int, raio: float, cx: float, cy: float) -> tuple[float, float]:
+    angulo = (i * 2 * math.pi / n) - (math.pi / 2)
+    return cx + raio * math.cos(angulo), cy + raio * math.sin(angulo)
+
+
+def _poligono(pontos: list[tuple[float, float]], paint: ft.Paint) -> cv.Path:
+    elementos: list = [cv.Path.MoveTo(*pontos[0])]
+    elementos += [cv.Path.LineTo(x, y) for x, y in pontos[1:]]
+    elementos.append(cv.Path.Close())
+    return cv.Path(elements=elementos, paint=paint)
+
+
+def desenhar_roda_dinamica(
+    quantidade_eixos: int,
+    raio: float = 100,
+    centro_x: float = 150,
+    centro_y: float = 150,
+    valores: list[float] | None = None,
+) -> list:
+    """Monta as shapes da roda: um eixo por área, a teia e, se houver valores, o progresso."""
+    if not MIN_EIXOS <= quantidade_eixos <= MAX_EIXOS:
+        raise ValueError(
+            f"A roda precisa de {MIN_EIXOS} a {MAX_EIXOS} eixos (recebeu {quantidade_eixos})."
+        )
+    if valores is not None and len(valores) != quantidade_eixos:
+        raise ValueError(
+            f"Esperava {quantidade_eixos} valores, recebeu {len(valores)}."
+        )
+
+    n = quantidade_eixos
+    traco = ft.Paint(style=ft.PaintingStyle.STROKE, color=ft.Colors.BLUE_GREY_700, stroke_width=1)
+    bordas = [_ponto(i, n, raio, centro_x, centro_y) for i in range(n)]
+
+    shapes: list = [
+        cv.Path(
+            elements=[cv.Path.MoveTo(centro_x, centro_y), cv.Path.LineTo(x, y)],
+            paint=traco,
+        )
+        for x, y in bordas
+    ]
+    shapes.append(_poligono(bordas, traco))
+
+    if valores is not None:
+        progresso = [
+            _ponto(i, n, raio * min(1.0, max(0.0, float(v))), centro_x, centro_y)
+            for i, v in enumerate(valores)
+        ]
+        shapes.append(
+            _poligono(
+                progresso,
+                ft.Paint(style=ft.PaintingStyle.FILL, color=ft.Colors.with_opacity(0.4, ft.Colors.AMBER)),
+            )
+        )
+
+    return shapes

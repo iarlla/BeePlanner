@@ -81,7 +81,7 @@ Script `Google Apps Script` que roda diariamente para capturar tarefas concluíd
 
 ### 3. Diário de Bordo / Ata (Python App) 🆕
 
-Ferramenta desktop desenvolvida em Python (`Tkinter`) para formalizar o encerramento do dia.
+Interface em Flet (`app/views/janela_relato.py`), aberta pelo `app/main.py` ou pelo atalho `scripts/python/agenda_email.py`, para formalizar o encerramento do dia e enviar os relatos.
 
 * **Feature:** Envio de e-mail formatado via SMTP (Gmail).
 * **Padronização:** Assunto automático com o "Dia do Ano" (ex: *Ata do dia 45*), facilitando a busca futura.
@@ -106,28 +106,25 @@ Execute os scripts na ordem:
 3. Importe o CSV gerado por `calc_metas_2026.py` para a tabela `dim_metas`.
 4. Views em `database/views/`: `vw_dashboard_final.sql`, `vw_expectativa_metas.sql` e `vw_radar_roda_da_vida.sql`
 
-### 2. Configuração do App de Diário (Daily Ops)
+### 2. Configuração do App (Flet)
 
-As ferramentas de envio de email localizadas em `scripts/python/`:
+A interface é feita em Flet. Não há mais Tkinter: a janela de relato antiga foi migrada para Flet.
 
-1. Edite o arquivo `agenda_email.py` com suas credenciais de App (ou configure variáveis de ambiente):
-```python
-EMAIL_REMETENTE = "seu_email@gmail.com"
-EMAIL_SENHA = "sua_senha_de_app" # NÃO use sua senha real, gere uma App Password
-
-```
-
-
-2. Instale dependências (se necessário):
-O script utiliza bibliotecas nativas (`tkinter`, `smtplib`, `datetime`, `locale`).
-3. Execução:
+1. Instale as dependências na raiz do repositório. O `requirements.txt` fixa `flet` (versão `1.1.4`) junto com as demais bibliotecas:
 ```bash
-python scripts/python/agenda_email.py
-
+venv/bin/pip install -r requirements.txt
+```
+2. Configure as credenciais de App do Gmail (App Password, nunca a senha real) no `.env`, conforme `app/config/`. Não versione o `.env`.
+3. Execução da aplicação principal (navegação entre dashboard, metas e relato), a partir da **raiz do repositório**:
+```bash
+venv/bin/python -m app.main
+```
+4. Atalho de envio manual dos relatos. `scripts/python/agenda_email.py` não tem lógica própria: apenas abre a view Flet de relato (`abrir_janela`):
+```bash
+venv/bin/python scripts/python/agenda_email.py
 ```
 
-
-*Isso abrirá uma interface gráfica para digitar o resumo do dia e enviar para o email cadastrado.*
+*A view de relato permite escolher o tipo (diário, semanal, mensal ou anual), o destinatário, editar o HTML e enviar. No diário, o envio inclui a ata do dia.*
 
 ### 4. Agendamento dos relatos (CLI)
 
