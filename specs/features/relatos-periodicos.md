@@ -4,7 +4,7 @@ Data: 2026-11-29 · Status: rascunho para aprovação
 
 ## Intenção
 
-`scripts/python/agenda_email.py` nasceu como um jeito de guardar a ata do dia: uma janela Tkinter monta um HTML, grava em `diario_bordo` (PostgreSQL) e envia por SMTP. Ele passa a ser **o script padrão de envio de relatos**, em quatro tipos: **diário, semanal, mensal e anual**. Cada relato informa **as tarefas e os eventos do período e o status de cada um**.
+`scripts/python/agenda_email.py` (removido na F16; ver app/controllers/metas_cli.py / app.main) nasceu como um jeito de guardar a ata do dia: uma janela Tkinter monta um HTML, grava em `diario_bordo` (PostgreSQL) e envia por SMTP. Ele passa a ser **o script padrão de envio de relatos**, em quatro tipos: **diário, semanal, mensal e anual**. Cada relato informa **as tarefas e os eventos do período e o status de cada um**.
 
 ## Objetivos
 
@@ -27,7 +27,7 @@ Data: 2026-11-29 · Status: rascunho para aprovação
 
 ## Decisões tomadas
 
-1. **Banco: PostgreSQL**, o único. O `scripts/daily_ops/seed_from_csv.py` sai do SQLite e grava no Postgres, usando `dim_metas.subcategoria_id` como na tabela de lá.
+1. **Banco: PostgreSQL**, o único. O `scripts/daily_ops/seed_from_csv.py` (removido na F16; ver app/controllers/metas_cli.py / app.main) sai do SQLite e grava no Postgres, usando `dim_metas.subcategoria_id` como na tabela de lá.
 2. **Semana do ano: ISO 8601** (começa na segunda; a semana 1 contém a primeira quinta-feira).
    - Python: `date.isocalendar()`, nunca `strftime('%U')` ou `'%V'`.
    - SQL: `EXTRACT(ISOYEAR/WEEK ...)`, `to_char(..., 'IYYY-IW')`.
@@ -37,7 +37,7 @@ Data: 2026-11-29 · Status: rascunho para aprovação
 3. **Dia da semana: ISO**, segunda = 1 … domingo = 7.
    - Python: `isoweekday()`. SQL: `ISODOW`.
    - Vale para `Gerador_de_Calendário.py`, `generate_calendar.py` e o CSV `dim_calendario`.
-4. **Fonte das tarefas e dos eventos: Google, sincronizado por Python.** Hoje `scripts/apps_script/google_tasks_sync.gs` só faz `appendRow` numa planilha e não alcança o Postgres, que roda em `localhost`. Ele é substituído por `relatos/sync_google.py`, que lê as APIs do Google Tasks e do Google Calendar e grava direto no Postgres.
+4. **Fonte das tarefas e dos eventos: Google, sincronizado por Python.** Hoje `scripts/apps_script/google_tasks_sync.gs` (removido na F16; ver app/controllers/metas_cli.py / app.main) só faz `appendRow` numa planilha e não alcança o Postgres, que roda em `localhost`. Ele é substituído por `relatos/sync_google.py`, que lê as APIs do Google Tasks e do Google Calendar e grava direto no Postgres.
    - Roda no Linux e no Windows pelo mesmo agendador, logo antes de cada relato.
    - O banco não fica exposto.
    - Na primeira vez, o usuário autoriza a conta Google no navegador (OAuth de app instalado; token salvo localmente e fora do git).
@@ -92,7 +92,7 @@ Tabela nova `fact_itens_agenda` (o nome final fica a critério do builder):
 - **Upsert** por `(origem, id_externo)`. Cancelamentos e conclusões atualizam o status. Nada é apagado.
 - **Comando:** `python -m relatos sync`. A CLI de relatos roda o sync antes de montar o relato, a menos que se passe `--sem-sync`.
 
-### Pacote `scripts/python/relatos/`
+### Pacote `scripts/python/relatos/` (removido na F16; ver app/controllers/metas_cli.py / app.main)
 
 - `periodo.py`: `periodo(tipo, referencia) -> (inicio, fim, rotulo)` para os quatro tipos.
   - Diário = o dia; semanal = semana ISO de segunda a domingo; mensal = o mês; anual = o ano.
@@ -110,7 +110,7 @@ Tabela nova `fact_itens_agenda` (o nome final fica a critério do builder):
   - `--simular` gera o HTML sem enviar.
   - Código de saída diferente de zero em caso de falha, para o agendador perceber.
 - `janela.py`: a janela Tkinter atual, com a escolha do tipo de relato e do destinatário.
-- `scripts/python/agenda_email.py`: continua existindo como atalho que abre a janela.
+- `scripts/python/agenda_email.py` (removido na F16; ver app/controllers/metas_cli.py / app.main): continua existindo como atalho que abre a janela.
 
 ### Configuração (`.env`)
 
