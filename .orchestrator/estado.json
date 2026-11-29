@@ -20,8 +20,12 @@
       "biblia_vazia": false
     },
     "F03": {
-      "status": "aprovada",
-      "nivel": "padrao"
+      "status": "concluida_com_pendencias",
+      "branch": "orq/F03",
+      "base": "main",
+      "base_sha": "c2111ba45923a386729b6712467854a40d3e0012",
+      "nivel": "padrao",
+      "biblia_vazia": false
     },
     "F04": {
       "status": "planejada",
@@ -114,24 +118,24 @@
       "untracked_antes": []
     },
     "F03/T01": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F03/T02": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 2,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F03/T03": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "bloqueada",
+      "tentativas": 2,
       "modelo": null,
-      "motivo": null,
+      "motivo": "escada esgotada: tipo implementar-complexo -> sonnet; risco alto: +1 degrau; tentativa 2: +1 degrau(s); passou do topo da escada. Reprovação da tentativa 1 (validador): _coletar_eventos descarta eventos cancelados sem start no sync incremental (showDeleted=true), então o status de eventos já gravados nunca vira 'cancelada'. Correção sugerida: UPDATE fact_itens_agenda SET status='cancelada' WHERE origem='google_calendar' AND id_externo=%s para cancelled sem start, na mesma transação.",
       "untracked_antes": []
     },
     "F04/T01": {

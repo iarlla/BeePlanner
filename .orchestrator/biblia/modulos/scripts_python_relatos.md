@@ -1,6 +1,6 @@
 # Módulo scripts/python/relatos
 
-49 nós (planejado 34, implementado 15)
+49 nós (planejado 25, implementado 24)
 
 - `scripts/python/relatos/__init__.py` (modulo, implementado)
 - `scripts/python/relatos/__main__.py` (modulo, planejado) — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.
@@ -30,11 +30,11 @@
 - `scripts/python/relatos/envio.py#salvar_ata` (funcao, planejado) — Upsert da ata em diario_bordo por data_diario, com dia do ano e semana ISO. · `def salvar_ata(conn, dia: date, html: str) -> None`
 - `scripts/python/relatos/google_api.py` (modulo, planejado) — Autenticação OAuth de app instalado e criação dos clientes Tasks/Calendar, com import tardio das bibliotecas Google.
 - `scripts/python/relatos/google_api.py#obter_servicos` (funcao, planejado) — Carrega ou renova o token salvo fora do git (abre o navegador só na 1a vez) e devolve os serviços tasks v1 e calendar v3. · `def obter_servicos(config: Config) -> tuple[Any, Any]`
-- `scripts/python/relatos/gravacao.py` (modulo, planejado) — Escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais.
-- `scripts/python/relatos/gravacao.py#gravar_marcador` (funcao, planejado) — Grava (upsert) o marcador da fonte após sync bem-sucedido. · `def gravar_marcador(conn, fonte: str, valor: datetime) -> None`
-- `scripts/python/relatos/gravacao.py#ler_marcador` (funcao, planejado) — Lê o marcador da última sincronização da fonte; None na primeira execução. · `def ler_marcador(conn, fonte: str) -> datetime | None`
-- `scripts/python/relatos/gravacao.py#registrar_checkins` (funcao, planejado) — Para tarefas concluídas que casam com dim_metas.titulo, preenche meta_id e insere em fact_execucoes com ON CONFLICT DO NOTHING. · `def registrar_checkins(conn, itens: list[dict]) -> int`
-- `scripts/python/relatos/gravacao.py#upsert_itens` (funcao, planejado) — Grava itens por ON CONFLICT (origem, id_externo) DO UPDATE, sem apagar nada; devolve a quantidade gravada. · `def upsert_itens(conn, itens: list[dict]) -> int`
+- `scripts/python/relatos/gravacao.py` (modulo, implementado) — Escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais.
+- `scripts/python/relatos/gravacao.py#gravar_marcador` (funcao, implementado) — Grava (upsert) o marcador da fonte após sync bem-sucedido. · `def gravar_marcador(conn, fonte: str, valor: datetime) -> None`
+- `scripts/python/relatos/gravacao.py#ler_marcador` (funcao, implementado) — Lê o marcador da última sincronização da fonte; None na primeira execução. · `def ler_marcador(conn, fonte: str) -> datetime | None`
+- `scripts/python/relatos/gravacao.py#registrar_checkins` (funcao, implementado) — Para tarefas concluídas que casam com dim_metas.titulo, preenche meta_id e insere em fact_execucoes com ON CONFLICT DO NOTHING. · `def registrar_checkins(conn, itens: list[dict]) -> int`
+- `scripts/python/relatos/gravacao.py#upsert_itens` (funcao, implementado) — Grava itens por ON CONFLICT (origem, id_externo) DO UPDATE, sem apagar nada; devolve a quantidade gravada. · `def upsert_itens(conn, itens: list[dict]) -> int`
 - `scripts/python/relatos/janela.py` (modulo, planejado) — Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata.
 - `scripts/python/relatos/janela.py#abrir_janela` (funcao, planejado) — Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata (diário) ou enviar_email. · `def abrir_janela(config: Config | None = None) -> None`
 - `scripts/python/relatos/modelo.py` (modulo, planejado) — Montagem do HTML dos quatro tipos de relato, mantendo o estilo do e-mail atual; funções puras.
@@ -46,8 +46,8 @@
 - `scripts/python/relatos/periodo.py` (modulo, implementado) — Cálculo dos períodos dos relatos (diário, semanal ISO, mensal, anual) e da referência padrão do agendamento.
 - `scripts/python/relatos/periodo.py#periodo` (funcao, implementado) — Devolve início, fim (inclusivos) e rótulo do período que contém a referência; rejeita tipo inválido com ValueError. · `def periodo(tipo: str, referencia: date) -> tuple[date, date, str]`
 - `scripts/python/relatos/periodo.py#referencia_padrao` (funcao, implementado) — Data de referência do período que terminou: hoje para diário e semanal (rodam à noite), ontem para mensal e anual (rodam no dia 1º). · `def referencia_padrao(tipo: str, hoje: date) -> date`
-- `scripts/python/relatos/sync_google.py` (modulo, planejado) — Sincronização Google Tasks e Calendar para o PostgreSQL (substitui scripts/apps_script/google_tasks_sync.gs).
-- `scripts/python/relatos/sync_google.py#mapear_evento` (funcao, planejado) — Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim). · `def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict`
-- `scripts/python/relatos/sync_google.py#mapear_tarefa` (funcao, planejado) — Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado). · `def mapear_tarefa(tarefa: dict, lista_id: str) -> dict`
-- `scripts/python/relatos/sync_google.py#normalizar_titulo` (funcao, planejado) — Normaliza título para casar com dim_metas.titulo: trim nas pontas e casefold. · `def normalizar_titulo(titulo: str) -> str`
+- `scripts/python/relatos/sync_google.py` (modulo, implementado) — Sincronização Google Tasks e Calendar para o PostgreSQL (substitui scripts/apps_script/google_tasks_sync.gs).
+- `scripts/python/relatos/sync_google.py#mapear_evento` (funcao, implementado) — Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim). · `def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict`
+- `scripts/python/relatos/sync_google.py#mapear_tarefa` (funcao, implementado) — Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado). · `def mapear_tarefa(tarefa: dict, lista_id: str) -> dict`
+- `scripts/python/relatos/sync_google.py#normalizar_titulo` (funcao, implementado) — Normaliza título para casar com dim_metas.titulo: trim nas pontas e casefold. · `def normalizar_titulo(titulo: str) -> str`
 - `scripts/python/relatos/sync_google.py#sincronizar` (funcao, planejado) — Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents), desde 1/jan ou desde o marcador, grava itens e check-ins e atualiza marcadores numa transação. · `def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]`

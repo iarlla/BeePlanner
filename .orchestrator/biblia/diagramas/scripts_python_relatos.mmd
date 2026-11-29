@@ -89,32 +89,24 @@ flowchart LR
   n_scripts_python_relatos_config_py_carregar_config -->|le| n_contrato_env_relatos
   n_scripts_python_relatos_banco_py_conectar -->|le| n_contrato_env_relatos
   n_scripts_python_relatos_banco_py -->|importa| n_scripts_python_relatos_config_py
-  n_scripts_python_relatos_sync_google_py_normalizar_titulo -->|pertence| n_scripts_python_relatos_sync_google_py
   n_scripts_python_relatos_sync_google_py_normalizar_titulo -->|implementa| n_regra_checkin_meta_por_titulo
-  n_scripts_python_relatos_sync_google_py_mapear_tarefa -->|pertence| n_scripts_python_relatos_sync_google_py
   n_scripts_python_relatos_sync_google_py_mapear_tarefa -->|implementa| n_regra_status_itens_agenda
   n_scripts_python_relatos_sync_google_py_mapear_tarefa -->|implementa| n_regra_data_local_itens
   n_scripts_python_relatos_sync_google_py_mapear_tarefa -->|le| n_contrato_api_google
-  n_scripts_python_relatos_sync_google_py_mapear_evento -->|pertence| n_scripts_python_relatos_sync_google_py
   n_scripts_python_relatos_sync_google_py_mapear_evento -->|implementa| n_regra_status_itens_agenda
   n_scripts_python_relatos_sync_google_py_mapear_evento -->|implementa| n_regra_data_local_itens
   n_scripts_python_relatos_sync_google_py_mapear_evento -->|le| n_contrato_api_google
-  n_scripts_python_relatos_gravacao_py_upsert_itens -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_upsert_itens -->|escreve| n_entidade_itens_agenda
   n_scripts_python_relatos_gravacao_py_upsert_itens -->|implementa| n_regra_sync_upsert_sem_apagar
-  n_scripts_python_relatos_gravacao_py_registrar_checkins -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|escreve| n_entidade_fact_execucoes
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|le| n_entidade_dim_metas
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|implementa| n_regra_checkin_meta_por_titulo
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|depende| n_regra_um_checkin_por_meta_dia
-  n_scripts_python_relatos_gravacao_py_ler_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_ler_marcador -->|le| n_entidade_sync_google_estado
-  n_scripts_python_relatos_gravacao_py_gravar_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_gravar_marcador -->|escreve| n_entidade_sync_google_estado
   n_scripts_python_relatos_google_api_py_obter_servicos -->|pertence| n_scripts_python_relatos_google_api_py
   n_scripts_python_relatos_google_api_py_obter_servicos -->|depende| n_contrato_api_google
   n_scripts_python_relatos_google_api_py_obter_servicos -->|le| n_contrato_env_relatos
-  n_scripts_python_relatos_sync_google_py_sincronizar -->|pertence| n_scripts_python_relatos_sync_google_py
   n_scripts_python_relatos_sync_google_py_sincronizar -->|chama| n_scripts_python_relatos_sync_google_py_mapear_tarefa
   n_scripts_python_relatos_sync_google_py_sincronizar -->|chama| n_scripts_python_relatos_sync_google_py_mapear_evento
   n_scripts_python_relatos_sync_google_py_sincronizar -->|chama| n_scripts_python_relatos_gravacao_py_upsert_itens
@@ -195,5 +187,13 @@ flowchart LR
   n_scripts_python_relatos_datas_py_rotulo_semana -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semana_iso -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semanas_no_ano -->|pertence| n_scripts_python_relatos_datas_py
+  n_scripts_python_relatos_gravacao_py_gravar_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
+  n_scripts_python_relatos_gravacao_py_ler_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
+  n_scripts_python_relatos_gravacao_py_registrar_checkins -->|pertence| n_scripts_python_relatos_gravacao_py
+  n_scripts_python_relatos_gravacao_py_upsert_itens -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_periodo_py_periodo -->|pertence| n_scripts_python_relatos_periodo_py
   n_scripts_python_relatos_periodo_py_referencia_padrao -->|pertence| n_scripts_python_relatos_periodo_py
+  n_scripts_python_relatos_sync_google_py_mapear_evento -->|pertence| n_scripts_python_relatos_sync_google_py
+  n_scripts_python_relatos_sync_google_py_mapear_tarefa -->|pertence| n_scripts_python_relatos_sync_google_py
+  n_scripts_python_relatos_sync_google_py_normalizar_titulo -->|pertence| n_scripts_python_relatos_sync_google_py
+  n_scripts_python_relatos_sync_google_py_sincronizar -->|pertence| n_scripts_python_relatos_sync_google_py
