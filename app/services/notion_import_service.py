@@ -1,4 +1,4 @@
-"""Importação de metas a partir do CSV (migrado de scripts/daily_ops/seed_from_csv.py).
+"""Importação de metas a partir do CSV (ponto de entrada: app.controllers.metas_cli, subcomando importar).
 
 Resolve a subcategoria de cada área em dim_subcategorias (criando-a se faltar)
 e insere as metas em dim_metas.subcategoria_id. Tudo numa transação: em erro,
