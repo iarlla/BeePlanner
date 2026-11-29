@@ -9,10 +9,22 @@
 
 // --- DATA DO CABEÇALHO ---
 // Espelha a lógica de scripts/daily_ops/gerar_data_padrao.py (Python).
-// Importante: usa %U (semana iniciando no domingo, 00–53), igual ao
-// script Python — NÃO é a semana ISO 8601 (%V). Se a regra do .py
-// mudar um dia, esta função precisa ser atualizada também (e só
-// precisa ser atualizada AQUI, já que é compartilhada pelas 5 páginas).
+// Semana do ano é ISO 8601 (início na segunda; a quinta da semana define
+// o ano). Se a regra do .py mudar um dia, esta função precisa ser
+// atualizada também (e só precisa ser atualizada AQUI, já que é
+// compartilhada pelas 5 páginas).
+
+// Calcula ano e semana ISO 8601 de uma data local.
+function semanaIso(data) {
+    const d = new Date(Date.UTC(data.getFullYear(), data.getMonth(), data.getDate()));
+    const diaSemanaIso = d.getUTCDay() || 7; // 1=segunda ... 7=domingo
+    d.setUTCDate(d.getUTCDate() + 4 - diaSemanaIso); // quinta da mesma semana
+    const ano = d.getUTCFullYear();
+    const inicioAno = Date.UTC(ano, 0, 1);
+    const semana = Math.ceil(((d - inicioAno) / 86400000 + 1) / 7);
+    return { ano, semana };
+}
+
 function calcularDataPadrao(agora = new Date()) {
     const MESES = [
         'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
@@ -36,17 +48,16 @@ function calcularDataPadrao(agora = new Date()) {
     const inicioAno = new Date(ano, 0, 1);
     const diaDoAno = Math.floor((agora - inicioAno) / 86400000) + 1;
 
-    // %U — número da semana, domingo como primeiro dia (00–53)
-    // Mesma fórmula usada pelo strftime('%U') do Python.
-    const semanaU = Math.floor((diaDoAno + 6 - diaSemana) / 7);
+    // Semana ISO 8601 (ver semanaIso)
+    const semanaNum = semanaIso(agora).semana;
 
     return {
         dataCurta: `${String(dia).padStart(2, '0')} ${MESES_ABREV[mes]} ${ano}`,
         diaDoAno: String(diaDoAno).padStart(3, '0'),
-        semana: String(semanaU).padStart(2, '0'),
+        semana: String(semanaNum).padStart(2, '0'),
         diaSemanaExtenso: DIAS_SEMANA[diaSemana],
         mesExtenso: MESES[mes],
-        dataExtensa: `Dia ${String(diaDoAno).padStart(3, '0')}, Semana ${String(semanaU).padStart(2, '0')}, ${DIAS_SEMANA[diaSemana]}, ${String(dia).padStart(2, '0')} de ${MESES[mes]} de ${ano}`
+        dataExtensa: `Dia ${String(diaDoAno).padStart(3, '0')}, Semana ${String(semanaNum).padStart(2, '0')}, ${DIAS_SEMANA[diaSemana]}, ${String(dia).padStart(2, '0')} de ${MESES[mes]} de ${ano}`
     };
 }
 
