@@ -1,6 +1,7 @@
 # Módulo tests/relatos
 
-2 nós (implementado 2)
+3 nós (implementado 3)
 
+- `tests/relatos/test_configuracao.py` (modulo, implementado)
 - `tests/relatos/test_datas.py` (modulo, implementado)
 - `tests/relatos/test_periodo.py` (modulo, implementado)

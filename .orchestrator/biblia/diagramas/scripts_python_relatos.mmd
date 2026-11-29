@@ -87,7 +87,6 @@ flowchart LR
   n_scripts_python_relatos_periodo_py_referencia_padrao -->|implementa| n_regra_periodos_relato
   n_scripts_python_relatos_config_py_carregar_config -->|pertence| n_scripts_python_relatos_config_py
   n_scripts_python_relatos_config_py_carregar_config -->|le| n_contrato_env_relatos
-  n_scripts_python_relatos_banco_py_conectar -->|pertence| n_scripts_python_relatos_banco_py
   n_scripts_python_relatos_banco_py_conectar -->|le| n_contrato_env_relatos
   n_scripts_python_relatos_banco_py -->|importa| n_scripts_python_relatos_config_py
   n_scripts_python_relatos_sync_google_py_normalizar_titulo -->|pertence| n_scripts_python_relatos_sync_google_py
@@ -183,6 +182,14 @@ flowchart LR
   n_scripts_python_relatos_janela_py_abrir_janela -->|chama| n_scripts_python_relatos_periodo_py_periodo
   n_scripts_python_relatos_janela_py_abrir_janela -->|depende| n_regra_salvar_antes_de_enviar
   n_scripts_python_agenda_email_py -->|importa| n_scripts_python_relatos_janela_py
+  n_scripts_python_relatos_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
+  n_scripts_python_relatos_configuracao_py_Config -->|implementa| n_contrato_env_relatos
+  n_scripts_python_relatos_banco_py -->|importa| n_scripts_python_relatos_configuracao_py
+  n_scripts_python_relatos_cli_py_main -->|chama| n_scripts_python_relatos_configuracao_py_carregar_config
+  n_scripts_python_relatos_janela_py_abrir_janela -->|chama| n_scripts_python_relatos_configuracao_py_carregar_config
+  n_scripts_python_relatos_banco_py_conectar -->|pertence| n_scripts_python_relatos_banco_py
+  n_scripts_python_relatos_configuracao_py_Config -->|pertence| n_scripts_python_relatos_configuracao_py
+  n_scripts_python_relatos_configuracao_py_carregar_config -->|pertence| n_scripts_python_relatos_configuracao_py
   n_scripts_python_relatos_datas_py_dia_do_ano -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_dia_semana_iso -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_rotulo_semana -->|pertence| n_scripts_python_relatos_datas_py
@@ -190,10 +197,3 @@ flowchart LR
   n_scripts_python_relatos_datas_py_semanas_no_ano -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_periodo_py_periodo -->|pertence| n_scripts_python_relatos_periodo_py
   n_scripts_python_relatos_periodo_py_referencia_padrao -->|pertence| n_scripts_python_relatos_periodo_py
-  n_scripts_python_relatos_configuracao_py_carregar_config -->|pertence| n_scripts_python_relatos_configuracao_py
-  n_scripts_python_relatos_configuracao_py_Config -->|pertence| n_scripts_python_relatos_configuracao_py
-  n_scripts_python_relatos_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
-  n_scripts_python_relatos_configuracao_py_Config -->|implementa| n_contrato_env_relatos
-  n_scripts_python_relatos_banco_py -->|importa| n_scripts_python_relatos_configuracao_py
-  n_scripts_python_relatos_cli_py_main -->|chama| n_scripts_python_relatos_configuracao_py_carregar_config
-  n_scripts_python_relatos_janela_py_abrir_janela -->|chama| n_scripts_python_relatos_configuracao_py_carregar_config
