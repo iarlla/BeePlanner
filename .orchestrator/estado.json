@@ -146,6 +146,10 @@
       "base_sha": "0a6f0d4631b66f8c81cd30b01f3c8c23bc840469",
       "nivel": "padrao",
       "biblia_vazia": false
+    },
+    "F15": {
+      "status": "aprovada",
+      "nivel": "rapido"
     }
   },
   "tarefas": {
@@ -593,6 +597,20 @@
     "F14/T02": {
       "status": "validada",
       "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F15/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F15/T02": {
+      "status": "pendente",
+      "tentativas": 0,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

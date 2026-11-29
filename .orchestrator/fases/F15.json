@@ -1,0 +1,42 @@
+{
+  "id": "F15",
+  "titulo": "requirements.txt fixado e .gitignore revisado",
+  "nivel": "rapido",
+  "tarefas": [
+    {
+      "id": "T01",
+      "titulo": "Fixar versões no requirements.txt e alinhar a doc de setup",
+      "tipo_tarefa": "implementar-simples",
+      "nos_alvo": [],
+      "arquivos_permitidos": [
+        "requirements.txt",
+        "docs/01_setup_ambiente.md"
+      ],
+      "criterios_aceite": [
+        "requirements.txt fixa com == as versões hoje instaladas no venv: psycopg2-binary==2.9.13, python-dotenv==1.2.4, pandas==3.1.1, google-api-python-client==2.202.0, google-auth==2.63.1 (novo: importado direto em app/services/google_tasks_service.py), google-auth-oauthlib==1.5.0, tzdata==2026.6, jsonschema==4.26.0, flet==1.1.4, flet-desktop==1.1.4 e flet-web==1.1.4 (novos: evitam o download na primeira execução), pytest==9.2.0",
+        "Dependências agrupadas com comentários curtos em pt-BR: banco, configuração, dados, Google, interface Flet, validação, testes; uma linha no topo dizendo que as versões foram testadas com Python 3.12",
+        "docs/01_setup_ambiente.md deixa de dizer que só algumas dependências têm versão fixada: passa a dizer que todas estão fixadas e que flet-desktop/flet-web já vêm instalados",
+        "venv/bin/pip install -r requirements.txt --dry-run não propõe nenhuma mudança de versão no venv atual e venv/bin/python -m pytest -q passa"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T02",
+      "titulo": "Revisar o .gitignore da raiz",
+      "tipo_tarefa": "implementar-simples",
+      "nos_alvo": [],
+      "arquivos_permitidos": [
+        ".gitignore"
+      ],
+      "criterios_aceite": [
+        "Segredos do Google ignorados de forma explícita: token.json, client_secret*.json e credentials.json (além do *.json já existente); config.py e secrets.py passam a valer só na raiz (/config.py, /secrets.py), para não esconder módulos futuros em app/",
+        "Caches e artefatos ignorados: .pytest_cache/, .mypy_cache/, .ruff_cache/, .coverage, htmlcov/, build/, dist/, *.egg-info/ e .flet/ (pasta de storage que o Flet cria em app/.flet)",
+        "Remove comentários desatualizados (o aviso sobre senhas nos scripts) e as exceções de data/seeds/, pasta que não existe; os CSVs já versionados data/raw/notion_metas_export.csv e data/processed/metas_calculadas_2026.csv ganham exceções explícitas (!) para o .gitignore refletir o que está no repositório",
+        "Mantém as exceções atuais (!specs/schemas/*.json, !.orchestrator/**/*.json, !database/ddl|seeds|views/*.sql); git ls-files -ci --exclude-standard sai vazio e git status --short continua sem arquivos novos não rastreados"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    }
+  ]
+}
