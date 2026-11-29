@@ -64,27 +64,6 @@ flowchart LR
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_ata
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_montar_relato
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_assunto_relato
-  n_app_controllers_relatos_cli_py_main -->|pertence| n_app_controllers_relatos_cli_py
-  n_app_controllers_relatos_cli_py -->|importa| n_app_config_configuracao_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_app_controllers_relatos_cli_py -->|importa| n_app_models_banco_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_banco_py_conectar
-  n_app_controllers_relatos_cli_py -->|importa| n_app_models_consulta_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_consulta_py_buscar_ata
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_consulta_py_buscar_itens
-  n_app_controllers_relatos_cli_py -->|importa| n_app_models_periodo_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_periodo
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_referencia_padrao
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_envio_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_envio_py_enviar_relato
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_api_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_api_py_obter_servicos
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_sync_google_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_sync_google_py_sincronizar
-  n_app_controllers_relatos_cli_py -->|importa| n_app_views_email_relato_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_assunto_relato
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_montar_relato
-  n_tests_controllers_test_relatos_cli_py -->|importa| n_app_controllers___init___py
   n_app_controllers_meta_controller_py -->|importa| n_app_models_meta_py
   n_app_controllers_meta_controller_py -->|importa| n_app_models_de_para_py
   n_app_controllers_meta_controller_py_MetaController -->|pertence| n_app_controllers_meta_controller_py
@@ -115,3 +94,24 @@ flowchart LR
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_email_service_py_enviar_relato
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_tasks_service_py_sincronizar
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_tasks_service_py_obter_servicos
+  n_app_controllers_relatos_cli_py_main -->|pertence| n_app_controllers_relatos_cli_py
+  n_app_controllers_relatos_cli_py -->|importa| n_app_config_configuracao_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_app_controllers_relatos_cli_py -->|importa| n_app_models_banco_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_banco_py_conectar
+  n_app_controllers_relatos_cli_py -->|importa| n_app_models_consulta_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_consulta_py_buscar_ata
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_relatos_cli_py -->|importa| n_app_models_periodo_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_periodo
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_referencia_padrao
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_envio_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_envio_py_enviar_relato
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_api_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_api_py_obter_servicos
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_sync_google_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_sync_google_py_sincronizar
+  n_app_controllers_relatos_cli_py -->|importa| n_app_views_email_relato_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_assunto_relato
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_montar_relato
+  n_tests_controllers_test_relatos_cli_py -->|importa| n_app_controllers___init___py

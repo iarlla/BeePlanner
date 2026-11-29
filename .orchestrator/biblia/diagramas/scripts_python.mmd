@@ -31,6 +31,7 @@ flowchart LR
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|implementa| n_regra_semana_iso
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|implementa| n_regra_dia_semana_iso
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|implementa| n_regra_dia_semana_iso
+  n_scripts_python_calc_metas_2026_py_calculate_targets -->|chama| n_app_services_calculo_logistico_service_py_calcular_dias_alvo
   n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
   n_scripts_python_agenda_email_py -->|importa| n_app_views_janela_relato_py
@@ -40,4 +41,3 @@ flowchart LR
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|pertence| n_scripts_python_gerar_data_padrao_py
   n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py
   n_scripts_python_gerar_data_padrao_py -.->|chama| n_app_models_datas_py_semana_iso
-  n_scripts_python_calc_metas_2026_py_calculate_targets -->|chama| n_app_services_calculo_logistico_service_py_calcular_dias_alvo
