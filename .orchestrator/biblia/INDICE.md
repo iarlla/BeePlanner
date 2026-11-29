@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 102 (planejado: 55, implementado: 47, validado: 0) · módulos: 6
+Nós: 102 (planejado: 54, implementado: 48, validado: 0) · módulos: 6
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 33 nós (planejado 15, implementado 18) · modulos/Conceitos.md
@@ -10,9 +10,9 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `contrato:env-relatos` — Chaves do .env: DB_*, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_DESTINATARIO (lista por vírgula), TZ_RELATO (padrão America/Sao_Paulo), GOOGLE_CALENDARIOS (agendas extras), caminho do token OAuth … (planejado)
 - `entidade:itens-agenda` — Tabela fact_itens_agenda: tarefas e eventos do Google (origem, id_externo único por origem, tipo, titulo, data local, inicio/fim, status, concluida_em, meta_id, … (planejado)
 - +28 nós
-## demo/view — 2 nós (planejado 1, implementado 1) · modulos/demo_view.md
-- `demo/view/beeplanner.js#semanaIso` — Calcula ano e semana ISO 8601 de uma data local (quinta da semana define o ano), usada no cabeçalho em … (planejado)
+## demo/view — 2 nós (implementado 2) · modulos/demo_view.md
 - `demo/view/beeplanner.js` — Módulo JS compartilhado pelas páginas index, dashboard, metas, tarefas e roda-da-vida. Centraliza funções comuns, inclusive a data do cabeçalho com … (implementado)
+- `demo/view/beeplanner.js#semanaIso` — Calcula ano e semana ISO 8601 de uma data local (quinta da semana define o ano), usada no cabeçalho em … (implementado)
 ## scripts/daily_ops — 2 nós (implementado 2) · modulos/scripts_daily_ops.md
 - `scripts/daily_ops/seed_from_csv.py` — Script de carga que lê metas_12_areas.csv e popula o PostgreSQL (dim_subcategorias/dim_metas com subcategoria_id), com conexão pelo .env. (implementado)
 - `scripts/daily_ops/seed_from_csv.py#rodar_seed` — Executa a carga do CSV numa transação no Postgres: resolve a subcategoria de cada área e insere as metas em … (implementado)
