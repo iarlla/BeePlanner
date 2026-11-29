@@ -1,0 +1,126 @@
+{
+  "id": "F13",
+  "titulo": "Refatoração de docs/ e guia de execução",
+  "nivel": "padrao",
+  "tarefas": [
+    {
+      "id": "T01",
+      "titulo": "Guia de execução docs/04_executar_projeto.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/04_executar_projeto.md"],
+      "criterios_aceite": [
+        "Cobre, em seções: pré-requisitos (Python, PostgreSQL), criação do venv e pip install -r requirements.txt",
+        "Explica cada variável de example.env (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_DESTINATARIO, TZ_RELATO, GOOGLE_CALENDARIOS, GOOGLE_TOKEN_PATH, ENV_MODE), marca EMAIL_DEFAULT_DESTINATARY como legado e cita GOOGLE_CLIENT_SECRETS/client_secret.json conforme app/services/google_tasks_service.py",
+        "Seção do banco aponta para 03_setup_banco.md (ordem DDL → seeds → views) sem duplicar a lista",
+        "Google Calendar opcional: credenciais OAuth e geração do token no primeiro sync",
+        "Executar a UI com venv/bin/python -m app.main e, opcionalmente, no navegador com um comando Flet em modo web compatível com flet==1.1.4 (conferido no código/CLI instalada)",
+        "CLI de relatos: python -m app.controllers.relatos_cli sync e --periodo diario|semanal|mensal|anual com as opções de contrato (--data, --para, --simular, --sem-sync), mais exemplo de cron e do Agendador de Tarefas do Windows",
+        "Testes: venv/bin/python -m pytest -q",
+        "Problemas comuns: 'column ... does not exist'/'relation ... does not exist' (reaplicar DDL idempotente), regra_sql_especial em bancos antigos (03_dim_frequencias.sql), primeira execução web baixando flet-web",
+        "Todo comando e caminho citado existe no repositório; Português do Brasil, Markdown simples"
+      ],
+      "depende_de": [],
+      "risco": "medio"
+    },
+    {
+      "id": "T02",
+      "titulo": "Atualizar 01_setup_ambiente.md e 02_install_postgreSQL.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/01_setup_ambiente.md", "docs/02_install_postgreSQL.md"],
+      "criterios_aceite": [
+        "Sem menções a '1.0' ou 'Fase 1'",
+        "01 alinhado a requirements.txt, venv/ e example.env reais; 02 alinhado a DB_* do example.env",
+        "Cada documento termina com links para o próximo passo (02, 03, 04_executar_projeto.md) e para docs/README.md"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T03",
+      "titulo": "Atualizar 03_setup_banco.md e README.md da raiz",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/03_setup_banco.md", "README.md"],
+      "criterios_aceite": [
+        "03_setup_banco.md sem '1.0'/'Fase 1', alinhado a database/ddl, database/seeds e database/views reais, com links para 02, 04_executar_projeto.md e docs/README.md",
+        "README.md da raiz ganha apenas links para docs/04_executar_projeto.md e docs/README.md; o restante não é alterado",
+        "Ambos continuam citando os 10 DDL na ordem 00→09, initial_data.sql, 02_roda_da_vida.sql e as views na ordem vw_expectativa_metas → vw_radar_roda_da_vida → vw_dashboard_final",
+        "venv/bin/python -m pytest -q tests/unit/database/test_ddl_estrutura.py passa sem alterar o teste"
+      ],
+      "depende_de": [],
+      "risco": "medio"
+    },
+    {
+      "id": "T04",
+      "titulo": "Atualizar mapa-de-pastas-e-arquivos.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/mapa-de-pastas-e-arquivos.md"],
+      "criterios_aceite": [
+        "Sem '1.0'/'Fase 1'; a árvore reflete as pastas reais (app/ config, models, services, controllers, views e subpastas; database/ ddl, seeds, views; scripts/; specs/; tests/unit e tests/contract; docs/)",
+        "Toda pasta ou arquivo citado existe no repositório",
+        "Links para docs/README.md e 04_executar_projeto.md"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T05",
+      "titulo": "Reescrever roteiro_testes_unitarios.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/roteiro_testes_unitarios.md"],
+      "criterios_aceite": [
+        "Descreve a suíte real: pytest, pytest.ini (pythonpath, testpaths), tests/unit/* por subpasta e tests/contract/*",
+        "Mostra como rodar tudo (venv/bin/python -m pytest -q), um módulo e um teste isolado",
+        "Resume o que cada grupo de testes cobre; todo caminho citado existe"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T06",
+      "titulo": "Reescrever diagnostico_e_melhorias.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/diagnostico_e_melhorias.md"],
+      "criterios_aceite": [
+        "Diagnóstico atual: o que foi corrigido nas fases F01–F12 (com base no histórico git e no código)",
+        "Pendências abertas: tela de Metas mostra ids de eixo/frequência em vez de nomes; metas 1 e 2 de initial_data.sql sem alvo/eixo",
+        "Seção de melhorias sugeridas; nenhuma correção de código"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T07",
+      "titulo": "Reescrever dashboard_blueprint.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/dashboard_blueprint.md"],
+      "criterios_aceite": [
+        "Descreve o dashboard Flet atual: DashboardController.resumo, construir_dashboard, desenhar_roda_dinamica com 3 a 12 eixos, progresso por eixo (check-ins / alvo_75_percent, limitado a 100)",
+        "Explica a base de dados (vw_dashboard_final e demais views de database/views)",
+        "Nenhuma menção a Looker Studio; imagens de docs/Assets não são alteradas"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T08",
+      "titulo": "Índice docs/README.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/README.md"],
+      "criterios_aceite": [
+        "Lista todos os .md de docs/ com uma linha de descrição e a ordem de leitura (01 → 02 → 03 → 04, depois referência)",
+        "Todos os links relativos apontam para arquivos existentes",
+        "Em todos os docs da pasta, nenhum link cruzado aponta para arquivo inexistente"
+      ],
+      "depende_de": ["T01", "T02", "T03", "T04", "T05", "T06", "T07"],
+      "risco": "baixo"
+    }
+  ]
+}

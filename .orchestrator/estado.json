@@ -130,6 +130,10 @@
       "base_sha": "500ecc5befb625a0573df90b73d5c0510deec6c5",
       "nivel": "rapido",
       "biblia_vazia": false
+    },
+    "F13": {
+      "status": "aprovada",
+      "nivel": "padrao"
     }
   },
   "tarefas": {
@@ -507,6 +511,62 @@
     "F12/T02": {
       "status": "validada",
       "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T04": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T05": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T06": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T07": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F13/T08": {
+      "status": "pendente",
+      "tentativas": 0,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
