@@ -116,7 +116,7 @@
       "biblia_vazia": false
     },
     "F11": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F11",
       "base": "main",
       "base_sha": "36ad8d1640526f4208256344875d5acf17d75d1f",
