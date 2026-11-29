@@ -115,39 +115,27 @@ flowchart LR
   n_scripts_python_relatos_sync_google_py_sincronizar -->|implementa| n_regra_sync_upsert_sem_apagar
   n_scripts_python_relatos_sync_google_py -->|importa| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_sync_google_py -->|importa| n_scripts_python_relatos_google_api_py
-  n_scripts_python_relatos_consulta_py_Item -->|pertence| n_scripts_python_relatos_consulta_py
-  n_scripts_python_relatos_consulta_py_buscar_itens -->|pertence| n_scripts_python_relatos_consulta_py
   n_scripts_python_relatos_consulta_py_buscar_itens -->|le| n_entidade_itens_agenda
   n_scripts_python_relatos_consulta_py_buscar_itens -->|depende| n_regra_periodos_relato
   n_scripts_python_relatos_consulta_py_buscar_itens -->|depende| n_scripts_python_relatos_consulta_py_Item
-  n_scripts_python_relatos_consulta_py_buscar_ata -->|pertence| n_scripts_python_relatos_consulta_py
   n_scripts_python_relatos_consulta_py_buscar_ata -->|le| n_entidade_diario_bordo
-  n_scripts_python_relatos_modelo_py_resumo_status -->|pertence| n_scripts_python_relatos_modelo_py
   n_scripts_python_relatos_modelo_py_resumo_status -->|depende| n_regra_status_itens_agenda
-  n_scripts_python_relatos_modelo_py_agrupar_itens -->|pertence| n_scripts_python_relatos_modelo_py
   n_scripts_python_relatos_modelo_py_agrupar_itens -->|depende| n_regra_semana_iso
   n_scripts_python_relatos_modelo_py_agrupar_itens -->|chama| n_scripts_python_relatos_datas_py_rotulo_semana
-  n_scripts_python_relatos_modelo_py_blocos_rotina -->|pertence| n_scripts_python_relatos_modelo_py
   n_scripts_python_relatos_modelo_py_blocos_rotina -->|implementa| n_contrato_email_agenda_diaria
-  n_scripts_python_relatos_modelo_py_montar_relato -->|pertence| n_scripts_python_relatos_modelo_py
   n_scripts_python_relatos_modelo_py_montar_relato -->|implementa| n_contrato_email_relato_periodico
   n_scripts_python_relatos_modelo_py_montar_relato -->|chama| n_scripts_python_relatos_modelo_py_resumo_status
   n_scripts_python_relatos_modelo_py_montar_relato -->|chama| n_scripts_python_relatos_modelo_py_agrupar_itens
   n_scripts_python_relatos_modelo_py_montar_relato -->|chama| n_scripts_python_relatos_modelo_py_blocos_rotina
-  n_scripts_python_relatos_modelo_py_assunto_relato -->|pertence| n_scripts_python_relatos_modelo_py
   n_scripts_python_relatos_modelo_py_assunto_relato -->|implementa| n_contrato_email_relato_periodico
-  n_scripts_python_relatos_envio_py_enviar_email -->|pertence| n_scripts_python_relatos_envio_py
   n_scripts_python_relatos_envio_py_enviar_email -->|le| n_contrato_env_relatos
   n_scripts_python_relatos_envio_py_enviar_email -->|escreve| n_contrato_email_relato_periodico
-  n_scripts_python_relatos_envio_py_salvar_ata -->|pertence| n_scripts_python_relatos_envio_py
   n_scripts_python_relatos_envio_py_salvar_ata -->|escreve| n_entidade_diario_bordo
   n_scripts_python_relatos_envio_py_salvar_ata -->|implementa| n_regra_uma_ata_por_dia
   n_scripts_python_relatos_envio_py_salvar_ata -->|chama| n_scripts_python_relatos_datas_py_semana_iso
-  n_scripts_python_relatos_envio_py_enviar_com_ata -->|pertence| n_scripts_python_relatos_envio_py
   n_scripts_python_relatos_envio_py_enviar_com_ata -->|implementa| n_regra_salvar_antes_de_enviar
   n_scripts_python_relatos_envio_py_enviar_com_ata -->|chama| n_scripts_python_relatos_envio_py_salvar_ata
   n_scripts_python_relatos_envio_py_enviar_com_ata -->|chama| n_scripts_python_relatos_envio_py_enviar_email
-  n_scripts_python_relatos_envio_py_enviar_relato -->|pertence| n_scripts_python_relatos_envio_py
   n_scripts_python_relatos_envio_py_enviar_relato -->|implementa| n_regra_automatico_nao_grava_ata
   n_scripts_python_relatos_envio_py_enviar_relato -->|chama| n_scripts_python_relatos_envio_py_enviar_email
   n_scripts_python_relatos_cli_py_main -->|pertence| n_scripts_python_relatos_cli_py
@@ -181,16 +169,28 @@ flowchart LR
   n_scripts_python_relatos_banco_py_conectar -->|pertence| n_scripts_python_relatos_banco_py
   n_scripts_python_relatos_configuracao_py_Config -->|pertence| n_scripts_python_relatos_configuracao_py
   n_scripts_python_relatos_configuracao_py_carregar_config -->|pertence| n_scripts_python_relatos_configuracao_py
+  n_scripts_python_relatos_consulta_py_Item -->|pertence| n_scripts_python_relatos_consulta_py
+  n_scripts_python_relatos_consulta_py_buscar_ata -->|pertence| n_scripts_python_relatos_consulta_py
+  n_scripts_python_relatos_consulta_py_buscar_itens -->|pertence| n_scripts_python_relatos_consulta_py
   n_scripts_python_relatos_datas_py_dia_do_ano -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_dia_semana_iso -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_rotulo_semana -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semana_iso -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semanas_no_ano -->|pertence| n_scripts_python_relatos_datas_py
+  n_scripts_python_relatos_envio_py_enviar_com_ata -->|pertence| n_scripts_python_relatos_envio_py
+  n_scripts_python_relatos_envio_py_enviar_email -->|pertence| n_scripts_python_relatos_envio_py
+  n_scripts_python_relatos_envio_py_enviar_relato -->|pertence| n_scripts_python_relatos_envio_py
+  n_scripts_python_relatos_envio_py_salvar_ata -->|pertence| n_scripts_python_relatos_envio_py
   n_scripts_python_relatos_google_api_py_obter_servicos -->|pertence| n_scripts_python_relatos_google_api_py
   n_scripts_python_relatos_gravacao_py_gravar_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_ler_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_upsert_itens -->|pertence| n_scripts_python_relatos_gravacao_py
+  n_scripts_python_relatos_modelo_py_agrupar_itens -->|pertence| n_scripts_python_relatos_modelo_py
+  n_scripts_python_relatos_modelo_py_assunto_relato -->|pertence| n_scripts_python_relatos_modelo_py
+  n_scripts_python_relatos_modelo_py_blocos_rotina -->|pertence| n_scripts_python_relatos_modelo_py
+  n_scripts_python_relatos_modelo_py_montar_relato -->|pertence| n_scripts_python_relatos_modelo_py
+  n_scripts_python_relatos_modelo_py_resumo_status -->|pertence| n_scripts_python_relatos_modelo_py
   n_scripts_python_relatos_periodo_py_periodo -->|pertence| n_scripts_python_relatos_periodo_py
   n_scripts_python_relatos_periodo_py_referencia_padrao -->|pertence| n_scripts_python_relatos_periodo_py
   n_scripts_python_relatos_sync_google_py_mapear_evento -->|pertence| n_scripts_python_relatos_sync_google_py
