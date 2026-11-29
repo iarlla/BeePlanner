@@ -1,4 +1,5 @@
-CREATE TABLE fact_execucoes (
+-- Fato das execuções (check-ins) das metas.
+CREATE TABLE IF NOT EXISTS fact_execucoes (
     id SERIAL PRIMARY KEY,
     meta_id INT REFERENCES dim_metas(id),
     data_conclusao DATE NOT NULL,
