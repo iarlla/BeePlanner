@@ -104,7 +104,7 @@ Execute os scripts na ordem:
 1. DDL em `database/ddl/`, na ordem `00_base.sql` → `01_dim_subcategorias.sql` → `02_dim_calendario.sql` → `03_dim_frequencias.sql` → `04_dim_metas.sql` → `05_fact_execucoes.sql` → `06_fact_itens_agenda.sql` → `07_diario_bordo.sql` → `08_configuracao_roda.sql` → `09_dim_eixos.sql`
 2. Seeds em `database/seeds/`: `initial_data.sql` (popula frequências e categorias) e depois `02_roda_da_vida.sql`
 3. Importe o CSV gerado por `calc_metas_2026.py` para a tabela `dim_metas`.
-4. Views em `database/views/`: `vw_dashboard_final.sql`, `vw_expectativa_metas.sql` e `vw_radar_roda_da_vida.sql`
+4. Views em `database/views/`, na ordem de dependência: `vw_expectativa_metas.sql` → `vw_radar_roda_da_vida.sql` → `vw_dashboard_final.sql`. Observação: `vw_dashboard_final` depende de `vw_expectativa_metas`, então esta deve ser criada antes.
 
 ### 2. Configuração do App (Flet)
 

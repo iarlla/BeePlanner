@@ -32,8 +32,10 @@ Execute os arquivos de `database/seeds/` após o DDL. Cada um está envolto em `
 Depois, importe o CSV gerado por `calc_metas_2026.py` para a tabela `dim_metas`.
 
 ## 4. Views (Lógica de Negócio)
-Crie as views de `database/views/` após o DDL e os seeds:
+Crie as views de `database/views/` após o DDL e os seeds, na ordem de dependência:
 
-- `database/views/vw_dashboard_final.sql`
-- `database/views/vw_expectativa_metas.sql`
-- `database/views/vw_radar_roda_da_vida.sql`
+1. `database/views/vw_expectativa_metas.sql`
+2. `database/views/vw_radar_roda_da_vida.sql`
+3. `database/views/vw_dashboard_final.sql`
+
+Observação: `vw_dashboard_final` depende de `vw_expectativa_metas`, então esta deve ser criada antes.

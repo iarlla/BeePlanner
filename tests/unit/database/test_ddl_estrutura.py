@@ -71,3 +71,23 @@ def test_documentacao_lista_ordem_ddl_seeds_e_views(doc):
     assert "02_roda_da_vida.sql" in texto
     for nome in _VIEWS_ESPERADAS:
         assert nome in texto, f"{doc.name} nao cita a view {nome}"
+
+
+_VIEWS_ORDEM_DEPENDENCIA = [
+    "vw_expectativa_metas.sql",
+    "vw_radar_roda_da_vida.sql",
+    "vw_dashboard_final.sql",
+]
+
+
+@pytest.mark.parametrize("doc", [_DOCS, _README], ids=["docs_setup", "readme"])
+def test_documentacao_lista_views_em_ordem_de_dependencia(doc):
+    texto = doc.read_text(encoding="utf-8")
+    posicoes = []
+    for nome in _VIEWS_ORDEM_DEPENDENCIA:
+        assert nome in texto, f"{doc.name} nao cita a view {nome}"
+        posicoes.append(texto.index(nome))
+    assert posicoes == sorted(posicoes), f"{doc.name} views fora de ordem de dependencia"
+    assert "vw_dashboard_final depende de vw_expectativa_metas" in texto.replace("`", ""), (
+        f"{doc.name} nao tem nota de dependencia entre as views"
+    )
