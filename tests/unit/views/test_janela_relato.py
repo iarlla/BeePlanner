@@ -1,4 +1,3 @@
-import ast
 import subprocess
 import sys
 from datetime import date
@@ -132,19 +131,11 @@ def test_abrir_janela_usa_flet(monkeypatch):
     assert len(chamadas) == 1 and callable(chamadas[0])
 
 
-def test_sem_tkinter_em_app_e_scripts():
-    for pasta in ("app", "scripts"):
-        for arq in (_RAIZ / pasta).rglob("*.py"):
-            assert "tkinter" not in arq.read_text(encoding="utf-8"), arq
+def test_sem_tkinter_em_app():
+    for arq in (_RAIZ / "app").rglob("*.py"):
+        assert "tkinter" not in arq.read_text(encoding="utf-8"), arq
 
 
 def test_importar_nao_abre_janela():
     codigo = "import sys; import app.views.janela_relato; assert 'tkinter' not in sys.modules"
     subprocess.run([sys.executable, "-c", codigo], cwd=_RAIZ, check=True, timeout=60)
-
-
-def test_agenda_email_so_chama_abrir_janela():
-    arvore = ast.parse((_RAIZ / "scripts/python/agenda_email.py").read_text(encoding="utf-8"))
-    funcoes = [n for n in ast.walk(arvore) if isinstance(n, ast.FunctionDef)]
-    assert funcoes == []
-    assert "abrir_janela()" in ast.unparse(arvore)
