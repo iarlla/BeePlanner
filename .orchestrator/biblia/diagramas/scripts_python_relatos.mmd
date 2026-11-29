@@ -78,11 +78,9 @@ flowchart LR
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|chama| n_scripts_python_relatos_datas_py_semana_iso
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|chama| n_scripts_python_relatos_datas_py_dia_semana_iso
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|chama| n_scripts_python_relatos_datas_py_dia_semana_iso
-  n_scripts_python_relatos_periodo_py_periodo -->|pertence| n_scripts_python_relatos_periodo_py
   n_scripts_python_relatos_periodo_py_periodo -->|implementa| n_regra_periodos_relato
   n_scripts_python_relatos_periodo_py_periodo -->|chama| n_scripts_python_relatos_datas_py_rotulo_semana
   n_scripts_python_relatos_periodo_py -->|importa| n_scripts_python_relatos_datas_py
-  n_scripts_python_relatos_periodo_py_referencia_padrao -->|pertence| n_scripts_python_relatos_periodo_py
   n_scripts_python_relatos_periodo_py_referencia_padrao -->|implementa| n_regra_periodos_relato
   n_scripts_python_relatos_config_py_carregar_config -->|pertence| n_scripts_python_relatos_config_py
   n_scripts_python_relatos_config_py_carregar_config -->|le| n_contrato_env_relatos
@@ -187,3 +185,5 @@ flowchart LR
   n_scripts_python_relatos_datas_py_rotulo_semana -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semana_iso -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semanas_no_ano -->|pertence| n_scripts_python_relatos_datas_py
+  n_scripts_python_relatos_periodo_py_periodo -->|pertence| n_scripts_python_relatos_periodo_py
+  n_scripts_python_relatos_periodo_py_referencia_padrao -->|pertence| n_scripts_python_relatos_periodo_py
