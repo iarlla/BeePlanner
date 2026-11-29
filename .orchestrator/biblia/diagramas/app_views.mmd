@@ -27,7 +27,14 @@ flowchart LR
   n_scripts_python_agenda_email_py["scripts/python/agenda_email.py"]
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_views_email_relato_py_montar_relato
+  n_app_main_py -->|importa| n_app_views_janela_relato_py
+  n_app_main_py_main -->|chama| n_app_views_janela_relato_py_construir_relato
+  n_app_views_janela_relato_py_construir_relato -->|chama| n_app_services_email_service_py_enviar_com_ata
+  n_app_views_janela_relato_py_construir_relato -->|chama| n_app_services_email_service_py_enviar_email
+  n_app_views_janela_relato_py_construir_relato -->|implementa| n_regra_salvar_antes_de_enviar
+  n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_views_janela_relato_py_construir_relato
   n_app_views_janela_relato_py_abrir_janela -->|pertence| n_app_views_janela_relato_py
+  n_app_views_janela_relato_py_construir_relato -->|pertence| n_app_views_janela_relato_py
   n_app_views_janela_relato_py -->|importa| n_app_config_configuracao_py
   n_app_views_janela_relato_py -.->|chama| n_app_config_configuracao_py_carregar_config
   n_app_views_janela_relato_py -->|importa| n_app_models_banco_py
@@ -46,10 +53,3 @@ flowchart LR
   n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
   n_scripts_python_agenda_email_py -->|importa| n_app_views_janela_relato_py
   n_scripts_python_agenda_email_py -.->|chama| n_app_views_janela_relato_py_abrir_janela
-  n_app_main_py -->|importa| n_app_views_janela_relato_py
-  n_app_main_py_main -->|chama| n_app_views_janela_relato_py_construir_relato
-  n_app_views_janela_relato_py_construir_relato -->|pertence| n_app_views_janela_relato_py
-  n_app_views_janela_relato_py_construir_relato -->|chama| n_app_services_email_service_py_enviar_com_ata
-  n_app_views_janela_relato_py_construir_relato -->|chama| n_app_services_email_service_py_enviar_email
-  n_app_views_janela_relato_py_construir_relato -->|implementa| n_regra_salvar_antes_de_enviar
-  n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_views_janela_relato_py_construir_relato

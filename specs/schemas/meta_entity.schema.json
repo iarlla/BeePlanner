@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beeplanner.local/schemas/meta_entity.schema.json",
+  "title": "Entidade Meta",
+  "type": "object",
+  "required": ["subcategoria_id", "frequencia_id", "titulo", "total_dias_100", "alvo_75_percent"],
+  "properties": {
+    "id": { "type": ["integer", "null"] },
+    "subcategoria_id": { "type": "integer" },
+    "eixo_id": { "type": ["integer", "null"] },
+    "frequencia_id": { "type": "integer" },
+    "titulo": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "total_dias_100": { "type": "integer", "minimum": 0 },
+    "alvo_75_percent": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

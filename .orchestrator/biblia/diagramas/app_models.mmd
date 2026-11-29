@@ -83,6 +83,49 @@ flowchart LR
   n_app_models_consulta_py_buscar_itens -->|le| n_entidade_itens_agenda
   n_app_models_gravacao_py_ler_marcador -->|le| n_entidade_sync_google_estado
   n_app_models_gravacao_py_gravar_marcador -->|escreve| n_entidade_sync_google_estado
+  n_app_models_subcategoria_py_Subcategoria -->|pertence| n_app_models_subcategoria_py
+  n_app_models_subcategoria_py_listar_subcategorias -->|pertence| n_app_models_subcategoria_py
+  n_app_models_subcategoria_py_listar_subcategorias -->|le| n_entidade_dim_subcategorias
+  n_app_models_frequencia_py_Frequencia -->|pertence| n_app_models_frequencia_py
+  n_app_models_frequencia_py_listar_frequencias -->|pertence| n_app_models_frequencia_py
+  n_app_models_frequencia_py_listar_frequencias -->|le| n_entidade_dim_frequencias
+  n_app_models_calendario_py_DiaCalendario -->|pertence| n_app_models_calendario_py
+  n_app_models_calendario_py_listar_dias -->|pertence| n_app_models_calendario_py
+  n_app_models_calendario_py_listar_dias -->|le| n_entidade_dim_calendario
+  n_app_models_calendario_py_listar_dias -->|implementa| n_regra_dia_semana_iso
+  n_app_models_execucao_py_Execucao -->|pertence| n_app_models_execucao_py
+  n_app_models_execucao_py_listar_execucoes -->|pertence| n_app_models_execucao_py
+  n_app_models_execucao_py_listar_execucoes -->|le| n_entidade_fact_execucoes
+  n_app_models_execucao_py_contar_por_meta -->|pertence| n_app_models_execucao_py
+  n_app_models_execucao_py_contar_por_meta -->|le| n_entidade_fact_execucoes
+  n_app_models_execucao_py_contar_por_meta -->|depende| n_regra_um_checkin_por_meta_dia
+  n_app_models_meta_py_Meta -->|pertence| n_app_models_meta_py
+  n_app_models_meta_py_Meta -->|implementa| n_contrato_schema_meta_entity
+  n_app_models_meta_py_Meta -->|depende| n_regra_alvo_75_porcento
+  n_app_models_meta_py_listar_metas -->|pertence| n_app_models_meta_py
+  n_app_models_meta_py_listar_metas -->|le| n_entidade_dim_metas
+  n_app_models_meta_py_salvar_meta -->|pertence| n_app_models_meta_py
+  n_app_models_meta_py_salvar_meta -->|escreve| n_entidade_dim_metas
+  n_app_services_email_service_py -->|importa| n_app_models_datas_py
+  n_app_services_google_tasks_service_py -->|importa| n_app_models_gravacao_py
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_meta_py
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_de_para_py
+  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_listar_metas
+  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_salvar_meta
+  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_de_para_py_aplicar_de_para
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_calendario_py
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_consulta_py
+  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_calendario_py_listar_dias
+  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_execucao_py_listar_execucoes
+  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_meta_py
+  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_execucao_py
+  n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_execucao_py_contar_por_meta
+  n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_meta_py_listar_metas
+  n_app_models_de_para_py_aplicar_de_para -->|pertence| n_app_models_de_para_py
+  n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_de_para_eixos
+  n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_dml_em_transacao
+  n_app_models_de_para_py_aplicar_de_para -->|escreve| n_entidade_dim_metas
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_banco_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_models_banco_py_conectar
   n_app_controllers_relatos_cli_py -->|importa| n_app_models_consulta_py
@@ -144,46 +187,3 @@ flowchart LR
   n_tests_services_test_sync_google_py -->|importa| n_app_models___init___py
   n_tests_views_test_email_relato_py -->|importa| n_app_models_consulta_py
   n_tests_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
-  n_app_models_subcategoria_py_Subcategoria -->|pertence| n_app_models_subcategoria_py
-  n_app_models_subcategoria_py_listar_subcategorias -->|pertence| n_app_models_subcategoria_py
-  n_app_models_subcategoria_py_listar_subcategorias -->|le| n_entidade_dim_subcategorias
-  n_app_models_frequencia_py_Frequencia -->|pertence| n_app_models_frequencia_py
-  n_app_models_frequencia_py_listar_frequencias -->|pertence| n_app_models_frequencia_py
-  n_app_models_frequencia_py_listar_frequencias -->|le| n_entidade_dim_frequencias
-  n_app_models_calendario_py_DiaCalendario -->|pertence| n_app_models_calendario_py
-  n_app_models_calendario_py_listar_dias -->|pertence| n_app_models_calendario_py
-  n_app_models_calendario_py_listar_dias -->|le| n_entidade_dim_calendario
-  n_app_models_calendario_py_listar_dias -->|implementa| n_regra_dia_semana_iso
-  n_app_models_execucao_py_Execucao -->|pertence| n_app_models_execucao_py
-  n_app_models_execucao_py_listar_execucoes -->|pertence| n_app_models_execucao_py
-  n_app_models_execucao_py_listar_execucoes -->|le| n_entidade_fact_execucoes
-  n_app_models_execucao_py_contar_por_meta -->|pertence| n_app_models_execucao_py
-  n_app_models_execucao_py_contar_por_meta -->|le| n_entidade_fact_execucoes
-  n_app_models_execucao_py_contar_por_meta -->|depende| n_regra_um_checkin_por_meta_dia
-  n_app_models_meta_py_Meta -->|pertence| n_app_models_meta_py
-  n_app_models_meta_py_Meta -->|implementa| n_contrato_schema_meta_entity
-  n_app_models_meta_py_Meta -->|depende| n_regra_alvo_75_porcento
-  n_app_models_meta_py_listar_metas -->|pertence| n_app_models_meta_py
-  n_app_models_meta_py_listar_metas -->|le| n_entidade_dim_metas
-  n_app_models_meta_py_salvar_meta -->|pertence| n_app_models_meta_py
-  n_app_models_meta_py_salvar_meta -->|escreve| n_entidade_dim_metas
-  n_app_services_email_service_py -->|importa| n_app_models_datas_py
-  n_app_services_google_tasks_service_py -->|importa| n_app_models_gravacao_py
-  n_app_controllers_meta_controller_py -->|importa| n_app_models_meta_py
-  n_app_controllers_meta_controller_py -->|importa| n_app_models_de_para_py
-  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_listar_metas
-  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_salvar_meta
-  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_de_para_py_aplicar_de_para
-  n_app_controllers_calendario_controller_py -->|importa| n_app_models_calendario_py
-  n_app_controllers_calendario_controller_py -->|importa| n_app_models_consulta_py
-  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_calendario_py_listar_dias
-  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_consulta_py_buscar_itens
-  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_execucao_py_listar_execucoes
-  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_meta_py
-  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_execucao_py
-  n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_execucao_py_contar_por_meta
-  n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_meta_py_listar_metas
-  n_app_models_de_para_py_aplicar_de_para -->|pertence| n_app_models_de_para_py
-  n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_de_para_eixos
-  n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_dml_em_transacao
-  n_app_models_de_para_py_aplicar_de_para -->|escreve| n_entidade_dim_metas

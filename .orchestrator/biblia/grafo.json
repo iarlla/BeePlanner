@@ -2397,979 +2397,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/config/configuracao.py#Config",
-      "para": "app/config/configuracao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/config/configuracao.py#carregar_config",
-      "para": "app/config/configuracao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py#main",
-      "para": "app/controllers/relatos_cli.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/banco.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/banco.py#conectar",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/consulta.py#buscar_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/consulta.py#buscar_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/periodo.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/periodo.py#periodo",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/models/periodo.py#referencia_padrao",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/envio.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/envio.py#enviar_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/google_api.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/google_api.py#obter_servicos",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/sync_google.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/services/sync_google.py#sincronizar",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/views/email/relato.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/views/email/relato.py#assunto_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py",
-      "para": "app/views/email/relato.py#montar_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/banco.py#conectar",
-      "para": "app/models/banco.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/banco.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/consulta.py#Item",
-      "para": "app/models/consulta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/consulta.py#buscar_ata",
-      "para": "app/models/consulta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/consulta.py#buscar_itens",
-      "para": "app/models/consulta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/datas.py#dia_do_ano",
-      "para": "app/models/datas.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/datas.py#dia_semana_iso",
-      "para": "app/models/datas.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/datas.py#rotulo_semana",
-      "para": "app/models/datas.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/datas.py#semana_iso",
-      "para": "app/models/datas.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/datas.py#semanas_no_ano",
-      "para": "app/models/datas.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/gravacao.py#gravar_marcador",
-      "para": "app/models/gravacao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/gravacao.py#ler_marcador",
-      "para": "app/models/gravacao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/gravacao.py#registrar_checkins",
-      "para": "app/models/gravacao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/gravacao.py#upsert_itens",
-      "para": "app/models/gravacao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/periodo.py#periodo",
-      "para": "app/models/periodo.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/periodo.py#referencia_padrao",
-      "para": "app/models/periodo.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/periodo.py",
-      "para": "app/models/datas.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/periodo.py",
-      "para": "app/models/datas.py#dia_semana_iso",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/models/periodo.py",
-      "para": "app/models/datas.py#rotulo_semana",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py#enviar_com_ata",
-      "para": "app/services/envio.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py#enviar_email",
-      "para": "app/services/envio.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py#enviar_relato",
-      "para": "app/services/envio.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py#salvar_ata",
-      "para": "app/services/envio.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py",
-      "para": "app/models/datas.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py",
-      "para": "app/models/datas.py#dia_do_ano",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/envio.py",
-      "para": "app/models/datas.py#semana_iso",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/google_api.py#obter_servicos",
-      "para": "app/services/google_api.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/google_api.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py#mapear_evento",
-      "para": "app/services/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py#mapear_tarefa",
-      "para": "app/services/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py#normalizar_titulo",
-      "para": "app/services/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py#sincronizar",
-      "para": "app/services/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/services/sync_google.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
-      "para": "app/views/components/roda_da_vida.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py#agrupar_itens",
-      "para": "app/views/email/relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py#assunto_relato",
-      "para": "app/views/email/relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py#blocos_rotina",
-      "para": "app/views/email/relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py#montar_relato",
-      "para": "app/views/email/relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py#resumo_status",
-      "para": "app/views/email/relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py",
-      "para": "app/models/datas.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/email/relato.py",
-      "para": "app/models/datas.py#rotulo_semana",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py#abrir_janela",
-      "para": "app/views/janela_relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/banco.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/banco.py#conectar",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/consulta.py#buscar_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/consulta.py#buscar_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/periodo.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/periodo.py#periodo",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/models/periodo.py#referencia_padrao",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/services/envio.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/services/envio.py#enviar_com_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/services/envio.py#enviar_email",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/views/email/relato.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/views/email/relato.py#assunto_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "app/views/janela_relato.py",
-      "para": "app/views/email/relato.py#montar_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
-      "para": "scripts/daily_ops/seed_from_csv.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/Gerador_de_Calendário.py#calculate_goal_target",
-      "para": "scripts/python/Gerador_de_Calendário.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
-      "para": "scripts/python/Gerador_de_Calendário.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/agenda_email.py",
-      "para": "app/views/janela_relato.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/agenda_email.py",
-      "para": "app/views/janela_relato.py#abrir_janela",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
-      "para": "scripts/python/calc_metas_2026.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
-      "para": "scripts/python/generate_calendar.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
-      "para": "scripts/python/gerar_data_padrao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/gerar_data_padrao.py",
-      "para": "app/models/datas.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "scripts/python/gerar_data_padrao.py",
-      "para": "app/models/datas.py#semana_iso",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/config/test_configuracao.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/config/test_configuracao.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/controllers/test_relatos_cli.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/controllers/test_relatos_cli.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/controllers/test_relatos_cli.py",
-      "para": "app/controllers/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py#Item",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py#buscar_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py#buscar_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_datas.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#gravar_marcador",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#ler_marcador",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#registrar_checkins",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#upsert_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/periodo.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/periodo.py#periodo",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/periodo.py#referencia_padrao",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_com_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_email",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#salvar_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_google_api.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_google_api.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_google_api.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_google.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_google.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_google.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#mapear_evento",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#mapear_tarefa",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#normalizar_titulo",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/models/consulta.py#Item",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/views/email/relato.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/views/email/relato.py#agrupar_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/views/email/relato.py#assunto_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/views/email/relato.py#blocos_rotina",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/views/email/relato.py#montar_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/views/test_email_relato.py",
-      "para": "app/views/email/relato.py#resumo_status",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
       "de": "contrato:schema-notion-import",
       "para": "contrato:csv-metas-12-areas",
       "tipo": "depende",
@@ -4169,13 +3196,6 @@
     },
     {
       "de": "app/views/janela_relato.py#construir_relato",
-      "para": "app/views/janela_relato.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/janela_relato.py#construir_relato",
       "para": "app/services/email_service.py#enviar_com_ata",
       "tipo": "chama",
       "melhor_esforco": false,
@@ -4250,6 +3270,986 @@
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
+    },
+    {
+      "de": "app/config/configuracao.py#Config",
+      "para": "app/config/configuracao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/config/configuracao.py#carregar_config",
+      "para": "app/config/configuracao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py#main",
+      "para": "app/controllers/relatos_cli.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/banco.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/banco.py#conectar",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/consulta.py#buscar_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/periodo.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/periodo.py#periodo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/models/periodo.py#referencia_padrao",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/services/envio.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/services/envio.py#enviar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/services/google_api.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/services/google_api.py#obter_servicos",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/services/sync_google.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/services/sync_google.py#sincronizar",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/views/email/relato.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/views/email/relato.py#assunto_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py",
+      "para": "app/views/email/relato.py#montar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/banco.py#conectar",
+      "para": "app/models/banco.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/banco.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/consulta.py#Item",
+      "para": "app/models/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/consulta.py#buscar_ata",
+      "para": "app/models/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/consulta.py#buscar_itens",
+      "para": "app/models/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/datas.py#dia_do_ano",
+      "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/datas.py#dia_semana_iso",
+      "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/datas.py#rotulo_semana",
+      "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/datas.py#semana_iso",
+      "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/datas.py#semanas_no_ano",
+      "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/gravacao.py#gravar_marcador",
+      "para": "app/models/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/gravacao.py#ler_marcador",
+      "para": "app/models/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/gravacao.py#registrar_checkins",
+      "para": "app/models/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/gravacao.py#upsert_itens",
+      "para": "app/models/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/periodo.py#periodo",
+      "para": "app/models/periodo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/periodo.py#referencia_padrao",
+      "para": "app/models/periodo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/periodo.py",
+      "para": "app/models/datas.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/periodo.py",
+      "para": "app/models/datas.py#dia_semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/models/periodo.py",
+      "para": "app/models/datas.py#rotulo_semana",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py#enviar_com_ata",
+      "para": "app/services/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py#enviar_email",
+      "para": "app/services/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py#enviar_relato",
+      "para": "app/services/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py#salvar_ata",
+      "para": "app/services/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py",
+      "para": "app/models/datas.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py",
+      "para": "app/models/datas.py#dia_do_ano",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/envio.py",
+      "para": "app/models/datas.py#semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/google_api.py#obter_servicos",
+      "para": "app/services/google_api.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/google_api.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/sync_google.py#mapear_evento",
+      "para": "app/services/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/sync_google.py#mapear_tarefa",
+      "para": "app/services/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/sync_google.py#normalizar_titulo",
+      "para": "app/services/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/sync_google.py#sincronizar",
+      "para": "app/services/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/sync_google.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/services/sync_google.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
+      "para": "app/views/components/roda_da_vida.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py#agrupar_itens",
+      "para": "app/views/email/relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py#assunto_relato",
+      "para": "app/views/email/relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py#blocos_rotina",
+      "para": "app/views/email/relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py#montar_relato",
+      "para": "app/views/email/relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py#resumo_status",
+      "para": "app/views/email/relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py",
+      "para": "app/models/datas.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/email/relato.py",
+      "para": "app/models/datas.py#rotulo_semana",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py#abrir_janela",
+      "para": "app/views/janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py#construir_relato",
+      "para": "app/views/janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/banco.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/banco.py#conectar",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/consulta.py#buscar_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/periodo.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/periodo.py#periodo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/models/periodo.py#referencia_padrao",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/services/envio.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/services/envio.py#enviar_com_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/services/envio.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/views/email/relato.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/views/email/relato.py#assunto_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "app/views/janela_relato.py",
+      "para": "app/views/email/relato.py#montar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "scripts/daily_ops/seed_from_csv.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#calculate_goal_target",
+      "para": "scripts/python/Gerador_de_Calendário.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+      "para": "scripts/python/Gerador_de_Calendário.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py",
+      "para": "app/views/janela_relato.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py",
+      "para": "app/views/janela_relato.py#abrir_janela",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "scripts/python/calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "para": "scripts/python/generate_calendar.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "para": "scripts/python/gerar_data_padrao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py",
+      "para": "app/models/datas.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py",
+      "para": "app/models/datas.py#semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/config/test_configuracao.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/config/test_configuracao.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/controllers/test_relatos_cli.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/controllers/test_relatos_cli.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/controllers/test_relatos_cli.py",
+      "para": "app/controllers/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_consulta.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_consulta.py",
+      "para": "app/models/consulta.py#Item",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_consulta.py",
+      "para": "app/models/consulta.py#buscar_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_consulta.py",
+      "para": "app/models/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_datas.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_gravacao.py",
+      "para": "app/models/gravacao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#gravar_marcador",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#ler_marcador",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#registrar_checkins",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#upsert_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_periodo.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_periodo.py",
+      "para": "app/models/periodo.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_periodo.py",
+      "para": "app/models/periodo.py#periodo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/models/test_periodo.py",
+      "para": "app/models/periodo.py#referencia_padrao",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/services/envio.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/services/envio.py#enviar_com_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/services/envio.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/services/envio.py#enviar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_envio.py",
+      "para": "app/services/envio.py#salvar_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_google_api.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_google_api.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_google_api.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_google.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_google.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_google.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_mapeamento.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py#mapear_evento",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py#mapear_tarefa",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py#normalizar_titulo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/models/consulta.py#Item",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/views/email/relato.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/views/email/relato.py#agrupar_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/views/email/relato.py#assunto_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/views/email/relato.py#blocos_rotina",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/views/email/relato.py#montar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/views/test_email_relato.py",
+      "para": "app/views/email/relato.py#resumo_status",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
     }
   ]
 }

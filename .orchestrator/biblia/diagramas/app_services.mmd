@@ -72,44 +72,6 @@ flowchart LR
   n_app_services_google_api_py_obter_servicos -->|implementa| n_contrato_api_google
   n_app_services_sync_google_py_sincronizar -->|le| n_contrato_api_google
   n_app_services_envio_py_salvar_ata -->|escreve| n_entidade_diario_bordo
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_envio_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_envio_py_enviar_relato
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_api_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_api_py_obter_servicos
-  n_app_controllers_relatos_cli_py -->|importa| n_app_services_sync_google_py
-  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_sync_google_py_sincronizar
-  n_app_services_envio_py_enviar_com_ata -->|pertence| n_app_services_envio_py
-  n_app_services_envio_py_enviar_email -->|pertence| n_app_services_envio_py
-  n_app_services_envio_py_enviar_relato -->|pertence| n_app_services_envio_py
-  n_app_services_envio_py_salvar_ata -->|pertence| n_app_services_envio_py
-  n_app_services_envio_py -->|importa| n_app_config_configuracao_py
-  n_app_services_envio_py -->|importa| n_app_models_datas_py
-  n_app_services_envio_py -.->|chama| n_app_models_datas_py_dia_do_ano
-  n_app_services_envio_py -.->|chama| n_app_models_datas_py_semana_iso
-  n_app_services_google_api_py_obter_servicos -->|pertence| n_app_services_google_api_py
-  n_app_services_google_api_py -->|importa| n_app_config_configuracao_py
-  n_app_services_sync_google_py_mapear_evento -->|pertence| n_app_services_sync_google_py
-  n_app_services_sync_google_py_mapear_tarefa -->|pertence| n_app_services_sync_google_py
-  n_app_services_sync_google_py_normalizar_titulo -->|pertence| n_app_services_sync_google_py
-  n_app_services_sync_google_py_sincronizar -->|pertence| n_app_services_sync_google_py
-  n_app_services_sync_google_py -->|importa| n_app_models___init___py
-  n_app_services_sync_google_py -->|importa| n_app_config_configuracao_py
-  n_app_views_janela_relato_py -->|importa| n_app_services_envio_py
-  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_com_ata
-  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_email
-  n_tests_services_test_envio_py -->|importa| n_app_services___init___py
-  n_tests_services_test_envio_py -->|importa| n_app_services_envio_py
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_com_ata
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_email
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_relato
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_salvar_ata
-  n_tests_services_test_google_api_py -->|importa| n_app_services___init___py
-  n_tests_services_test_sync_google_py -->|importa| n_app_services___init___py
-  n_tests_services_test_sync_mapeamento_py -->|importa| n_app_services___init___py
-  n_tests_services_test_sync_mapeamento_py -->|importa| n_app_services_sync_google_py
-  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_evento
-  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_tarefa
-  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_normalizar_titulo
   n_app_services_email_service_py -->|importa| n_app_config_configuracao_py
   n_app_services_email_service_py -->|importa| n_app_models_datas_py
   n_app_services_email_service_py_enviar_email -->|pertence| n_app_services_email_service_py
@@ -158,3 +120,41 @@ flowchart LR
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_email_service_py_enviar_relato
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_tasks_service_py_sincronizar
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_tasks_service_py_obter_servicos
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_envio_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_envio_py_enviar_relato
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_google_api_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_google_api_py_obter_servicos
+  n_app_controllers_relatos_cli_py -->|importa| n_app_services_sync_google_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_services_sync_google_py_sincronizar
+  n_app_services_envio_py_enviar_com_ata -->|pertence| n_app_services_envio_py
+  n_app_services_envio_py_enviar_email -->|pertence| n_app_services_envio_py
+  n_app_services_envio_py_enviar_relato -->|pertence| n_app_services_envio_py
+  n_app_services_envio_py_salvar_ata -->|pertence| n_app_services_envio_py
+  n_app_services_envio_py -->|importa| n_app_config_configuracao_py
+  n_app_services_envio_py -->|importa| n_app_models_datas_py
+  n_app_services_envio_py -.->|chama| n_app_models_datas_py_dia_do_ano
+  n_app_services_envio_py -.->|chama| n_app_models_datas_py_semana_iso
+  n_app_services_google_api_py_obter_servicos -->|pertence| n_app_services_google_api_py
+  n_app_services_google_api_py -->|importa| n_app_config_configuracao_py
+  n_app_services_sync_google_py_mapear_evento -->|pertence| n_app_services_sync_google_py
+  n_app_services_sync_google_py_mapear_tarefa -->|pertence| n_app_services_sync_google_py
+  n_app_services_sync_google_py_normalizar_titulo -->|pertence| n_app_services_sync_google_py
+  n_app_services_sync_google_py_sincronizar -->|pertence| n_app_services_sync_google_py
+  n_app_services_sync_google_py -->|importa| n_app_models___init___py
+  n_app_services_sync_google_py -->|importa| n_app_config_configuracao_py
+  n_app_views_janela_relato_py -->|importa| n_app_services_envio_py
+  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_com_ata
+  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_email
+  n_tests_services_test_envio_py -->|importa| n_app_services___init___py
+  n_tests_services_test_envio_py -->|importa| n_app_services_envio_py
+  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_com_ata
+  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_email
+  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_relato
+  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_salvar_ata
+  n_tests_services_test_google_api_py -->|importa| n_app_services___init___py
+  n_tests_services_test_sync_google_py -->|importa| n_app_services___init___py
+  n_tests_services_test_sync_mapeamento_py -->|importa| n_app_services___init___py
+  n_tests_services_test_sync_mapeamento_py -->|importa| n_app_services_sync_google_py
+  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_evento
+  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_tarefa
+  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_normalizar_titulo
