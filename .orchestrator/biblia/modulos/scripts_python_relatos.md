@@ -1,6 +1,6 @@
 # Módulo scripts/python/relatos
 
-46 nós (planejado 39, implementado 7)
+46 nós (planejado 36, implementado 10)
 
 - `scripts/python/relatos/__init__.py` (modulo, implementado)
 - `scripts/python/relatos/__main__.py` (modulo, planejado) — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.
@@ -40,9 +40,9 @@
 - `scripts/python/relatos/modelo.py#blocos_rotina` (funcao, planejado) — HTML dos blocos de rotina por período do e-mail diário atual (manhã, tarde, noite) e espaço da ata. · `def blocos_rotina() -> str`
 - `scripts/python/relatos/modelo.py#montar_relato` (funcao, planejado) — Gera o HTML completo: cabeçalho com período e rótulo, resumo por status, itens agrupados com status; no diário inclui rotina e ata (leitura). · `def montar_relato(tipo: str, inicio: date, fim: date, rotulo: str, itens: list[Item], ata_html: str | None = None) -> str`
 - `scripts/python/relatos/modelo.py#resumo_status` (funcao, planejado) — Conta itens por status (pendente, concluida, cancelada), sempre com as três chaves. · `def resumo_status(itens: list[Item]) -> dict[str, int]`
-- `scripts/python/relatos/periodo.py` (modulo, planejado) — Cálculo dos períodos dos relatos (diário, semanal ISO, mensal, anual) e da referência padrão do agendamento.
-- `scripts/python/relatos/periodo.py#periodo` (funcao, planejado) — Devolve início, fim (inclusivos) e rótulo do período que contém a referência; rejeita tipo inválido com ValueError. · `def periodo(tipo: str, referencia: date) -> tuple[date, date, str]`
-- `scripts/python/relatos/periodo.py#referencia_padrao` (funcao, planejado) — Data de referência do período que terminou: hoje para diário e semanal (rodam à noite), ontem para mensal e anual (rodam no dia 1º). · `def referencia_padrao(tipo: str, hoje: date) -> date`
+- `scripts/python/relatos/periodo.py` (modulo, implementado) — Cálculo dos períodos dos relatos (diário, semanal ISO, mensal, anual) e da referência padrão do agendamento.
+- `scripts/python/relatos/periodo.py#periodo` (funcao, implementado) — Devolve início, fim (inclusivos) e rótulo do período que contém a referência; rejeita tipo inválido com ValueError. · `def periodo(tipo: str, referencia: date) -> tuple[date, date, str]`
+- `scripts/python/relatos/periodo.py#referencia_padrao` (funcao, implementado) — Data de referência do período que terminou: hoje para diário e semanal (rodam à noite), ontem para mensal e anual (rodam no dia 1º). · `def referencia_padrao(tipo: str, hoje: date) -> date`
 - `scripts/python/relatos/sync_google.py` (modulo, planejado) — Sincronização Google Tasks e Calendar para o PostgreSQL (substitui scripts/apps_script/google_tasks_sync.gs).
 - `scripts/python/relatos/sync_google.py#mapear_evento` (funcao, planejado) — Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim). · `def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict`
 - `scripts/python/relatos/sync_google.py#mapear_tarefa` (funcao, planejado) — Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado). · `def mapear_tarefa(tarefa: dict, lista_id: str) -> dict`
