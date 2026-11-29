@@ -52,6 +52,22 @@ def test_resumo_agrupa_por_eixo_e_calcula_percentual(monkeypatch):
     assert r["roda_valida"] is True
 
 
+def test_resumo_meta_com_alvo_none_conta_como_zero(monkeypatch):
+    metas = [
+        Meta(1, 1, 10, 1, "com eixo", 100, None),
+        Meta(2, 1, 10, 1, "outra", 100, 75),
+        Meta(3, 1, None, 1, "sem eixo", 100, None),
+    ]
+    ctrl, _, _ = _controller(monkeypatch, metas, {1: 20, 2: 30, 3: 7})
+    r = ctrl.resumo(2026)
+    eixos = {e["eixo_id"]: e for e in r["eixos"]}
+    assert eixos[10]["checkins"] == 50 and eixos[10]["alvo"] == 75
+    assert eixos[10]["percentual"] == 50 / 75
+    assert r["total_checkins"] == 57
+    assert r["total_alvo"] == 75
+    assert r["percentual"] == 57 / 75
+
+
 def test_resumo_menos_de_3_eixos_marca_roda_invalida(monkeypatch):
     ctrl, _, _ = _controller(monkeypatch, _metas_por_eixo(2), {})
     r = ctrl.resumo(2026)

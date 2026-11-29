@@ -1594,7 +1594,7 @@
       "status": "implementado",
       "fase": "F10",
       "origem": "indexado",
-      "hash": "59483a7a6e065f43d0d0f13792ca30aefef78749c55f453de6d4d86b3bea6725",
+      "hash": "5e04b80a47a53a656b6405fd4b56125391d933b7ca67fe2ab1f023adc4d4eb2f",
       "exportado": true
     },
     {
@@ -1606,7 +1606,7 @@
       "status": "implementado",
       "fase": "F10",
       "origem": "indexado",
-      "hash": "59483a7a6e065f43d0d0f13792ca30aefef78749c55f453de6d4d86b3bea6725",
+      "hash": "5e04b80a47a53a656b6405fd4b56125391d933b7ca67fe2ab1f023adc4d4eb2f",
       "exportado": true
     },
     {
@@ -2970,7 +2970,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "hash": "44715000176a44e73400be7c4bc4be44af6e4f8efc3bb31b90b0ee1f47faf1fd",
       "id": "tests/unit/controllers/test_dashboard_controller.py",
       "tipo": "modulo",
       "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
@@ -2982,7 +2982,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "hash": "44715000176a44e73400be7c4bc4be44af6e4f8efc3bb31b90b0ee1f47faf1fd",
       "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_agrupa_por_eixo_e_calcula_percentual",
       "tipo": "funcao",
       "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
@@ -2994,7 +2994,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "hash": "44715000176a44e73400be7c4bc4be44af6e4f8efc3bb31b90b0ee1f47faf1fd",
       "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_menos_de_3_eixos_marca_roda_invalida",
       "tipo": "funcao",
       "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
@@ -3006,7 +3006,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "hash": "44715000176a44e73400be7c4bc4be44af6e4f8efc3bb31b90b0ee1f47faf1fd",
       "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_limita_a_12_eixos",
       "tipo": "funcao",
       "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
@@ -3018,7 +3018,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "92b804301a4998247c7699f7dcd496672d19ae558cbcbb91e1d1a5e5ea3d56e3",
+      "hash": "44715000176a44e73400be7c4bc4be44af6e4f8efc3bb31b90b0ee1f47faf1fd",
       "id": "tests/unit/controllers/test_dashboard_controller.py#test_modulos_nao_importam_flet",
       "tipo": "funcao",
       "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
@@ -3443,6 +3443,18 @@
       "tipo": "funcao",
       "arquivo": "tests/unit/test_main.py",
       "assinatura": "def test_modulo_tem_guarda_main()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "44715000176a44e73400be7c4bc4be44af6e4f8efc3bb31b90b0ee1f47faf1fd",
+      "id": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_meta_com_alvo_none_conta_como_zero",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
+      "assinatura": "def test_resumo_meta_com_alvo_none_conta_como_zero(monkeypatch)",
       "exportado": true
     }
   ],
@@ -5675,6 +5687,13 @@
     },
     {
       "de": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_menos_de_3_eixos_marca_roda_invalida",
+      "para": "tests/unit/controllers/test_dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_dashboard_controller.py#test_resumo_meta_com_alvo_none_conta_como_zero",
       "para": "tests/unit/controllers/test_dashboard_controller.py",
       "tipo": "pertence",
       "melhor_esforco": false,
