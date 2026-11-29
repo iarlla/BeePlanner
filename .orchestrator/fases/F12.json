@@ -1,0 +1,42 @@
+{
+  "id": "F12",
+  "titulo": "Ordem das views na documentação e migração de regra_especial",
+  "nivel": "rapido",
+  "tarefas": [
+    {
+      "id": "T01",
+      "titulo": "Views na ordem de dependência no README e no setup do banco",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": [
+        "README.md",
+        "docs/03_setup_banco.md",
+        "tests/unit/database/test_ddl_estrutura.py"
+      ],
+      "criterios_aceite": [
+        "README.md e docs/03_setup_banco.md listam as views na ordem vw_expectativa_metas.sql → vw_radar_roda_da_vida.sql → vw_dashboard_final.sql, com nota de que vw_dashboard_final depende de vw_expectativa_metas",
+        "test_ddl_estrutura.py ganha checagem de que os dois documentos citam as views nessa ordem de dependência",
+        "Testes existentes de test_ddl_estrutura.py continuam passando"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T02",
+      "titulo": "03_dim_frequencias.sql renomeia regra_sql_especial para regra_especial em bancos antigos",
+      "tipo_tarefa": "implementar-simples",
+      "nos_alvo": [],
+      "arquivos_permitidos": [
+        "database/ddl/03_dim_frequencias.sql",
+        "tests/unit/database/test_migracao_frequencias.py"
+      ],
+      "criterios_aceite": [
+        "Após o CREATE TABLE, um bloco DO idempotente renomeia dim_frequencias.regra_sql_especial para regra_especial apenas quando a coluna antiga existe e a nova não (consulta a information_schema.columns)",
+        "Rodar o script em banco novo ou já migrado não falha nem altera nada",
+        "Novo teste test_migracao_frequencias.py verifica no texto do SQL o bloco DO, o RENAME COLUMN regra_sql_especial TO regra_especial e a guarda por information_schema"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    }
+  ]
+}

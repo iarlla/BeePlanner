@@ -122,6 +122,10 @@
       "base_sha": "36ad8d1640526f4208256344875d5acf17d75d1f",
       "nivel": "rapido",
       "biblia_vazia": false
+    },
+    "F12": {
+      "status": "aprovada",
+      "nivel": "rapido"
     }
   },
   "tarefas": {
@@ -485,6 +489,20 @@
     "F11/T01": {
       "status": "validada",
       "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F12/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F12/T02": {
+      "status": "pendente",
+      "tentativas": 0,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
