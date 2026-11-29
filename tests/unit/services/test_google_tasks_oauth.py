@@ -3,7 +3,7 @@ import types
 
 import pytest
 
-from app.services import google_api
+from app.services import google_tasks_service
 from app.config.configuracao import carregar_config
 
 
@@ -91,7 +91,7 @@ def _test_token_valido_nao_abre_navegador(_falsos, tmp_path):
     cfg.google_token_path.parent.mkdir(parents=True)
     cfg.google_token_path.write_text("{}")
     _falsos["salvo"] = _Creds()
-    tasks, calendar = google_api.obter_servicos(cfg)
+    tasks, calendar = google_tasks_service.obter_servicos(cfg)
     assert (tasks, calendar) == ("tasks-v1", "calendar-v3")
     assert _falsos["fluxo"] == []
     assert all("readonly" in e for e in _falsos["escopos"])
@@ -103,7 +103,7 @@ def _test_token_expirado_renova_e_regrava(_falsos, tmp_path):
     cfg.google_token_path.write_text("{}")
     creds = _Creds(valid=False, expired=True, refresh_token="r")
     _falsos["salvo"] = creds
-    google_api.obter_servicos(cfg)
+    google_tasks_service.obter_servicos(cfg)
     assert creds.renovado
     assert _falsos["fluxo"] == []
     assert cfg.google_token_path.read_text() == '{"renovado": true}'
@@ -111,7 +111,7 @@ def _test_token_expirado_renova_e_regrava(_falsos, tmp_path):
 
 def _test_primeira_autorizacao_abre_navegador_e_salva(_falsos, tmp_path):
     cfg = _cfg(tmp_path)
-    tasks, calendar = google_api.obter_servicos(cfg)
+    tasks, calendar = google_tasks_service.obter_servicos(cfg)
     assert "navegador" in _falsos["fluxo"]
     secrets = _falsos["fluxo"][0]
     assert all("readonly" in e for e in secrets[2])
@@ -124,6 +124,6 @@ def _test_sem_refresh_token_reautoriza(_falsos, tmp_path):
     cfg.google_token_path.parent.mkdir(parents=True)
     cfg.google_token_path.write_text("{}")
     _falsos["salvo"] = _Creds(valid=False, expired=True, refresh_token=None)
-    google_api.obter_servicos(cfg)
+    google_tasks_service.obter_servicos(cfg)
     assert "navegador" in _falsos["fluxo"]
     assert cfg.google_token_path.read_text() == '{"novo": true}'

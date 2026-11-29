@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 import jsonschema
 import pytest
 
-from app.services.sync_google import mapear_tarefa
+from app.services.google_tasks_service import mapear_tarefa
 
 PENDENTE = {
     "kind": "tasks#task",

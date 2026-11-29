@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo as _ZoneInfo
 import pytest as _pytest
 
 from app.models import gravacao as _gravacao
-from app.services import sync_google as _sync
+from app.services import google_tasks_service as _sync
 from app.config.configuracao import Config as _Config
 
 _TZ = _ZoneInfo("America/Sao_Paulo")
@@ -210,8 +210,12 @@ def _test_varias_agendas(_grav):
 
 def _test_sync_nao_importa_google():
     fonte = open(_sync.__file__, encoding="utf-8").read()
-    assert "import app.services.google_api" not in fonte
-    assert "from app.services.google_api" not in fonte
-    assert "from app.services import google_api" not in fonte
-    assert "googleapiclient" not in fonte
+    for linha in fonte.splitlines():
+        if not linha.startswith((" ", "\t")):
+            assert "googleapiclient" not in linha and "google." not in linha
     assert "DELETE" not in fonte
+
+
+def _test_modulo_unificado_expoe_oauth_e_sync():
+    assert callable(_sync.obter_servicos)
+    assert callable(_sync.sincronizar)

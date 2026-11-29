@@ -19,8 +19,7 @@ from app.models.banco import conectar
 from app.models.consulta import buscar_ata, buscar_itens
 from app.models.periodo import periodo, referencia_padrao
 from app.services.email_service import enviar_relato
-from app.services.google_api import obter_servicos
-from app.services.sync_google import sincronizar
+from app.services.google_tasks_service import obter_servicos, sincronizar
 from app.views.email.relato import assunto_relato, montar_relato
 
 _TIPOS = ("diario", "semanal", "mensal", "anual")
