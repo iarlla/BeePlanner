@@ -1,54 +1,68 @@
-# 🧪 Roteiro de Testes Unitários - BeePlanner 1.0
+# Roteiro de Testes - BeePlanner
 
-Antes de prosseguir para a versão 2.0, devemos validar a integridade dos dados e a lógica de cálculo.
+Este documento descreve a suíte de testes automatizados existente no projeto, como executá-la e o que cada grupo cobre.
 
-## Escopo dos Testes
-1. Geração de Calendário (Python)
-2. Cálculo de Metas 2026 (Python)
-3. Integridade do Banco de Dados (SQL)
+## 1. Ferramenta e configuração
 
----
+- Runner: **pytest**.
+- Configuração em `pytest.ini`:
+  - `pythonpath = . scripts/python`: permite importar o pacote `app` (na raiz) e os scripts de `scripts/python`.
+  - `testpaths = tests`: a coleta parte de `tests/`.
+  - `python_functions = test_* _test_*`: funções de teste são as que começam com `test_` ou `_test_`.
 
-## 1. Testes Unitários Python (`tests/test_logic.py`)
-Criar um script usando `unittest` para validar as funções principais.
+## 2. Organização da suíte
 
-### Caso de Teste 1.1: Ano Bissexto
-- **Entrada:** Gerar calendário para 2028.
-- **Expectativa:** O DataFrame deve conter 366 linhas. O dia 29/02/2028 deve existir.
+```
+tests/
+├── contract/     contratos contra JSON Schemas em specs/schemas/
+└── unit/         testes unitários, por subpasta do código
+    ├── config/
+    ├── controllers/
+    ├── database/
+    ├── models/
+    ├── scripts/
+    ├── services/
+    ├── views/
+    └── test_main.py
+```
 
-### Caso de Teste 1.2: Mapeamento de Dias da Semana
-- **Entrada:** Data `2026-01-01` (Quinta-feira).
-- **Expectativa:** O campo `dia_semana` deve corresponder a 4 (Quinta) e `is_fim_semana` deve ser False.
+## 3. Como rodar
 
-### Caso de Teste 1.3: Cálculo de Meta Semanal (Terça/Quinta)
-- **Cenário:** Ano 2026 começa numa Quinta e termina numa Quinta.
-- **Cálculo Manual:** 52 semanas * 2 = 104. +1 Quinta extra no dia 31/12. Total = 105.
-- **Expectativa:** A função deve retornar **105 dias** para a frequência "Terça, Quinta".
-- **Validação de 75%:** 105 * 0.75 = 78.75 -> Round -> **79 dias**.
+A partir da raiz do repositório, com o venv do projeto:
 
----
+```bash
+# Suíte completa
+venv/bin/python -m pytest -q
 
-## 2. Testes de Integração SQL (Manual ou Pytest)
+# Um módulo
+venv/bin/python -m pytest -q tests/unit/models/test_meta.py
 
-### Caso de Teste 2.1: Constraint de Unicidade
-- **Ação:** Tentar inserir duas vezes a mesma meta (ID 1) na mesma data (`2026-01-01`) na tabela `fact_execucoes`.
-- **Expectativa:** O banco deve retornar erro `duplicate key value violates unique constraint`.
-- **Por que:** Evita que um erro no script do Google Tasks duplique suas métricas.
+# Um teste isolado
+venv/bin/python -m pytest -q tests/unit/models/test_meta.py::test_meta_e_imutavel
+```
 
-### Caso de Teste 2.2: Validação da View de Dashboard
-- **Configuração:**
-  - Meta: Ler Bíblia (Alvo 75% = 274 dias).
-  - Inserir 274 registros na `fact_execucoes`.
-- **Query:** `SELECT status FROM vw_dashboard_final WHERE titulo = 'Ler Bíblia'`
-- **Expectativa:** Retornar `'META BATIDA'`.
-- **Ação:** Deletar 1 registro (Total 273).
-- **Expectativa:** Retornar `'EM PROGRESSO'`.
+O comando de testes configurado para o projeto é `venv/bin/python -m pytest -q`.
 
----
+## 4. O que cada grupo cobre
 
-## 3. Checklist de Execução
-- [ ] Rodar script `generate_calendar.py` e validar CSV.
-- [ ] Rodar `setup_banco.md` e verificar criação de tabelas.
-- [ ] Importar CSV de calendário para `dim_calendario`.
-- [ ] Rodar `test_logic.py` (criação pendente) e obter **OK**.
-- [ ] Tentar inserção duplicada no SQL e confirmar bloqueio.
+### 4.1 Contrato (`tests/contract/`)
+Valida payloads e linhas de dados contra os JSON Schemas em `specs/schemas/`. `conftest.py` carrega os schemas como fixtures.
+- `test_contrato_google_tasks.py`: payloads da API Google Tasks contra `google_tasks.schema.json` e o mapeamento.
+- `test_contrato_meta_entity.py`: parâmetros de INSERT do seed contra `meta_entity.schema.json`.
+- `test_contrato_notion_import.py`: linhas do CSV de metas (export do Notion) contra `notion_import.schema.json`.
+
+### 4.2 Unitários (`tests/unit/`)
+
+- **config/**: `test_configuracao.py` cobre a leitura da configuração da aplicação.
+- **controllers/**: `CalendarioController`, `DashboardController`, `MetaController` e `SyncController` com models e serviços substituídos por dublês; `test_relatos_cli.py` testa a CLI de relatos sem banco, Google ou SMTP.
+- **database/**: `test_ddl_estrutura.py` verifica a ordem e a presença dos arquivos DDL, seeds e views documentados; `test_migracao_frequencias.py` verifica o bloco de migração de frequências no SQL.
+- **models/**: entidades e acesso a dados (`calendario`, `consulta`, `datas`, `de_para`, `execucao`, `frequencia`, `gravacao`, `meta`, `periodo`, `subcategoria`) usando cursores falsos, sem banco real.
+- **scripts/**: `test_calc_metas_2026.py` fixa o comportamento de `calculate_targets` (caracterização, incluindo regras de frequência e arredondamento de 75%); `test_seed_from_csv.py` cobre o script de seed a partir de CSV.
+- **services/**: cálculo logístico (função pura sobre DataFrames), e-mail, mapeamento e OAuth do Google Tasks, orquestração do sync do Google Tasks e importação do Notion (conexão falsa).
+- **views/**: componentes e telas Flet (dashboard, metas, relato por e-mail, janela de relato, roda da vida), sem abrir janela real.
+- **test_main.py**: ponto de entrada da aplicação `app/main.py`.
+
+## 5. Convenções
+
+- Testes de controllers, models e services não acessam banco, Google ou SMTP reais: usam monkeypatch ou classes falsas (`_CursorFalso`, `_ConexaoFalsa`).
+- Ao alterar contratos (schemas, seeds ou DDL), rodar também `tests/contract/` e `tests/unit/database/`.
