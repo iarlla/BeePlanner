@@ -1,12 +1,10 @@
-import importlib.util
 from pathlib import Path
 
 import pytest
 
-_CAMINHO = Path(__file__).resolve().parents[3] / "scripts" / "daily_ops" / "seed_from_csv.py"
-_spec = importlib.util.spec_from_file_location("seed_from_csv", _CAMINHO)
-seed = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(seed)
+from app.controllers import metas_cli
+
+_CAMINHO = Path(metas_cli.__file__)
 
 
 class _CursorFalso:
@@ -73,9 +71,10 @@ def _csv(tmp_path):
     return arq
 
 
-def _test_insere_metas_com_subcategoria_id(tmp_path):
+def test_insere_metas_com_subcategoria_id(tmp_path):
     conn = _ConexaoFalsa(subcategorias={"Saude": 7})
-    seed.rodar_seed(conn=conn, caminho_csv=str(_csv(tmp_path)))
+    total = metas_cli.importar_csv(_csv(tmp_path), conn=conn)
+    assert total == 3
 
     sqls = [s for s, _ in conn.executados]
     todos = " ".join(sqls)
@@ -98,13 +97,73 @@ def _test_insere_metas_com_subcategoria_id(tmp_path):
     assert conn.commits == 1 and conn.rollbacks == 0
 
 
-def _test_rollback_e_relanca_em_erro(tmp_path):
+def test_rollback_e_relanca_em_erro(tmp_path):
     conn = _ConexaoFalsa(subcategorias={"Saude": 7}, falhar_em="INSERT INTO dim_metas")
     with pytest.raises(RuntimeError):
-        seed.rodar_seed(conn=conn, caminho_csv=str(_csv(tmp_path)))
+        metas_cli.importar_csv(_csv(tmp_path), conn=conn)
     assert conn.rollbacks == 1
     assert conn.commits == 0
 
 
-def _test_modulo_nao_usa_sqlite():
+def test_modulo_nao_usa_sqlite():
     assert "sqlite3" not in _CAMINHO.read_text(encoding="utf-8")
+
+
+def test_sem_conn_abre_com_config_e_fecha(tmp_path, monkeypatch):
+    conn = _ConexaoFalsa(subcategorias={"Saude": 7})
+    fechadas = []
+    conn.close = lambda: fechadas.append(True)
+    recebidas = []
+
+    def _conectar(config):
+        recebidas.append(config)
+        return conn
+
+    monkeypatch.setattr(metas_cli, "conectar", _conectar)
+    cfg = object()
+    assert metas_cli.importar_csv(_csv(tmp_path), config=cfg) == 3
+    assert recebidas == [cfg]
+    assert fechadas == [True]
+
+
+def test_sem_conn_fecha_mesmo_em_erro(tmp_path, monkeypatch):
+    conn = _ConexaoFalsa(subcategorias={"Saude": 7}, falhar_em="INSERT INTO dim_metas")
+    fechadas = []
+    conn.close = lambda: fechadas.append(True)
+    monkeypatch.setattr(metas_cli, "conectar", lambda config: conn)
+    with pytest.raises(RuntimeError):
+        metas_cli.importar_csv(_csv(tmp_path), config=object())
+    assert fechadas == [True]
+    assert conn.rollbacks == 1
+
+
+def test_modulo_nao_le_env_direto():
+    texto = _CAMINHO.read_text(encoding="utf-8")
+    assert "os.getenv" not in texto
+    assert "load_dotenv" not in texto
+
+
+def test_main_importar_sucesso(tmp_path, monkeypatch, capsys):
+    conn = _ConexaoFalsa(subcategorias={"Saude": 7})
+    conn.close = lambda: None
+    monkeypatch.setattr(metas_cli, "carregar_config", lambda: object())
+    monkeypatch.setattr(metas_cli, "conectar", lambda config: conn)
+    assert metas_cli.main(["importar", "--csv", str(_csv(tmp_path))]) == 0
+    assert "3" in capsys.readouterr().out
+
+
+def test_main_importar_csv_ausente_devolve_erro(tmp_path, capsys):
+    rc = metas_cli.main(["importar", "--csv", str(tmp_path / "nao_existe.csv")])
+    assert rc != 0
+    assert capsys.readouterr().err.strip()
+
+
+def test_main_importar_erro_de_banco_devolve_erro(tmp_path, monkeypatch, capsys):
+    conn = _ConexaoFalsa(subcategorias={"Saude": 7}, falhar_em="INSERT INTO dim_metas")
+    conn.close = lambda: None
+    monkeypatch.setattr(metas_cli, "carregar_config", lambda: object())
+    monkeypatch.setattr(metas_cli, "conectar", lambda config: conn)
+    rc = metas_cli.main(["importar", "--csv", str(_csv(tmp_path))])
+    assert rc != 0
+    assert conn.rollbacks == 1
+    assert "falha simulada" in capsys.readouterr().err

@@ -2,6 +2,7 @@
 
 Subcomandos:
     calcular --metas <csv notion> --calendario <csv> [--ano 2026] --saida <csv>
+    importar --csv <arquivo>
 """
 from __future__ import annotations
 
@@ -11,7 +12,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from app.config.configuracao import Config, carregar_config
+from app.models.banco import conectar
 from app.services.calculo_logistico_service import calcular_dias_alvo
+from app.services.notion_import_service import importar_metas, ler_csv_metas
 
 
 def calcular_metas(
@@ -28,6 +32,19 @@ def calcular_metas(
     return len(resultado)
 
 
+def importar_csv(caminho_csv: str | Path, conn=None, config: Config | None = None) -> int:
+    """Lê o CSV de metas e grava no banco (rollback e relança em erro); devolve o nº de metas."""
+    linhas = ler_csv_metas(caminho_csv)
+    propria = conn is None
+    if propria:
+        conn = conectar(config or carregar_config())
+    try:
+        return importar_metas(conn, linhas)
+    finally:
+        if propria:
+            conn.close()
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m app.controllers.metas_cli")
     sub = parser.add_subparsers(dest="comando", required=True)
@@ -36,6 +53,8 @@ def _parser() -> argparse.ArgumentParser:
     calc.add_argument("--calendario", required=True, help="CSV dim_calendario")
     calc.add_argument("--ano", type=int, default=2026)
     calc.add_argument("--saida", required=True, help="CSV de saída")
+    imp = sub.add_parser("importar", help="importa o CSV de metas no banco")
+    imp.add_argument("--csv", required=True, help="CSV de metas (metas_12_areas.csv)")
     return parser
 
 
@@ -45,6 +64,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.comando == "calcular":
             n = calcular_metas(args.metas, args.calendario, args.ano, args.saida)
             print(f"{n} metas gravadas em {args.saida}")
+            return 0
+        if args.comando == "importar":
+            n = importar_csv(args.csv)
+            print(f"{n} metas inseridas")
             return 0
     except Exception as exc:  # noqa: BLE001
         print(f"erro: {exc}", file=sys.stderr)
