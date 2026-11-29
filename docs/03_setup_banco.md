@@ -31,7 +31,7 @@ Execute os arquivos de `database/seeds/` após o DDL. Cada um está envolto em `
 1. `database/seeds/initial_data.sql` (frequências e subcategorias básicas)
 2. `database/seeds/02_roda_da_vida.sql`
 
-Depois, importe o CSV gerado por `calc_metas_2026.py` para a tabela `dim_metas`.
+Depois, calcule os dias-alvo com `venv/bin/python -m app.controllers.metas_cli calcular` e importe o CSV para a tabela `dim_metas` com `venv/bin/python -m app.controllers.metas_cli importar`.
 
 ## 4. Views (Lógica de Negócio)
 Crie as views de `database/views/` após o DDL e os seeds, na ordem de dependência:
