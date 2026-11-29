@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 103 (planejado: 51, implementado: 52, validado: 0) · módulos: 6
+Nós: 104 (planejado: 51, implementado: 53, validado: 0) · módulos: 7
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 33 nós (planejado 15, implementado 18) · modulos/Conceitos.md
@@ -30,6 +30,8 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `scripts/python/relatos/cli.py` — Linha de comando dos relatos e do sync, para o agendador (cron / Agendador de Tarefas); nunca abre janela. (planejado)
 - `scripts/python/relatos/cli.py#main` — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código … (planejado)
 - +41 nós
+## tests — 1 nó (implementado 1) · modulos/tests.md
+- `tests/test_seed_from_csv.py` (implementado)
 ## tests/relatos — 2 nós (implementado 2) · modulos/tests_relatos.md
 - `tests/relatos/test_datas.py` (implementado)
 - `tests/relatos/test_periodo.py` (implementado)
