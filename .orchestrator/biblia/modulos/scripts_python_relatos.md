@@ -1,18 +1,18 @@
 # Módulo scripts/python/relatos
 
-49 nós (planejado 39, implementado 10)
+49 nós (planejado 34, implementado 15)
 
 - `scripts/python/relatos/__init__.py` (modulo, implementado)
 - `scripts/python/relatos/__main__.py` (modulo, planejado) — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.
-- `scripts/python/relatos/banco.py` (modulo, planejado) — Conexão PostgreSQL única dos relatos, com import tardio do psycopg2 para os testes rodarem sem driver.
-- `scripts/python/relatos/banco.py#conectar` (funcao, planejado) — Abre conexão psycopg2 com as credenciais DB_* do Config. · `def conectar(config: Config)`
+- `scripts/python/relatos/banco.py` (modulo, implementado) — Conexão PostgreSQL única dos relatos, com import tardio do psycopg2 para os testes rodarem sem driver.
+- `scripts/python/relatos/banco.py#conectar` (funcao, implementado) — Abre conexão psycopg2 com as credenciais DB_* do Config. · `def conectar(config: Config)`
 - `scripts/python/relatos/cli.py` (modulo, planejado) — Linha de comando dos relatos e do sync, para o agendador (cron / Agendador de Tarefas); nunca abre janela.
 - `scripts/python/relatos/cli.py#main` (funcao, planejado) — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código de erro. · `def main(argv: list[str] | None = None) -> int`
 - `scripts/python/relatos/config.py` (modulo, planejado) — OBSOLETO: substituído por scripts/python/relatos/configuracao.py (config.py é ignorado pelo .gitignore). Remover da bíblia.
 - `scripts/python/relatos/config.py#carregar_config` (funcao, planejado) — OBSOLETO: substituído por scripts/python/relatos/configuracao.py#carregar_config. Remover da bíblia. · `def carregar_config(env: Mapping[str, str] | None = None) -> Config`
-- `scripts/python/relatos/configuracao.py` (modulo, planejado) — Leitura do .env para os relatos: banco, SMTP, destinatários, fuso do relato, agendas Google e caminho do token. Nome evita a regra `config.py` do .gitignore.
-- `scripts/python/relatos/configuracao.py#Config` (funcao, planejado) — Configuração imutável dos relatos, recebida por banco, google_api, sync, envio e janela. · `@dataclass(frozen=True) class Config: db_*, email_address, email_app_password, destinatarios, tz_relato, google_calendarios, google_token_path`
-- `scripts/python/relatos/configuracao.py#carregar_config` (funcao, planejado) — Monta o Config a partir do ambiente/.env, com TZ_RELATO padrão America/Sao_Paulo e EMAIL_DESTINATARIO separado por vírgula (fallback EMAIL_DEFAULT_DESTINATARY). · `def carregar_config(env: Mapping[str, str] | None = None) -> Config`
+- `scripts/python/relatos/configuracao.py` (modulo, implementado) — Leitura do .env para os relatos: banco, SMTP, destinatários, fuso do relato, agendas Google e caminho do token. Nome evita a regra `config.py` do .gitignore.
+- `scripts/python/relatos/configuracao.py#Config` (funcao, implementado) — Configuração imutável dos relatos, recebida por banco, google_api, sync, envio e janela. · `class Config`
+- `scripts/python/relatos/configuracao.py#carregar_config` (funcao, implementado) — Monta o Config a partir do ambiente/.env, com TZ_RELATO padrão America/Sao_Paulo e EMAIL_DESTINATARIO separado por vírgula (fallback EMAIL_DEFAULT_DESTINATARY). · `def carregar_config(env: Mapping[str, str] | None = None) -> Config`
 - `scripts/python/relatos/consulta.py` (modulo, planejado) — Leitura dos itens do período e da ata do dia no PostgreSQL, devolvendo dados simples para o modelo.
 - `scripts/python/relatos/consulta.py#Item` (funcao, planejado) — Item simples de tarefa/evento consumido pelo modelo HTML, sem dependência de banco. · `@dataclass(frozen=True) class Item: tipo, titulo, data, inicio, fim, status, origem`
 - `scripts/python/relatos/consulta.py#buscar_ata` (funcao, planejado) — Lê o texto da ata do dia em diario_bordo, só leitura. · `def buscar_ata(conn, dia: date) -> str | None`
