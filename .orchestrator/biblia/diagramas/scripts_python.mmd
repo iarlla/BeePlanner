@@ -2,29 +2,20 @@ flowchart LR
   n_app_models_datas_py["app/models/datas.py"]
   n_app_models_datas_py_semana_iso["app/models/datas.py#35;semana_iso"]
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
+  n_app_views_janela_relato_py_abrir_janela["app/views/janela_relato.py#35;abrir_janela"]
   n_contrato_csv_dim_calendario["contrato:csv-dim-calendario"]
   n_contrato_csv_metas_notion["contrato:csv-metas-notion"]
-  n_contrato_email_agenda_diaria["contrato:email-agenda-diaria"]
-  n_entidade_diario_bordo["entidade:diario-bordo"]
   n_entidade_dim_calendario["entidade:dim-calendario"]
   n_regra_alvo_75_porcento["regra:alvo-75-porcento"]
   n_regra_dia_semana_domingo_zero["regra:dia-semana-domingo-zero"]
   n_regra_dia_semana_iso["regra:dia-semana-iso"]
   n_regra_dias_alvo_por_frequencia["regra:dias-alvo-por-frequencia"]
-  n_regra_salvar_antes_de_enviar["regra:salvar-antes-de-enviar"]
   n_regra_semana_do_ano_domingo["regra:semana-do-ano-domingo"]
   n_regra_semana_iso["regra:semana-iso"]
-  n_regra_uma_ata_por_dia["regra:uma-ata-por-dia"]
   n_scripts_python_Gerador_de_Calend_rio_py["scripts/python/Gerador_de_Calendário.py"]
   n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target["scripts/python/Gerador_de_Calendário.py#35;calculate_goal_target"]
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension["scripts/python/Gerador_de_Calendário.py#35;generate_calendar_dimension"]
   n_scripts_python_agenda_email_py["scripts/python/agenda_email.py"]
-  n_scripts_python_agenda_email_py_acao_botao_enviar["scripts/python/agenda_email.py#35;acao_botao_enviar"]
-  n_scripts_python_agenda_email_py_criar_template_mensagem["scripts/python/agenda_email.py#35;criar_template_mensagem"]
-  n_scripts_python_agenda_email_py_obter_data_formatada["scripts/python/agenda_email.py#35;obter_data_formatada"]
-  n_scripts_python_agenda_email_py_obter_dia_do_ano["scripts/python/agenda_email.py#35;obter_dia_do_ano"]
-  n_scripts_python_agenda_email_py_processar_envio["scripts/python/agenda_email.py#35;processar_envio"]
-  n_scripts_python_agenda_email_py_salvar_no_banco["scripts/python/agenda_email.py#35;salvar_no_banco"]
   n_scripts_python_calc_metas_2026_py["scripts/python/calc_metas_2026.py"]
   n_scripts_python_calc_metas_2026_py_calculate_targets["scripts/python/calc_metas_2026.py#35;calculate_targets"]
   n_scripts_python_generate_calendar_py["scripts/python/generate_calendar.py"]
@@ -39,27 +30,16 @@ flowchart LR
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|escreve| n_contrato_csv_dim_calendario
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|implementa| n_regra_dia_semana_domingo_zero
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|escreve| n_entidade_dim_calendario
-  n_scripts_python_agenda_email_py_salvar_no_banco -->|escreve| n_entidade_diario_bordo
-  n_scripts_python_agenda_email_py_salvar_no_banco -->|implementa| n_regra_uma_ata_por_dia
-  n_scripts_python_agenda_email_py_processar_envio -->|implementa| n_regra_salvar_antes_de_enviar
-  n_scripts_python_agenda_email_py_processar_envio -->|escreve| n_contrato_email_agenda_diaria
-  n_scripts_python_agenda_email_py_criar_template_mensagem -->|implementa| n_contrato_email_agenda_diaria
-  n_scripts_python_agenda_email_py_obter_data_formatada -->|depende| n_regra_semana_do_ano_domingo
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|implementa| n_regra_semana_do_ano_domingo
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|implementa| n_regra_semana_iso
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|implementa| n_regra_dia_semana_iso
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|implementa| n_regra_dia_semana_iso
   n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
-  n_scripts_python_agenda_email_py_acao_botao_enviar -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_criar_template_mensagem -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_obter_data_formatada -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_obter_dia_do_ano -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_processar_envio -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_salvar_no_banco -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_agenda_email_py -->|importa| n_app_views_janela_relato_py
+  n_scripts_python_agenda_email_py -.->|chama| n_app_views_janela_relato_py_abrir_janela
   n_scripts_python_calc_metas_2026_py_calculate_targets -->|pertence| n_scripts_python_calc_metas_2026_py
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|pertence| n_scripts_python_generate_calendar_py
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|pertence| n_scripts_python_gerar_data_padrao_py
   n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py
   n_scripts_python_gerar_data_padrao_py -.->|chama| n_app_models_datas_py_semana_iso
-  n_scripts_python_agenda_email_py -->|importa| n_app_views_janela_relato_py

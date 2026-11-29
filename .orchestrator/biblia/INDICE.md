@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 118 (planejado: 19, implementado: 99, validado: 0) · módulos: 17
+Nós: 113 (planejado: 15, implementado: 98, validado: 0) · módulos: 18
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 33 nós (planejado 15, implementado 18) · modulos/Conceitos.md
@@ -17,10 +17,10 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/config/configuracao.py` — Lê o .env dos relatos (banco, SMTP, destinatários, fuso, agendas Google e caminho do token OAuth) e monta a configuração … (implementado)
 - `app/config/configuracao.py#Config` — Guarda as configurações imutáveis do app: credenciais do banco e do e-mail, destinatários, fuso do relato, agendas do Google e … (implementado)
 - `app/config/configuracao.py#carregar_config` — Monta a Config a partir de um mapa informado ou, se nenhum for dado, do .env da raiz somado às … (implementado)
-## app/controllers — 3 nós (planejado 2, implementado 1) · modulos/app_controllers.md
-- `app/controllers/relatos_cli.py` — Linha de comando dos relatos e do sync (python -m app.controllers.relatos_cli), para o agendador (cron / Agendador de Tarefas); nunca … (planejado)
-- `app/controllers/relatos_cli.py#main` — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código … (planejado)
+## app/controllers — 3 nós (implementado 3) · modulos/app_controllers.md
 - `app/controllers/__init__.py` — Marca o pacote de controllers; ainda sem lógica. (implementado)
+- `app/controllers/relatos_cli.py` — Linha de comando dos relatos e do sync (python -m app.controllers.relatos_cli), para o agendador (cron / Agendador de Tarefas); nunca … (implementado)
+- `app/controllers/relatos_cli.py#main` — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código … (implementado)
 ## app/models — 21 nós (implementado 21) · modulos/app_models.md
 - `app/models/__init__.py` — Marca o pacote de models do app; não contém lógica. (implementado)
 - `app/models/banco.py` — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar. (implementado)
@@ -35,10 +35,10 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/services/envio.py#enviar_email` — Monta o e-mail com HTML e versão texto e o envia por SMTP SSL com a conta configurada; levanta exceção … (implementado)
 - `app/services/envio.py#enviar_relato` — Envia o relato por e-mail sem tocar no banco, usado pelo caminho automático. (implementado)
 - +8 nós
-## app/views — 3 nós (planejado 2, implementado 1) · modulos/app_views.md
-- `app/views/janela_relato.py` — Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata. (planejado)
-- `app/views/janela_relato.py#abrir_janela` — Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata … (planejado)
+## app/views — 3 nós (implementado 3) · modulos/app_views.md
 - `app/views/__init__.py` — Marca o pacote de views do app; não contém lógica. (implementado)
+- `app/views/janela_relato.py` — Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata. (implementado)
+- `app/views/janela_relato.py#abrir_janela` — Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata … (implementado)
 ## app/views/components — 3 nós (implementado 3) · modulos/app_views_components.md
 - `app/views/components/__init__.py` — Marca o pacote de componentes visuais das views; não contém lógica. (implementado)
 - `app/views/components/roda_da_vida.py` — Monta o componente visual da Roda da Vida em Flet, desenhando a teia e os eixos das áreas de vida … (implementado)
@@ -55,15 +55,17 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 ## scripts/daily_ops — 2 nós (implementado 2) · modulos/scripts_daily_ops.md
 - `scripts/daily_ops/seed_from_csv.py` — Script de carga que lê metas_12_areas.csv e popula o banco SQLite local do MVP com a configuração mestre da roda … (implementado)
 - `scripts/daily_ops/seed_from_csv.py#rodar_seed` — Executa a carga do CSV dentro de uma transação, criando primeiro a configuração 'Teia de Aranha (12 Eixos)' com 3 … (implementado)
-## scripts/python — 16 nós (implementado 16) · modulos/scripts_python.md
+## scripts/python — 10 nós (implementado 10) · modulos/scripts_python.md
 - `scripts/python/Gerador_de_Calendário.py` — Módulo que gera a dimensão de calendário do ano e calcula a quantidade de dias-alvo de cada meta a partir … (implementado)
 - `scripts/python/Gerador_de_Calendário.py#calculate_goal_target` — Calcula quantos dias uma meta deve ser cumprida no ano: metas diárias contam todos os dias do calendário, e metas … (implementado)
 - `scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension` — Gera um DataFrame com um registro por dia entre dois anos, com ano, mês, dia da semana (0 = segunda) … (implementado)
 - `scripts/python/agenda_email.py` — Aplicativo Tkinter que monta a agenda diária do BeePlanner em HTML, envia por e-mail via SMTP e grava o diário … (implementado)
-- `scripts/python/agenda_email.py#acao_botao_enviar` — Handler do botão Enviar: valida destinatário, assunto e mensagem, chama o envio e fecha a janela quando o envio dá … (implementado)
-- +11 nós
+- `scripts/python/calc_metas_2026.py` — Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e … (implementado)
+- +5 nós
 ## tests/config — 1 nó (implementado 1) · modulos/tests_config.md
 - `tests/config/test_configuracao.py` — Testa a leitura da configuração do app, como a separação de destinatários por vírgula e o fallback da variável de … (implementado)
+## tests/controllers — 1 nó (implementado 1) · modulos/tests_controllers.md
+- `tests/controllers/test_relatos_cli.py` (implementado)
 ## tests/models — 4 nós (implementado 4) · modulos/tests_models.md
 - `tests/models/test_consulta.py` — Testa as consultas de itens e da ata com cursor falso, sem banco real. (implementado)
 - `tests/models/test_datas.py` — Testa as funções de data ISO, como a virada de ano e o rótulo da semana 53. (implementado)

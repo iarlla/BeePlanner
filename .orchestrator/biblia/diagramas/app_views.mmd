@@ -1,17 +1,46 @@
 flowchart LR
+  n_app_config_configuracao_py["app/config/configuracao.py"]
   n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
+  n_app_models_banco_py["app/models/banco.py"]
+  n_app_models_banco_py_conectar["app/models/banco.py#35;conectar"]
+  n_app_models_consulta_py["app/models/consulta.py"]
+  n_app_models_consulta_py_buscar_ata["app/models/consulta.py#35;buscar_ata"]
+  n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_periodo_py["app/models/periodo.py"]
+  n_app_models_periodo_py_periodo["app/models/periodo.py#35;periodo"]
+  n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
+  n_app_services_envio_py["app/services/envio.py"]
   n_app_services_envio_py_enviar_com_ata["app/services/envio.py#35;enviar_com_ata"]
   n_app_services_envio_py_enviar_email["app/services/envio.py#35;enviar_email"]
   n_app_views___init___py["app/views/__init__.py"]
+  n_app_views_email_relato_py["app/views/email/relato.py"]
+  n_app_views_email_relato_py_assunto_relato["app/views/email/relato.py#35;assunto_relato"]
   n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
   n_app_views_janela_relato_py_abrir_janela["app/views/janela_relato.py#35;abrir_janela"]
   n_regra_salvar_antes_de_enviar["regra:salvar-antes-de-enviar"]
   n_scripts_python_agenda_email_py["scripts/python/agenda_email.py"]
-  n_app_views_janela_relato_py_abrir_janela -->|pertence| n_app_views_janela_relato_py
   n_app_views_janela_relato_py_abrir_janela -->|implementa| n_regra_salvar_antes_de_enviar
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_views_email_relato_py_montar_relato
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_services_envio_py_enviar_com_ata
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_services_envio_py_enviar_email
+  n_app_views_janela_relato_py_abrir_janela -->|pertence| n_app_views_janela_relato_py
+  n_app_views_janela_relato_py -->|importa| n_app_config_configuracao_py
+  n_app_views_janela_relato_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_app_views_janela_relato_py -->|importa| n_app_models_banco_py
+  n_app_views_janela_relato_py -.->|chama| n_app_models_banco_py_conectar
+  n_app_views_janela_relato_py -->|importa| n_app_models_consulta_py
+  n_app_views_janela_relato_py -.->|chama| n_app_models_consulta_py_buscar_ata
+  n_app_views_janela_relato_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_views_janela_relato_py -->|importa| n_app_models_periodo_py
+  n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_periodo
+  n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_referencia_padrao
+  n_app_views_janela_relato_py -->|importa| n_app_services_envio_py
+  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_com_ata
+  n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_email
+  n_app_views_janela_relato_py -->|importa| n_app_views_email_relato_py
+  n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_assunto_relato
+  n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
   n_scripts_python_agenda_email_py -->|importa| n_app_views_janela_relato_py
+  n_scripts_python_agenda_email_py -.->|chama| n_app_views_janela_relato_py_abrir_janela
