@@ -48,6 +48,8 @@ flowchart LR
   n_scripts_python_relatos_banco_py_conectar["scripts/python/relatos/banco.py#35;conectar"]
   n_scripts_python_relatos_cli_py_main["scripts/python/relatos/cli.py#35;main"]
   n_scripts_python_relatos_config_py_carregar_config["scripts/python/relatos/config.py#35;carregar_config"]
+  n_scripts_python_relatos_configuracao_py_Config["scripts/python/relatos/configuracao.py#35;Config"]
+  n_scripts_python_relatos_configuracao_py_carregar_config["scripts/python/relatos/configuracao.py#35;carregar_config"]
   n_scripts_python_relatos_consulta_py_buscar_ata["scripts/python/relatos/consulta.py#35;buscar_ata"]
   n_scripts_python_relatos_consulta_py_buscar_itens["scripts/python/relatos/consulta.py#35;buscar_itens"]
   n_scripts_python_relatos_datas_py_dia_semana_iso["scripts/python/relatos/datas.py#35;dia_semana_iso"]
@@ -154,3 +156,5 @@ flowchart LR
   n_scripts_python_relatos_cli_py_main -->|implementa| n_regra_sync_antes_do_relato
   n_scripts_python_relatos_cli_py_main -->|implementa| n_regra_automatico_nao_grava_ata
   n_scripts_python_relatos_janela_py_abrir_janela -->|depende| n_regra_salvar_antes_de_enviar
+  n_scripts_python_relatos_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
+  n_scripts_python_relatos_configuracao_py_Config -->|implementa| n_contrato_env_relatos

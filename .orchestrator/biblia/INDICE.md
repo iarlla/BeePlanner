@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 104 (planejado: 51, implementado: 53, validado: 0) · módulos: 7
+Nós: 107 (planejado: 54, implementado: 53, validado: 0) · módulos: 7
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 33 nós (planejado 15, implementado 18) · modulos/Conceitos.md
@@ -23,13 +23,13 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `scripts/python/agenda_email.py` — Atalho mantido por compatibilidade: abre a janela de relatos (relatos.janela.abrir_janela). Sem lógica própria de HTML, banco ou SMTP. (implementado)
 - `scripts/python/agenda_email.py#acao_botao_enviar` — OBSOLETA: lógica movida para scripts/python/relatos/janela.py na F05; remover do agenda_email.py e da bíblia. (implementado)
 - +13 nós
-## scripts/python/relatos — 46 nós (planejado 36, implementado 10) · modulos/scripts_python_relatos.md
+## scripts/python/relatos — 49 nós (planejado 39, implementado 10) · modulos/scripts_python_relatos.md
 - `scripts/python/relatos/__main__.py` — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido. (planejado)
 - `scripts/python/relatos/banco.py` — Conexão PostgreSQL única dos relatos, com import tardio do psycopg2 para os testes rodarem sem driver. (planejado)
 - `scripts/python/relatos/banco.py#conectar` — Abre conexão psycopg2 com as credenciais DB_* do Config. (planejado)
 - `scripts/python/relatos/cli.py` — Linha de comando dos relatos e do sync, para o agendador (cron / Agendador de Tarefas); nunca abre janela. (planejado)
 - `scripts/python/relatos/cli.py#main` — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código … (planejado)
-- +41 nós
+- +44 nós
 ## tests — 1 nó (implementado 1) · modulos/tests.md
 - `tests/test_seed_from_csv.py` (implementado)
 ## tests/relatos — 2 nós (implementado 2) · modulos/tests_relatos.md
