@@ -1,2 +1,20 @@
 flowchart LR
   n_app___init___py["app/__init__.py"]
+  n_app_main_py["app/main.py"]
+  n_app_main_py_executar["app/main.py#35;executar"]
+  n_app_main_py_main["app/main.py#35;main"]
+  n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
+  n_app_views_janela_relato_py["app/views/janela_relato.py"]
+  n_app_views_janela_relato_py_construir_relato["app/views/janela_relato.py#35;construir_relato"]
+  n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
+  n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
+  n_app_main_py -->|importa| n_app_views_dashboard_dashboard_view_py
+  n_app_main_py -->|importa| n_app_views_metas_metas_view_py
+  n_app_main_py -->|importa| n_app_views_janela_relato_py
+  n_app_main_py_main -->|pertence| n_app_main_py
+  n_app_main_py_main -->|chama| n_app_views_dashboard_dashboard_view_py_construir_dashboard
+  n_app_main_py_main -->|chama| n_app_views_metas_metas_view_py_construir_metas
+  n_app_main_py_main -->|chama| n_app_views_janela_relato_py_construir_relato
+  n_app_main_py_executar -->|pertence| n_app_main_py
+  n_app_main_py_executar -->|chama| n_app_main_py_main

@@ -36,7 +36,7 @@
       "biblia_vazia": false
     },
     "F05": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F05",
       "base": "main",
       "base_sha": "07288ff1ce7052a73c44da9188833f0461e9561d",
@@ -74,6 +74,26 @@
       "base_sha": "d66789951d95ab99f66fe89ec653a8d4739240da",
       "nivel": "padrao",
       "biblia_vazia": false
+    },
+    "F07": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F08": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F09": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F10": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F06": {
+      "status": "aprovada",
+      "nivel": "padrao"
     }
   },
   "tarefas": {
@@ -227,6 +247,209 @@
     "F03b/T02": {
       "status": "validada",
       "tentativas": 2,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F07/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F07/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F07/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F08/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F08/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F08/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F08/T04": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F08/T05": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T04": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T05": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T06": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T07": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T08": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F09/T09": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T04": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T05": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T06": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T07": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T08": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F10/T09": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F06/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F06/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F06/T03": {
+      "status": "pendente",
+      "tentativas": 0,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

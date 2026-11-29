@@ -2,27 +2,55 @@ flowchart LR
   n_app_config_configuracao_py["app/config/configuracao.py"]
   n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
   n_app_controllers___init___py["app/controllers/__init__.py"]
+  n_app_controllers_calendario_controller_py["app/controllers/calendario_controller.py"]
+  n_app_controllers_calendario_controller_py_CalendarioController["app/controllers/calendario_controller.py#35;CalendarioController"]
+  n_app_controllers_dashboard_controller_py["app/controllers/dashboard_controller.py"]
+  n_app_controllers_dashboard_controller_py_DashboardController["app/controllers/dashboard_controller.py#35;DashboardController"]
+  n_app_controllers_meta_controller_py["app/controllers/meta_controller.py"]
+  n_app_controllers_meta_controller_py_MetaController["app/controllers/meta_controller.py#35;MetaController"]
   n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
+  n_app_controllers_sync_controller_py["app/controllers/sync_controller.py"]
+  n_app_controllers_sync_controller_py_SyncController["app/controllers/sync_controller.py#35;SyncController"]
   n_app_models_banco_py["app/models/banco.py"]
   n_app_models_banco_py_conectar["app/models/banco.py#35;conectar"]
+  n_app_models_calendario_py["app/models/calendario.py"]
+  n_app_models_calendario_py_listar_dias["app/models/calendario.py#35;listar_dias"]
   n_app_models_consulta_py["app/models/consulta.py"]
   n_app_models_consulta_py_buscar_ata["app/models/consulta.py#35;buscar_ata"]
   n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_de_para_py["app/models/de_para.py"]
+  n_app_models_de_para_py_aplicar_de_para["app/models/de_para.py#35;aplicar_de_para"]
+  n_app_models_execucao_py["app/models/execucao.py"]
+  n_app_models_execucao_py_contar_por_meta["app/models/execucao.py#35;contar_por_meta"]
+  n_app_models_execucao_py_listar_execucoes["app/models/execucao.py#35;listar_execucoes"]
+  n_app_models_meta_py["app/models/meta.py"]
+  n_app_models_meta_py_listar_metas["app/models/meta.py#35;listar_metas"]
+  n_app_models_meta_py_salvar_meta["app/models/meta.py#35;salvar_meta"]
   n_app_models_periodo_py["app/models/periodo.py"]
   n_app_models_periodo_py_periodo["app/models/periodo.py#35;periodo"]
   n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
+  n_app_services_email_service_py_enviar_relato["app/services/email_service.py#35;enviar_relato"]
   n_app_services_envio_py["app/services/envio.py"]
   n_app_services_envio_py_enviar_relato["app/services/envio.py#35;enviar_relato"]
   n_app_services_google_api_py["app/services/google_api.py"]
   n_app_services_google_api_py_obter_servicos["app/services/google_api.py#35;obter_servicos"]
+  n_app_services_google_tasks_service_py["app/services/google_tasks_service.py"]
+  n_app_services_google_tasks_service_py_obter_servicos["app/services/google_tasks_service.py#35;obter_servicos"]
+  n_app_services_google_tasks_service_py_sincronizar["app/services/google_tasks_service.py#35;sincronizar"]
   n_app_services_sync_google_py["app/services/sync_google.py"]
   n_app_services_sync_google_py_sincronizar["app/services/sync_google.py#35;sincronizar"]
+  n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
   n_app_views_email_relato_py_assunto_relato["app/views/email/relato.py#35;assunto_relato"]
   n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
+  n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
+  n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
   n_contrato_cli_relatos["contrato:cli-relatos"]
+  n_regra_alvo_75_porcento["regra:alvo-75-porcento"]
   n_regra_automatico_nao_grava_ata["regra:automatico-nao-grava-ata"]
+  n_regra_roda_3_a_12_eixos["regra:roda-3-a-12-eixos"]
   n_regra_sync_antes_do_relato["regra:sync-antes-do-relato"]
   n_tests_controllers_test_relatos_cli_py["tests/controllers/test_relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main -->|implementa| n_contrato_cli_relatos
@@ -34,11 +62,8 @@ flowchart LR
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_referencia_padrao
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_itens
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_ata
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_api_py_obter_servicos
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_sync_google_py_sincronizar
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_montar_relato
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_assunto_relato
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_envio_py_enviar_relato
   n_app_controllers_relatos_cli_py_main -->|pertence| n_app_controllers_relatos_cli_py
   n_app_controllers_relatos_cli_py -->|importa| n_app_config_configuracao_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
@@ -60,3 +85,33 @@ flowchart LR
   n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_assunto_relato
   n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_montar_relato
   n_tests_controllers_test_relatos_cli_py -->|importa| n_app_controllers___init___py
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_meta_py
+  n_app_controllers_meta_controller_py -->|importa| n_app_models_de_para_py
+  n_app_controllers_meta_controller_py_MetaController -->|pertence| n_app_controllers_meta_controller_py
+  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_listar_metas
+  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_meta_py_salvar_meta
+  n_app_controllers_meta_controller_py_MetaController -->|chama| n_app_models_de_para_py_aplicar_de_para
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_calendario_py
+  n_app_controllers_calendario_controller_py -->|importa| n_app_models_consulta_py
+  n_app_controllers_calendario_controller_py_CalendarioController -->|pertence| n_app_controllers_calendario_controller_py
+  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_calendario_py_listar_dias
+  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_calendario_controller_py_CalendarioController -->|chama| n_app_models_execucao_py_listar_execucoes
+  n_app_controllers_sync_controller_py -->|importa| n_app_services_google_tasks_service_py
+  n_app_controllers_sync_controller_py_SyncController -->|pertence| n_app_controllers_sync_controller_py
+  n_app_controllers_sync_controller_py_SyncController -->|chama| n_app_services_google_tasks_service_py_sincronizar
+  n_app_controllers_sync_controller_py_SyncController -->|chama| n_app_services_google_tasks_service_py_obter_servicos
+  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_meta_py
+  n_app_controllers_dashboard_controller_py -->|importa| n_app_models_execucao_py
+  n_app_controllers_dashboard_controller_py_DashboardController -->|pertence| n_app_controllers_dashboard_controller_py
+  n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_execucao_py_contar_por_meta
+  n_app_controllers_dashboard_controller_py_DashboardController -->|chama| n_app_models_meta_py_listar_metas
+  n_app_controllers_dashboard_controller_py_DashboardController -->|implementa| n_regra_alvo_75_porcento
+  n_app_controllers_dashboard_controller_py_DashboardController -->|depende| n_regra_roda_3_a_12_eixos
+  n_app_views_dashboard_dashboard_view_py -->|importa| n_app_controllers_dashboard_controller_py
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard -->|chama| n_app_controllers_dashboard_controller_py_DashboardController
+  n_app_views_metas_metas_view_py -->|importa| n_app_controllers_meta_controller_py
+  n_app_views_metas_metas_view_py_construir_metas -->|chama| n_app_controllers_meta_controller_py_MetaController
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_email_service_py_enviar_relato
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_tasks_service_py_sincronizar
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_services_google_tasks_service_py_obter_servicos

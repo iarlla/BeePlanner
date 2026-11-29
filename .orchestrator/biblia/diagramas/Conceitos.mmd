@@ -1,16 +1,36 @@
 flowchart LR
   n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
+  n_app_controllers_dashboard_controller_py_DashboardController["app/controllers/dashboard_controller.py#35;DashboardController"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
+  n_app_models_calendario_py_listar_dias["app/models/calendario.py#35;listar_dias"]
   n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_de_para_py_aplicar_de_para["app/models/de_para.py#35;aplicar_de_para"]
+  n_app_models_execucao_py_contar_por_meta["app/models/execucao.py#35;contar_por_meta"]
+  n_app_models_execucao_py_listar_execucoes["app/models/execucao.py#35;listar_execucoes"]
+  n_app_models_frequencia_py_listar_frequencias["app/models/frequencia.py#35;listar_frequencias"]
   n_app_models_gravacao_py_gravar_marcador["app/models/gravacao.py#35;gravar_marcador"]
   n_app_models_gravacao_py_ler_marcador["app/models/gravacao.py#35;ler_marcador"]
   n_app_models_gravacao_py_upsert_itens["app/models/gravacao.py#35;upsert_itens"]
+  n_app_models_meta_py_Meta["app/models/meta.py#35;Meta"]
+  n_app_models_meta_py_listar_metas["app/models/meta.py#35;listar_metas"]
+  n_app_models_meta_py_salvar_meta["app/models/meta.py#35;salvar_meta"]
+  n_app_models_subcategoria_py_listar_subcategorias["app/models/subcategoria.py#35;listar_subcategorias"]
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo["app/services/calculo_logistico_service.py#35;calcular_dias_alvo"]
+  n_app_services_email_service_py_enviar_com_ata["app/services/email_service.py#35;enviar_com_ata"]
+  n_app_services_email_service_py_enviar_relato["app/services/email_service.py#35;enviar_relato"]
+  n_app_services_email_service_py_salvar_ata["app/services/email_service.py#35;salvar_ata"]
   n_app_services_envio_py_enviar_relato["app/services/envio.py#35;enviar_relato"]
   n_app_services_envio_py_salvar_ata["app/services/envio.py#35;salvar_ata"]
   n_app_services_google_api_py_obter_servicos["app/services/google_api.py#35;obter_servicos"]
+  n_app_services_google_tasks_service_py_mapear_evento["app/services/google_tasks_service.py#35;mapear_evento"]
+  n_app_services_google_tasks_service_py_mapear_tarefa["app/services/google_tasks_service.py#35;mapear_tarefa"]
+  n_app_services_google_tasks_service_py_obter_servicos["app/services/google_tasks_service.py#35;obter_servicos"]
+  n_app_services_google_tasks_service_py_sincronizar["app/services/google_tasks_service.py#35;sincronizar"]
+  n_app_services_notion_import_service_py_importar_metas["app/services/notion_import_service.py#35;importar_metas"]
+  n_app_services_notion_import_service_py_ler_csv_metas["app/services/notion_import_service.py#35;ler_csv_metas"]
   n_app_services_sync_google_py_sincronizar["app/services/sync_google.py#35;sincronizar"]
   n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
-  n_app_views_janela_relato_py_abrir_janela["app/views/janela_relato.py#35;abrir_janela"]
+  n_app_views_janela_relato_py_construir_relato["app/views/janela_relato.py#35;construir_relato"]
   n_contrato_api_google["contrato:api-google"]
   n_contrato_cli_relatos["contrato:cli-relatos"]
   n_contrato_csv_dim_calendario["contrato:csv-dim-calendario"]
@@ -19,11 +39,15 @@ flowchart LR
   n_contrato_email_agenda_diaria["contrato:email-agenda-diaria"]
   n_contrato_email_relato_periodico["contrato:email-relato-periodico"]
   n_contrato_env_relatos["contrato:env-relatos"]
+  n_contrato_schema_google_tasks["contrato:schema-google-tasks"]
+  n_contrato_schema_meta_entity["contrato:schema-meta-entity"]
+  n_contrato_schema_notion_import["contrato:schema-notion-import"]
   n_entidade_configuracao_roda["entidade:configuracao-roda"]
   n_entidade_diario_bordo["entidade:diario-bordo"]
   n_entidade_dim_calendario["entidade:dim-calendario"]
   n_entidade_dim_frequencias["entidade:dim-frequencias"]
   n_entidade_dim_metas["entidade:dim-metas"]
+  n_entidade_dim_subcategorias["entidade:dim-subcategorias"]
   n_entidade_fact_execucoes["entidade:fact-execucoes"]
   n_entidade_itens_agenda["entidade:itens-agenda"]
   n_entidade_sync_google_estado["entidade:sync-google-estado"]
@@ -32,13 +56,13 @@ flowchart LR
   n_regra_automatico_nao_grava_ata["regra:automatico-nao-grava-ata"]
   n_regra_checkin_meta_por_titulo["regra:checkin-meta-por-titulo"]
   n_regra_data_local_itens["regra:data-local-itens"]
-  n_regra_dia_semana_domingo_zero["regra:dia-semana-domingo-zero"]
+  n_regra_de_para_eixos["regra:de-para-eixos"]
   n_regra_dia_semana_iso["regra:dia-semana-iso"]
   n_regra_dias_alvo_por_frequencia["regra:dias-alvo-por-frequencia"]
+  n_regra_dml_em_transacao["regra:dml-em-transacao"]
   n_regra_periodos_relato["regra:periodos-relato"]
   n_regra_roda_3_a_12_eixos["regra:roda-3-a-12-eixos"]
   n_regra_salvar_antes_de_enviar["regra:salvar-antes-de-enviar"]
-  n_regra_semana_do_ano_domingo["regra:semana-do-ano-domingo"]
   n_regra_semana_iso["regra:semana-iso"]
   n_regra_status_itens_agenda["regra:status-itens-agenda"]
   n_regra_sync_antes_do_relato["regra:sync-antes-do-relato"]
@@ -57,12 +81,9 @@ flowchart LR
   n_scripts_python_calc_metas_2026_py_calculate_targets -->|le| n_contrato_csv_metas_notion
   n_scripts_python_calc_metas_2026_py_calculate_targets -->|le| n_contrato_csv_dim_calendario
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|escreve| n_contrato_csv_dim_calendario
-  n_scripts_python_generate_calendar_py_generate_calendar_csv -->|implementa| n_regra_dia_semana_domingo_zero
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|escreve| n_entidade_dim_calendario
   n_contrato_csv_dim_calendario -->|pertence| n_entidade_dim_calendario
-  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|implementa| n_regra_semana_do_ano_domingo
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|le| n_contrato_csv_metas_12_areas
-  n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|escreve| n_entidade_configuracao_roda
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|escreve| n_entidade_dim_metas
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|implementa| n_regra_roda_3_a_12_eixos
   n_entidade_fact_execucoes -->|depende| n_entidade_dim_metas
@@ -79,7 +100,6 @@ flowchart LR
   n_app_controllers_relatos_cli_py_main -->|implementa| n_contrato_cli_relatos
   n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_sync_antes_do_relato
   n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_automatico_nao_grava_ata
-  n_app_views_janela_relato_py_abrir_janela -->|implementa| n_regra_salvar_antes_de_enviar
   n_app_config_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
   n_app_models_gravacao_py_upsert_itens -->|escreve| n_entidade_itens_agenda
   n_app_models_consulta_py_buscar_itens -->|le| n_entidade_itens_agenda
@@ -92,3 +112,48 @@ flowchart LR
   n_app_services_sync_google_py_sincronizar -->|le| n_contrato_api_google
   n_app_services_envio_py_salvar_ata -->|escreve| n_entidade_diario_bordo
   n_prototypes_view_beeplanner_js -->|implementa| n_regra_semana_iso
+  n_contrato_schema_notion_import -->|depende| n_contrato_csv_metas_12_areas
+  n_contrato_schema_google_tasks -->|depende| n_contrato_api_google
+  n_contrato_schema_meta_entity -->|depende| n_entidade_dim_metas
+  n_entidade_dim_metas -->|depende| n_entidade_dim_subcategorias
+  n_entidade_dim_metas -->|depende| n_entidade_configuracao_roda
+  n_regra_de_para_eixos -->|depende| n_entidade_configuracao_roda
+  n_app_models_subcategoria_py_listar_subcategorias -->|le| n_entidade_dim_subcategorias
+  n_app_models_frequencia_py_listar_frequencias -->|le| n_entidade_dim_frequencias
+  n_app_models_calendario_py_listar_dias -->|le| n_entidade_dim_calendario
+  n_app_models_calendario_py_listar_dias -->|implementa| n_regra_dia_semana_iso
+  n_app_models_execucao_py_listar_execucoes -->|le| n_entidade_fact_execucoes
+  n_app_models_execucao_py_contar_por_meta -->|le| n_entidade_fact_execucoes
+  n_app_models_execucao_py_contar_por_meta -->|depende| n_regra_um_checkin_por_meta_dia
+  n_app_models_meta_py_Meta -->|implementa| n_contrato_schema_meta_entity
+  n_app_models_meta_py_Meta -->|depende| n_regra_alvo_75_porcento
+  n_app_models_meta_py_listar_metas -->|le| n_entidade_dim_metas
+  n_app_models_meta_py_salvar_meta -->|escreve| n_entidade_dim_metas
+  n_app_services_email_service_py_enviar_relato -->|implementa| n_regra_automatico_nao_grava_ata
+  n_app_services_email_service_py_enviar_relato -->|depende| n_contrato_email_relato_periodico
+  n_app_services_email_service_py_salvar_ata -->|escreve| n_entidade_diario_bordo
+  n_app_services_email_service_py_salvar_ata -->|implementa| n_regra_uma_ata_por_dia
+  n_app_services_email_service_py_enviar_com_ata -->|implementa| n_regra_salvar_antes_de_enviar
+  n_app_services_google_tasks_service_py_obter_servicos -->|implementa| n_contrato_api_google
+  n_app_services_google_tasks_service_py_mapear_tarefa -->|le| n_contrato_schema_google_tasks
+  n_app_services_google_tasks_service_py_mapear_tarefa -->|implementa| n_regra_status_itens_agenda
+  n_app_services_google_tasks_service_py_mapear_tarefa -->|implementa| n_regra_data_local_itens
+  n_app_services_google_tasks_service_py_mapear_evento -->|implementa| n_regra_data_local_itens
+  n_app_services_google_tasks_service_py_sincronizar -->|escreve| n_entidade_itens_agenda
+  n_app_services_google_tasks_service_py_sincronizar -->|implementa| n_regra_sync_upsert_sem_apagar
+  n_app_services_google_tasks_service_py_sincronizar -->|implementa| n_regra_checkin_meta_por_titulo
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo -->|implementa| n_regra_dias_alvo_por_frequencia
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo -->|implementa| n_regra_alvo_75_porcento
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo -->|le| n_contrato_csv_metas_notion
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo -->|le| n_contrato_csv_dim_calendario
+  n_app_services_notion_import_service_py_ler_csv_metas -->|le| n_contrato_schema_notion_import
+  n_app_services_notion_import_service_py_ler_csv_metas -->|le| n_contrato_csv_metas_12_areas
+  n_app_services_notion_import_service_py_importar_metas -->|escreve| n_entidade_dim_metas
+  n_app_services_notion_import_service_py_importar_metas -->|escreve| n_entidade_dim_subcategorias
+  n_app_services_notion_import_service_py_importar_metas -->|implementa| n_regra_dml_em_transacao
+  n_app_controllers_dashboard_controller_py_DashboardController -->|implementa| n_regra_alvo_75_porcento
+  n_app_controllers_dashboard_controller_py_DashboardController -->|depende| n_regra_roda_3_a_12_eixos
+  n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_de_para_eixos
+  n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_dml_em_transacao
+  n_app_models_de_para_py_aplicar_de_para -->|escreve| n_entidade_dim_metas
+  n_app_views_janela_relato_py_construir_relato -->|implementa| n_regra_salvar_antes_de_enviar

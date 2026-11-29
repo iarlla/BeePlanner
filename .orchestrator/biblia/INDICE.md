@@ -1,48 +1,61 @@
 # Índice da bíblia
 
-Nós: 113 (planejado: 15, implementado: 98, validado: 0) · módulos: 18
+Nós: 172 (planejado: 76, implementado: 96, validado: 0) · módulos: 20
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
-## Conceitos — 33 nós (planejado 15, implementado 18) · modulos/Conceitos.md
+## Conceitos — 37 nós (planejado 21, implementado 16) · modulos/Conceitos.md
 - `contrato:api-google` — APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via … (planejado)
 - `contrato:cli-relatos` — python -m app.controllers.relatos_cli --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m app.controllers.relatos_cli sync. Roda a partir da raiz. … (planejado)
 - `contrato:email-relato-periodico` — E-mail HTML de relato diário/semanal/mensal/anual: cabeçalho com período e rótulo ISO, resumo de contagem por status, itens agrupados por dia … (planejado)
 - `contrato:env-relatos` — Chaves do .env: DB_*, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_DESTINATARIO (lista por vírgula), TZ_RELATO (padrão America/Sao_Paulo), GOOGLE_CALENDARIOS (agendas extras), caminho do token OAuth … (planejado)
-- `entidade:itens-agenda` — Tabela fact_itens_agenda: tarefas e eventos do Google (origem, id_externo único por origem, tipo, titulo, data local, inicio/fim, status, concluida_em, meta_id, … (planejado)
-- +28 nós
-## app — 1 nó (implementado 1) · modulos/app.md
+- `contrato:schema-google-tasks` — specs/schemas/google_tasks.schema.json (JSON Schema 2020-12): subconjunto do recurso Task do Google Tasks lido pelo sync (id, title, status, due, completed, updated, … (planejado)
+- +32 nós
+## app — 4 nós (planejado 3, implementado 1) · modulos/app.md
+- `app/main.py` — Entrypoint Flet do BeePlanner (python -m app.main): navegação entre dashboard, metas e relato. (planejado)
+- `app/main.py#executar` — Chama ft.app(target=main); usado sob __main__. (planejado)
+- `app/main.py#main` — Configura a página (título, tema, mobile-first) e a navegação entre dashboard, metas e relato, criando os controllers. (planejado)
 - `app/__init__.py` — Marca o pacote raiz do app dos relatos; não contém lógica. (implementado)
 ## app/config — 4 nós (implementado 4) · modulos/app_config.md
 - `app/config/__init__.py` — Marca o pacote de configuração do app; não contém lógica. (implementado)
 - `app/config/configuracao.py` — Lê o .env dos relatos (banco, SMTP, destinatários, fuso, agendas Google e caminho do token OAuth) e monta a configuração … (implementado)
 - `app/config/configuracao.py#Config` — Guarda as configurações imutáveis do app: credenciais do banco e do e-mail, destinatários, fuso do relato, agendas do Google e … (implementado)
 - `app/config/configuracao.py#carregar_config` — Monta a Config a partir de um mapa informado ou, se nenhum for dado, do .env da raiz somado às … (implementado)
-## app/controllers — 3 nós (implementado 3) · modulos/app_controllers.md
-- `app/controllers/__init__.py` — Marca o pacote de controllers; ainda sem lógica. (implementado)
-- `app/controllers/relatos_cli.py` — Linha de comando dos relatos e do sync (python -m app.controllers.relatos_cli), para o agendador (cron / Agendador de Tarefas); nunca … (implementado)
-- `app/controllers/relatos_cli.py#main` — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código … (implementado)
-## app/models — 21 nós (implementado 21) · modulos/app_models.md
-- `app/models/__init__.py` — Marca o pacote de models do app; não contém lógica. (implementado)
-- `app/models/banco.py` — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar. (implementado)
-- `app/models/banco.py#conectar` — Abre a conexão com o PostgreSQL usando as credenciais DB_* da Config, para ser reaproveitada nas leituras e gravações. (implementado)
-- `app/models/consulta.py` — Lê do PostgreSQL os itens do período e a ata do dia, devolvendo dados simples que alimentam o modelo HTML … (implementado)
-- `app/models/consulta.py#Item` — Representa um item de tarefa ou evento do período (tipo, título, data, início, fim, status e origem) sem depender do … (implementado)
-- +16 nós
-## app/services — 13 nós (implementado 13) · modulos/app_services.md
-- `app/services/__init__.py` — Marca o pacote de serviços do app; não contém lógica. (implementado)
-- `app/services/envio.py` — Envia os relatos por SMTP e grava a ata em diario_bordo; o caminho automático só envia e nunca altera o … (implementado)
-- `app/services/envio.py#enviar_com_ata` — Grava a ata do dia e faz commit antes de enviar o e-mail, para que a ata fique salva mesmo … (implementado)
-- `app/services/envio.py#enviar_email` — Monta o e-mail com HTML e versão texto e o envia por SMTP SSL com a conta configurada; levanta exceção … (implementado)
-- `app/services/envio.py#enviar_relato` — Envia o relato por e-mail sem tocar no banco, usado pelo caminho automático. (implementado)
-- +8 nós
-## app/views — 3 nós (implementado 3) · modulos/app_views.md
+## app/controllers — 11 nós (planejado 8, implementado 3) · modulos/app_controllers.md
+- `app/controllers/calendario_controller.py` — Controller do calendário: dias do mês com itens da agenda e check-ins. (planejado)
+- `app/controllers/calendario_controller.py#CalendarioController` — mes(ano, mes) devolve os dias do mês (dim_calendario) com itens de fact_itens_agenda e check-ins de cada dia. (planejado)
+- `app/controllers/dashboard_controller.py` — Controller do dashboard: progresso anual por eixo para a roda da vida. (planejado)
+- `app/controllers/dashboard_controller.py#DashboardController` — resumo(ano) devolve 3 a 12 eixos com percentual = check-ins / alvo_75_percent (limitado a 100) e totais do ano. (planejado)
+- `app/controllers/meta_controller.py` — Controller das metas para a UI Flet: lista, salva e reatribui eixos sem SQL próprio. (planejado)
+- +6 nós
+## app/models — 40 nós (planejado 19, implementado 21) · modulos/app_models.md
+- `app/models/calendario.py` — Model do dia de calendário e leitura de dim_calendario. (planejado)
+- `app/models/calendario.py#DiaCalendario` — Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto). (planejado)
+- `app/models/calendario.py#listar_dias` — Lê os dias entre inicio e fim (inclusive) em ordem de data. (planejado)
+- `app/models/de_para.py` — De-Para de eixos da roda (RN2) em transação. (planejado)
+- `app/models/de_para.py#aplicar_de_para` — Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca … (planejado)
+- +35 nós
+## app/services — 29 nós (planejado 16, implementado 13) · modulos/app_services.md
+- `app/services/calculo_logistico_service.py` — Cálculo dos dias-alvo das metas migrado de scripts/python/calc_metas_2026.py, como função pura sobre DataFrames. (planejado)
+- `app/services/calculo_logistico_service.py#calcular_dias_alvo` — Devolve cópia de df_metas com total_dias_100 e alvo_75_percent, mesmo resultado de calculate_targets (caracterizado antes); não grava arquivo. (planejado)
+- `app/services/email_service.py` — Substitui app/services/envio.py (rename): envio SMTP dos relatos e gravação da ata em diario_bordo; o caminho automático nunca grava ata. (planejado)
+- `app/services/email_service.py#enviar_com_ata` — Grava a ata e faz commit antes do SMTP. (planejado)
+- `app/services/email_service.py#enviar_email` — Mesmo comportamento de envio.enviar_email: HTML + texto por SMTP SSL; levanta exceção em falha. (planejado)
+- +24 nós
+## app/views — 4 nós (planejado 1, implementado 3) · modulos/app_views.md
+- `app/views/janela_relato.py#construir_relato` — View Flet de envio manual: tipo, destinatário, HTML editável e envio (diário com enviar_com_ata). (planejado)
 - `app/views/__init__.py` — Marca o pacote de views do app; não contém lógica. (implementado)
-- `app/views/janela_relato.py` — Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata. (implementado)
-- `app/views/janela_relato.py#abrir_janela` — Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata … (implementado)
-## app/views/components — 3 nós (implementado 3) · modulos/app_views_components.md
+- `app/views/janela_relato.py` — View Flet de envio manual dos relatos (substitui a janela Tkinter na F10): tipo, destinatário, HTML e envio com ata … (implementado)
+- `app/views/janela_relato.py#abrir_janela` — Abre a view de relato numa janela Flet própria (ft.app com construir_relato); sem Tkinter. (implementado)
+## app/views/components — 5 nós (planejado 2, implementado 3) · modulos/app_views_components.md
+- `app/views/components/cartao_meta.py` — Componente Flet reutilizável de cartão de meta. (planejado)
+- `app/views/components/cartao_meta.py#cartao_meta` — Cartão com título, frequência e barra de progresso (0 a 1) da meta. (planejado)
 - `app/views/components/__init__.py` — Marca o pacote de componentes visuais das views; não contém lógica. (implementado)
 - `app/views/components/roda_da_vida.py` — Monta o componente visual da Roda da Vida em Flet, desenhando a teia e os eixos das áreas de vida … (implementado)
-- `app/views/components/roda_da_vida.py#desenhar_roda_dinamica` — Desenha a roda da vida com a quantidade de eixos informada (mínimo de 3), incluindo a teia de fundo, para … (implementado)
+- `app/views/components/roda_da_vida.py#desenhar_roda_dinamica` — Desenha a teia com 3 a 12 eixos (ValueError fora da faixa, RN1) e, se houver valores 0..1, o polígono … (implementado)
+## app/views/dashboard — 3 nós (planejado 3) · modulos/app_views_dashboard.md
+- `app/views/dashboard/__init__.py` — Pacote da view de dashboard em Flet. (planejado)
+- `app/views/dashboard/dashboard_view.py` — View Flet do dashboard (mobile-first) a partir de prototypes/: roda da vida, totais e botão de sync. (planejado)
+- `app/views/dashboard/dashboard_view.py#construir_dashboard` — Monta a coluna do dashboard com a roda (desenhar_roda_dinamica) e cartões de progresso por eixo. (planejado)
 ## app/views/email — 7 nós (implementado 7) · modulos/app_views_email.md
 - `app/views/email/__init__.py` — Marca o pacote de templates de e-mail das views; não contém lógica. (implementado)
 - `app/views/email/relato.py` — Monta o HTML dos quatro tipos de relato (diário, semanal, mensal e anual) no estilo do e-mail atual, com funções … (implementado)
@@ -50,16 +63,20 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/views/email/relato.py#assunto_relato` — Gera o assunto do e-mail do relato com o tipo e o rótulo do período, como 'BeePlanner · Relato semanal … (implementado)
 - `app/views/email/relato.py#blocos_rotina` — Gera o HTML dos blocos de rotina por período (manhã, tarde e noite) do e-mail diário, com o espaço reservado … (implementado)
 - +2 nós
+## app/views/metas — 3 nós (planejado 3) · modulos/app_views_metas.md
+- `app/views/metas/__init__.py` — Pacote da view de metas em Flet. (planejado)
+- `app/views/metas/metas_view.py` — View Flet de metas (mobile-first) a partir de prototypes/: lista por eixo, edição e troca de eixos. (planejado)
+- `app/views/metas/metas_view.py#construir_metas` — Monta a lista de metas agrupada por eixo com cartões, formulário de edição e ação de De-Para. (planejado)
 ## prototypes/view — 1 nó (implementado 1) · modulos/prototypes_view.md
 - `prototypes/view/beeplanner.js` — JS compartilhado pelas páginas do protótipo (índice, dashboard, metas, tarefas e roda da vida), incluindo a data do cabeçalho em … (implementado)
 ## scripts/daily_ops — 2 nós (implementado 2) · modulos/scripts_daily_ops.md
 - `scripts/daily_ops/seed_from_csv.py` — Script de carga que lê metas_12_areas.csv e popula o banco SQLite local do MVP com a configuração mestre da roda … (implementado)
-- `scripts/daily_ops/seed_from_csv.py#rodar_seed` — Executa a carga do CSV dentro de uma transação, criando primeiro a configuração 'Teia de Aranha (12 Eixos)' com 3 … (implementado)
+- `scripts/daily_ops/seed_from_csv.py#rodar_seed` — Wrapper de compatibilidade: abre a conexão (se não dada) e delega a ler_csv_metas + importar_metas. (implementado)
 ## scripts/python — 10 nós (implementado 10) · modulos/scripts_python.md
 - `scripts/python/Gerador_de_Calendário.py` — Módulo que gera a dimensão de calendário do ano e calcula a quantidade de dias-alvo de cada meta a partir … (implementado)
 - `scripts/python/Gerador_de_Calendário.py#calculate_goal_target` — Calcula quantos dias uma meta deve ser cumprida no ano: metas diárias contam todos os dias do calendário, e metas … (implementado)
 - `scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension` — Gera um DataFrame com um registro por dia entre dois anos, com ano, mês, dia da semana (0 = segunda) … (implementado)
-- `scripts/python/agenda_email.py` — Aplicativo Tkinter que monta a agenda diária do BeePlanner em HTML, envia por e-mail via SMTP e grava o diário … (implementado)
+- `scripts/python/agenda_email.py` — Atalho que abre a view Flet de relato (abrir_janela); sem lógica própria. (implementado)
 - `scripts/python/calc_metas_2026.py` — Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e … (implementado)
 - +5 nós
 ## tests/config — 1 nó (implementado 1) · modulos/tests_config.md

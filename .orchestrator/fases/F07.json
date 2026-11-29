@@ -1,0 +1,87 @@
+{
+ "id": "F07",
+ "titulo": "Testes: tests/unit e testes de contrato",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "Mover testes para tests/unit (inclui tests/controllers)",
+   "tipo_tarefa": "refator-mecanico",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "tests/config/test_configuracao.py",
+    "tests/controllers/test_relatos_cli.py",
+    "tests/models/test_consulta.py",
+    "tests/models/test_datas.py",
+    "tests/models/test_gravacao.py",
+    "tests/models/test_periodo.py",
+    "tests/scripts/test_seed_from_csv.py",
+    "tests/services/test_envio.py",
+    "tests/services/test_google_api.py",
+    "tests/services/test_sync_google.py",
+    "tests/services/test_sync_mapeamento.py",
+    "tests/views/test_email_relato.py",
+    "tests/unit/config/test_configuracao.py",
+    "tests/unit/controllers/test_relatos_cli.py",
+    "tests/unit/models/test_consulta.py",
+    "tests/unit/models/test_datas.py",
+    "tests/unit/models/test_gravacao.py",
+    "tests/unit/models/test_periodo.py",
+    "tests/unit/scripts/test_seed_from_csv.py",
+    "tests/unit/services/test_envio.py",
+    "tests/unit/services/test_google_api.py",
+    "tests/unit/services/test_sync_google.py",
+    "tests/unit/services/test_sync_mapeamento.py",
+    "tests/unit/views/test_email_relato.py"
+   ],
+   "criterios_aceite": [
+    "Os 12 arquivos movidos com `git mv` para tests/unit/{config,models,services,views,controllers,scripts}, preservando o nome; tests/config, tests/controllers, tests/models, tests/scripts, tests/services e tests/views deixam de existir",
+    "Caminhos relativos à raiz corrigidos (Path(__file__).resolve().parents[2] → parents[3]) em test_seed_from_csv.py e test_relatos_cli.py; nenhuma outra mudança de conteúdo",
+    "`venv/bin/python -m pytest -q` coleta exatamente os mesmos 86 testes e passa",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T02",
+   "titulo": "jsonschema e contrato do Google Tasks",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "requirements.txt",
+    "tests/contract/conftest.py",
+    "tests/contract/test_contrato_google_tasks.py"
+   ],
+   "criterios_aceite": [
+    "requirements.txt ganha jsonschema (instalado no venv com `venv/bin/pip install -r requirements.txt`)",
+    "conftest.py oferece fixture que carrega specs/schemas/<nome>.schema.json e valida com jsonschema.Draft202012Validator (check_schema nos três schemas)",
+    "Tarefas de exemplo (pendente, concluída, sem prazo) validam contra google_tasks.schema.json e passam por app.services.sync_google.mapear_tarefa gerando origem, id_externo, tipo, titulo, data e status esperados; uma tarefa sem id é rejeitada pelo schema",
+    "Arquivos de teste com nomes únicos (test_contrato_*) para não colidir com tests/unit",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "Contratos de importação Notion/seed e da entidade Meta",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "tests/contract/test_contrato_notion_import.py",
+    "tests/contract/test_contrato_meta_entity.py"
+   ],
+   "criterios_aceite": [
+    "Linhas de exemplo do CSV de metas validam contra notion_import.schema.json; linha sem titulo ou com frequencia_id 0 é rejeitada",
+    "rodar_seed de scripts/daily_ops/seed_from_csv.py (carregado pelo caminho, cursor falso como em tests/unit/scripts) gera parâmetros de INSERT que, montados como dict, validam contra meta_entity.schema.json",
+    "Meta com alvo_75_percent negativo ou campo extra é rejeitada por meta_entity.schema.json",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T02"
+   ],
+   "risco": "baixo"
+  }
+ ]
+}

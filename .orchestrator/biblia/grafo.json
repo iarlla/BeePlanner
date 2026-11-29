@@ -14,9 +14,9 @@
       "exportado": true
     },
     {
-      "intencao": "Executa a carga do CSV dentro de uma transação, criando primeiro a configuração 'Teia de Aranha (12 Eixos)' com 3 a 12 eixos para depois inserir as metas.",
+      "intencao": "Wrapper de compatibilidade: abre a conexão (se não dada) e delega a ler_csv_metas + importar_metas.",
       "status": "implementado",
-      "fase": "F02",
+      "fase": "F09",
       "origem": "indexado",
       "hash": "69b0e7d6b02d721836348d3d6c0c88347781685998aa7530c08f8b072cac6d00",
       "id": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
@@ -62,9 +62,9 @@
       "exportado": true
     },
     {
-      "intencao": "Aplicativo Tkinter que monta a agenda diária do BeePlanner em HTML, envia por e-mail via SMTP e grava o diário de bordo no PostgreSQL.",
+      "intencao": "Atalho que abre a view Flet de relato (abrir_janela); sem lógica própria.",
       "status": "implementado",
-      "fase": "F05",
+      "fase": "F10",
       "origem": "indexado",
       "hash": "d2ae853007e75812f2cc7b728ed7dbcf55a848297a98d38da7793d9aa029f533",
       "id": "scripts/python/agenda_email.py",
@@ -86,9 +86,9 @@
       "exportado": true
     },
     {
-      "intencao": "Lê o CSV de metas e o calendário, filtra o ano de 2026 e calcula a quantidade-alvo de cada meta conforme a frequência e os dias da semana citados.",
+      "intencao": "Wrapper de compatibilidade: lê os CSVs, delega a calcular_dias_alvo e grava metas_processadas_2026.csv como antes.",
       "status": "implementado",
-      "fase": null,
+      "fase": "F09",
       "origem": "indexado",
       "hash": "a5b6edceb2f6c4a7d3acb69086355e882fd8db0ddf9c86806f83fc84a2c6cf36",
       "id": "scripts/python/calc_metas_2026.py#calculate_targets",
@@ -218,30 +218,6 @@
       "exportado": false
     },
     {
-      "id": "regra:semana-do-ano-domingo",
-      "tipo": "regra",
-      "arquivo": null,
-      "assinatura": null,
-      "intencao": "OBSOLETA: substituída por regra:semana-iso (relatos periódicos). Não usar %U; remover este nó após a fase F01.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "planejado",
-      "hash": null,
-      "exportado": false
-    },
-    {
-      "id": "regra:dia-semana-domingo-zero",
-      "tipo": "regra",
-      "arquivo": null,
-      "assinatura": null,
-      "intencao": "OBSOLETA: substituída por regra:dia-semana-iso (segunda = 1 ... domingo = 7). Remover este nó após a fase F01.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "planejado",
-      "hash": null,
-      "exportado": false
-    },
-    {
       "id": "entidade:diario-bordo",
       "tipo": "entidade",
       "arquivo": null,
@@ -306,7 +282,7 @@
       "tipo": "entidade",
       "arquivo": null,
       "assinatura": null,
-      "intencao": "Configuração mestre da roda da vida (nome, mínimo e máximo de eixos) e seus eixos em dim_eixos (schema QUADRANTE). O seed no Postgres deixa de gravá-la e usa dim_metas.subcategoria_id.",
+      "intencao": "configuracao_roda (nome, mín 3 e máx 12 eixos), dim_quadrantes e dim_eixos (08_configuracao_roda.sql, 09_dim_eixos.sql); dim_metas.eixo_id (opcional) liga a meta ao eixo para a roda e o De-Para.",
       "status": "implementado",
       "fase": null,
       "origem": "planejado",
@@ -1058,15 +1034,15 @@
       "exportado": true
     },
     {
-      "intencao": "Desenha a roda da vida com a quantidade de eixos informada (mínimo de 3), incluindo a teia de fundo, para mostrar o equilíbrio entre as áreas de vida.",
+      "intencao": "Desenha a teia com 3 a 12 eixos (ValueError fora da faixa, RN1) e, se houver valores 0..1, o polígono de progresso; API atual do Flet (ft.Colors).",
       "status": "implementado",
-      "fase": null,
+      "fase": "F10",
       "origem": "indexado",
       "hash": "8b6b8c96fdc5e51039c22511b6cf4e1ab653e819226d394618b6fe60a238a6be",
       "id": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
       "tipo": "funcao",
       "arquivo": "app/views/components/roda_da_vida.py",
-      "assinatura": "def desenhar_roda_dinamica(quantidade_eixos, raio=100, centro_x=150, centro_y=150)",
+      "assinatura": "def desenhar_roda_dinamica(quantidade_eixos: int, raio: float = 100, centro_x: float = 150, centro_y: float = 150, valores: list[float] | None = None) -> list",
       "exportado": true
     },
     {
@@ -1326,7 +1302,7 @@
       "tipo": "modulo",
       "arquivo": "app/views/janela_relato.py",
       "assinatura": null,
-      "intencao": "Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata.",
+      "intencao": "View Flet de envio manual dos relatos (substitui a janela Tkinter na F10): tipo, destinatário, HTML e envio com ata no diário.",
       "status": "implementado",
       "fase": "F05",
       "origem": "indexado",
@@ -1338,9 +1314,9 @@
       "tipo": "funcao",
       "arquivo": "app/views/janela_relato.py",
       "assinatura": "def abrir_janela(config: Config | None = None) -> None",
-      "intencao": "Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata (diário) ou enviar_email.",
+      "intencao": "Abre a view de relato numa janela Flet própria (ft.app com construir_relato); sem Tkinter.",
       "status": "implementado",
-      "fase": "F05",
+      "fase": "F10",
       "origem": "indexado",
       "hash": "25af6b0ff146ace5d7951e2017d4f0674551ded9f10e27df0cf18a27de4bdd56",
       "exportado": true
@@ -1355,6 +1331,738 @@
       "tipo": "modulo",
       "arquivo": "tests/controllers/test_relatos_cli.py",
       "assinatura": null,
+      "exportado": true
+    },
+    {
+      "id": "contrato:schema-notion-import",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "specs/schemas/notion_import.schema.json (JSON Schema 2020-12): uma linha do CSV de metas (area, titulo, frequencia_id, total_dias_100, alvo_75_percent) aceita pela importação de metas.",
+      "status": "planejado",
+      "fase": "F06",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:schema-google-tasks",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "specs/schemas/google_tasks.schema.json (JSON Schema 2020-12): subconjunto do recurso Task do Google Tasks lido pelo sync (id, title, status, due, completed, updated, deleted, hidden).",
+      "status": "planejado",
+      "fase": "F06",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:schema-meta-entity",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "specs/schemas/meta_entity.schema.json (JSON Schema 2020-12): entidade Meta (id, subcategoria_id, eixo_id opcional, frequencia_id, titulo, total_dias_100, alvo_75_percent) com alvo <= total.",
+      "status": "planejado",
+      "fase": "F06",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:de-para-eixos",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "RN2: ao trocar a configuração da roda, as metas dos eixos de origem são reatribuídas aos eixos de destino (UPDATE dim_metas.eixo_id) numa única transação BEGIN/COMMIT; nenhuma meta é apagada; em erro, ROLLBACK.",
+      "status": "planejado",
+      "fase": "F06",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:dml-em-transacao",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "DML crítico (seeds, carga de metas, De-Para de eixos) roda entre BEGIN e COMMIT; falha faz ROLLBACK sem deixar carga parcial.",
+      "status": "planejado",
+      "fase": "F06",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:dim-subcategorias",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Tabela dim_subcategorias (id, nome, area_vida): áreas de vida referenciadas por dim_metas.subcategoria_id; DDL em database/ddl/01_dim_subcategorias.sql.",
+      "status": "planejado",
+      "fase": "F08",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "app/models/subcategoria.py",
+      "tipo": "modulo",
+      "arquivo": "app/models/subcategoria.py",
+      "assinatura": null,
+      "intencao": "Model da subcategoria (área de vida) e leitura de dim_subcategorias.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/subcategoria.py#Subcategoria",
+      "tipo": "funcao",
+      "arquivo": "app/models/subcategoria.py",
+      "assinatura": "class Subcategoria",
+      "intencao": "Dataclass imutável de uma linha de dim_subcategorias (id, nome, area_vida).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/subcategoria.py#listar_subcategorias",
+      "tipo": "funcao",
+      "arquivo": "app/models/subcategoria.py",
+      "assinatura": "def listar_subcategorias(conn) -> list[Subcategoria]",
+      "intencao": "Lê todas as subcategorias ordenadas por id; só leitura.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/frequencia.py",
+      "tipo": "modulo",
+      "arquivo": "app/models/frequencia.py",
+      "assinatura": null,
+      "intencao": "Model da frequência de metas e leitura de dim_frequencias.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/frequencia.py#Frequencia",
+      "tipo": "funcao",
+      "arquivo": "app/models/frequencia.py",
+      "assinatura": "class Frequencia",
+      "intencao": "Dataclass imutável de uma linha de dim_frequencias (id, nome, tipo DIARIO/SEMANAL/MENSAL).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/frequencia.py#listar_frequencias",
+      "tipo": "funcao",
+      "arquivo": "app/models/frequencia.py",
+      "assinatura": "def listar_frequencias(conn) -> list[Frequencia]",
+      "intencao": "Lê o catálogo de frequências ordenado por id; só leitura.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/calendario.py",
+      "tipo": "modulo",
+      "arquivo": "app/models/calendario.py",
+      "assinatura": null,
+      "intencao": "Model do dia de calendário e leitura de dim_calendario.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/calendario.py#DiaCalendario",
+      "tipo": "funcao",
+      "arquivo": "app/models/calendario.py",
+      "assinatura": "class DiaCalendario",
+      "intencao": "Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/calendario.py#listar_dias",
+      "tipo": "funcao",
+      "arquivo": "app/models/calendario.py",
+      "assinatura": "def listar_dias(conn, inicio: date, fim: date) -> list[DiaCalendario]",
+      "intencao": "Lê os dias entre inicio e fim (inclusive) em ordem de data.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/execucao.py",
+      "tipo": "modulo",
+      "arquivo": "app/models/execucao.py",
+      "assinatura": null,
+      "intencao": "Model de execução (check-in) de meta e leitura de fact_execucoes.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/execucao.py#Execucao",
+      "tipo": "funcao",
+      "arquivo": "app/models/execucao.py",
+      "assinatura": "class Execucao",
+      "intencao": "Dataclass de um check-in (id, meta_id, data_conclusao, fonte_origem).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/execucao.py#listar_execucoes",
+      "tipo": "funcao",
+      "arquivo": "app/models/execucao.py",
+      "assinatura": "def listar_execucoes(conn, inicio: date, fim: date) -> list[Execucao]",
+      "intencao": "Lê os check-ins entre duas datas (inclusive), ordenados por data e meta.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/execucao.py#contar_por_meta",
+      "tipo": "funcao",
+      "arquivo": "app/models/execucao.py",
+      "assinatura": "def contar_por_meta(conn, ano: int) -> dict[int, int]",
+      "intencao": "Conta os check-ins do ano por meta_id, base do progresso da roda.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/meta.py",
+      "tipo": "modulo",
+      "arquivo": "app/models/meta.py",
+      "assinatura": null,
+      "intencao": "Model da meta e leitura/gravação de dim_metas.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/meta.py#Meta",
+      "tipo": "funcao",
+      "arquivo": "app/models/meta.py",
+      "assinatura": "class Meta",
+      "intencao": "Dataclass da meta (id, subcategoria_id, eixo_id, frequencia_id, titulo, total_dias_100, alvo_75_percent) com para_dict() conforme meta_entity.schema.json.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/meta.py#listar_metas",
+      "tipo": "funcao",
+      "arquivo": "app/models/meta.py",
+      "assinatura": "def listar_metas(conn) -> list[Meta]",
+      "intencao": "Lê todas as metas ordenadas por subcategoria e título.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/meta.py#salvar_meta",
+      "tipo": "funcao",
+      "arquivo": "app/models/meta.py",
+      "assinatura": "def salvar_meta(conn, meta: Meta) -> int",
+      "intencao": "Insere (id None) ou atualiza a meta e devolve o id; não faz commit (quem chama controla a transação).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/email_service.py",
+      "tipo": "modulo",
+      "arquivo": "app/services/email_service.py",
+      "assinatura": null,
+      "intencao": "Substitui app/services/envio.py (rename): envio SMTP dos relatos e gravação da ata em diario_bordo; o caminho automático nunca grava ata.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/email_service.py#enviar_email",
+      "tipo": "funcao",
+      "arquivo": "app/services/email_service.py",
+      "assinatura": "def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None",
+      "intencao": "Mesmo comportamento de envio.enviar_email: HTML + texto por SMTP SSL; levanta exceção em falha.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/email_service.py#enviar_relato",
+      "tipo": "funcao",
+      "arquivo": "app/services/email_service.py",
+      "assinatura": "def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]",
+      "intencao": "Envia o relato sem tocar no banco (caminho automático).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/email_service.py#salvar_ata",
+      "tipo": "funcao",
+      "arquivo": "app/services/email_service.py",
+      "assinatura": "def salvar_ata(conn, dia: date, html: str) -> None",
+      "intencao": "Upsert da ata em diario_bordo por data, com dia do ano e semana ISO.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/email_service.py#enviar_com_ata",
+      "tipo": "funcao",
+      "arquivo": "app/services/email_service.py",
+      "assinatura": "def enviar_com_ata(conn, config: Config, para: list[str], assunto: str, html: str, dia: date) -> tuple[bool, str]",
+      "intencao": "Grava a ata e faz commit antes do SMTP.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/google_tasks_service.py",
+      "tipo": "modulo",
+      "arquivo": "app/services/google_tasks_service.py",
+      "assinatura": null,
+      "intencao": "Une app/services/sync_google.py e google_api.py (rename): OAuth de app instalado e sync incremental de Google Tasks e Calendar para o PostgreSQL.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/google_tasks_service.py#obter_servicos",
+      "tipo": "funcao",
+      "arquivo": "app/services/google_tasks_service.py",
+      "assinatura": "def obter_servicos(config: Config) -> tuple[Any, Any]",
+      "intencao": "Carrega/renova o token OAuth e devolve os clientes Tasks v1 e Calendar v3 (libs Google importadas sob demanda).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/google_tasks_service.py#mapear_tarefa",
+      "tipo": "funcao",
+      "arquivo": "app/services/google_tasks_service.py",
+      "assinatura": "def mapear_tarefa(tarefa: dict, lista_id: str) -> dict",
+      "intencao": "Converte um Task (google_tasks.schema.json) em linha de fact_itens_agenda; prazo vira data sem fuso.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/google_tasks_service.py#mapear_evento",
+      "tipo": "funcao",
+      "arquivo": "app/services/google_tasks_service.py",
+      "assinatura": "def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict",
+      "intencao": "Converte uma ocorrência do Calendar em linha de fact_itens_agenda (horário ou dia inteiro).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/google_tasks_service.py#normalizar_titulo",
+      "tipo": "funcao",
+      "arquivo": "app/services/google_tasks_service.py",
+      "assinatura": "def normalizar_titulo(titulo: str) -> str",
+      "intencao": "Trim + casefold para casar títulos com metas.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/google_tasks_service.py#sincronizar",
+      "tipo": "funcao",
+      "arquivo": "app/services/google_tasks_service.py",
+      "assinatura": "def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]",
+      "intencao": "Sync em uma transação: carga desde 1/jan e depois incremental por marcador; nunca apaga.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/calculo_logistico_service.py",
+      "tipo": "modulo",
+      "arquivo": "app/services/calculo_logistico_service.py",
+      "assinatura": null,
+      "intencao": "Cálculo dos dias-alvo das metas migrado de scripts/python/calc_metas_2026.py, como função pura sobre DataFrames.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "tipo": "funcao",
+      "arquivo": "app/services/calculo_logistico_service.py",
+      "assinatura": "def calcular_dias_alvo(df_metas: pd.DataFrame, df_cal: pd.DataFrame, ano: int = 2026) -> pd.DataFrame",
+      "intencao": "Devolve cópia de df_metas com total_dias_100 e alvo_75_percent, mesmo resultado de calculate_targets (caracterizado antes); não grava arquivo.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/notion_import_service.py",
+      "tipo": "modulo",
+      "arquivo": "app/services/notion_import_service.py",
+      "assinatura": null,
+      "intencao": "Importação de metas a partir do CSV (lógica migrada de scripts/daily_ops/seed_from_csv.py).",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/notion_import_service.py#ler_csv_metas",
+      "tipo": "funcao",
+      "arquivo": "app/services/notion_import_service.py",
+      "assinatura": "def ler_csv_metas(caminho_csv: str | Path) -> list[dict]",
+      "intencao": "Lê o CSV de metas (UTF-8) em lista de dicts conforme notion_import.schema.json.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/services/notion_import_service.py#importar_metas",
+      "tipo": "funcao",
+      "arquivo": "app/services/notion_import_service.py",
+      "assinatura": "def importar_metas(conn, linhas: list[dict]) -> int",
+      "intencao": "Resolve/cria a subcategoria de cada área e insere as metas numa transação (commit no fim, rollback e relança em erro); devolve nº de metas.",
+      "status": "planejado",
+      "fase": "F09",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/meta_controller.py",
+      "tipo": "modulo",
+      "arquivo": "app/controllers/meta_controller.py",
+      "assinatura": null,
+      "intencao": "Controller das metas para a UI Flet: lista, salva e reatribui eixos sem SQL próprio.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/meta_controller.py#MetaController",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/meta_controller.py",
+      "assinatura": "class MetaController",
+      "intencao": "Recebe uma fábrica de conexão; listar() devolve metas com frequência e subcategoria, salvar(meta) grava com commit/rollback, trocar_eixos(mapa) chama aplicar_de_para.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/calendario_controller.py",
+      "tipo": "modulo",
+      "arquivo": "app/controllers/calendario_controller.py",
+      "assinatura": null,
+      "intencao": "Controller do calendário: dias do mês com itens da agenda e check-ins.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/calendario_controller.py#CalendarioController",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/calendario_controller.py",
+      "assinatura": "class CalendarioController",
+      "intencao": "mes(ano, mes) devolve os dias do mês (dim_calendario) com itens de fact_itens_agenda e check-ins de cada dia.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/sync_controller.py",
+      "tipo": "modulo",
+      "arquivo": "app/controllers/sync_controller.py",
+      "assinatura": null,
+      "intencao": "Controller do botão de sync na UI.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/sync_controller.py#SyncController",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/sync_controller.py",
+      "assinatura": "class SyncController",
+      "intencao": "sincronizar_agora() abre conexão, obtém serviços e roda o sync; devolve (ok, mensagem com contagens) sem levantar exceção para a view.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/dashboard_controller.py",
+      "tipo": "modulo",
+      "arquivo": "app/controllers/dashboard_controller.py",
+      "assinatura": null,
+      "intencao": "Controller do dashboard: progresso anual por eixo para a roda da vida.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/dashboard_controller.py#DashboardController",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/dashboard_controller.py",
+      "assinatura": "class DashboardController",
+      "intencao": "resumo(ano) devolve 3 a 12 eixos com percentual = check-ins / alvo_75_percent (limitado a 100) e totais do ano.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/de_para.py",
+      "tipo": "modulo",
+      "arquivo": "app/models/de_para.py",
+      "assinatura": null,
+      "intencao": "De-Para de eixos da roda (RN2) em transação.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/models/de_para.py#aplicar_de_para",
+      "tipo": "funcao",
+      "arquivo": "app/models/de_para.py",
+      "assinatura": "def aplicar_de_para(conn, mapa: dict[int, int]) -> int",
+      "intencao": "Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca DELETE; devolve metas movidas.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/dashboard/__init__.py",
+      "tipo": "modulo",
+      "arquivo": "app/views/dashboard/__init__.py",
+      "assinatura": null,
+      "intencao": "Pacote da view de dashboard em Flet.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/dashboard/dashboard_view.py",
+      "tipo": "modulo",
+      "arquivo": "app/views/dashboard/dashboard_view.py",
+      "assinatura": null,
+      "intencao": "View Flet do dashboard (mobile-first) a partir de prototypes/: roda da vida, totais e botão de sync.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "tipo": "funcao",
+      "arquivo": "app/views/dashboard/dashboard_view.py",
+      "assinatura": "def construir_dashboard(controller: DashboardController, sync: SyncController | None = None) -> ft.Control",
+      "intencao": "Monta a coluna do dashboard com a roda (desenhar_roda_dinamica) e cartões de progresso por eixo.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/metas/__init__.py",
+      "tipo": "modulo",
+      "arquivo": "app/views/metas/__init__.py",
+      "assinatura": null,
+      "intencao": "Pacote da view de metas em Flet.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/metas/metas_view.py",
+      "tipo": "modulo",
+      "arquivo": "app/views/metas/metas_view.py",
+      "assinatura": null,
+      "intencao": "View Flet de metas (mobile-first) a partir de prototypes/: lista por eixo, edição e troca de eixos.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/metas/metas_view.py#construir_metas",
+      "tipo": "funcao",
+      "arquivo": "app/views/metas/metas_view.py",
+      "assinatura": "def construir_metas(controller: MetaController) -> ft.Control",
+      "intencao": "Monta a lista de metas agrupada por eixo com cartões, formulário de edição e ação de De-Para.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/components/cartao_meta.py",
+      "tipo": "modulo",
+      "arquivo": "app/views/components/cartao_meta.py",
+      "assinatura": null,
+      "intencao": "Componente Flet reutilizável de cartão de meta.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/components/cartao_meta.py#cartao_meta",
+      "tipo": "funcao",
+      "arquivo": "app/views/components/cartao_meta.py",
+      "assinatura": "def cartao_meta(meta: Meta, progresso: float | None = None) -> ft.Control",
+      "intencao": "Cartão com título, frequência e barra de progresso (0 a 1) da meta.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/main.py",
+      "tipo": "modulo",
+      "arquivo": "app/main.py",
+      "assinatura": null,
+      "intencao": "Entrypoint Flet do BeePlanner (python -m app.main): navegação entre dashboard, metas e relato.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/main.py#main",
+      "tipo": "funcao",
+      "arquivo": "app/main.py",
+      "assinatura": "def main(page: ft.Page) -> None",
+      "intencao": "Configura a página (título, tema, mobile-first) e a navegação entre dashboard, metas e relato, criando os controllers.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/main.py#executar",
+      "tipo": "funcao",
+      "arquivo": "app/main.py",
+      "assinatura": "def executar() -> None",
+      "intencao": "Chama ft.app(target=main); usado sob __main__.",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/views/janela_relato.py#construir_relato",
+      "tipo": "funcao",
+      "arquivo": "app/views/janela_relato.py",
+      "assinatura": "def construir_relato(config: Config) -> ft.Control",
+      "intencao": "View Flet de envio manual: tipo, destinatário, HTML editável e envio (diário com enviar_com_ata).",
+      "status": "planejado",
+      "fase": "F10",
+      "origem": "planejado",
+      "hash": null,
       "exportado": true
     }
   ],
@@ -1402,13 +2110,6 @@
       "origem": "planejado"
     },
     {
-      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
-      "para": "regra:dia-semana-domingo-zero",
-      "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
       "para": "entidade:dim-calendario",
       "tipo": "escreve",
@@ -1423,23 +2124,9 @@
       "origem": "planejado"
     },
     {
-      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
-      "para": "regra:semana-do-ano-domingo",
-      "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
       "para": "contrato:csv-metas-12-areas",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
-      "para": "entidade:configuracao-roda",
-      "tipo": "escreve",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -1599,20 +2286,6 @@
     },
     {
       "de": "app/controllers/relatos_cli.py#main",
-      "para": "app/services/google_api.py#obter_servicos",
-      "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py#main",
-      "para": "app/services/sync_google.py#sincronizar",
-      "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/controllers/relatos_cli.py#main",
       "para": "app/views/email/relato.py#montar_relato",
       "tipo": "chama",
       "melhor_esforco": false,
@@ -1626,20 +2299,6 @@
       "origem": "planejado"
     },
     {
-      "de": "app/controllers/relatos_cli.py#main",
-      "para": "app/services/envio.py#enviar_relato",
-      "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/janela_relato.py#abrir_janela",
-      "para": "regra:salvar-antes-de-enviar",
-      "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "app/views/janela_relato.py#abrir_janela",
       "para": "app/config/configuracao.py#carregar_config",
       "tipo": "chama",
@@ -1649,20 +2308,6 @@
     {
       "de": "app/views/janela_relato.py#abrir_janela",
       "para": "app/views/email/relato.py#montar_relato",
-      "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/janela_relato.py#abrir_janela",
-      "para": "app/services/envio.py#enviar_com_ata",
-      "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "app/views/janela_relato.py#abrir_janela",
-      "para": "app/services/envio.py#enviar_email",
       "tipo": "chama",
       "melhor_esforco": false,
       "origem": "planejado"
@@ -2723,6 +3368,888 @@
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
+    },
+    {
+      "de": "contrato:schema-notion-import",
+      "para": "contrato:csv-metas-12-areas",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:schema-google-tasks",
+      "para": "contrato:api-google",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:schema-meta-entity",
+      "para": "entidade:dim-metas",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:dim-metas",
+      "para": "entidade:dim-subcategorias",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:dim-metas",
+      "para": "entidade:configuracao-roda",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "regra:de-para-eixos",
+      "para": "entidade:configuracao-roda",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/subcategoria.py#Subcategoria",
+      "para": "app/models/subcategoria.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/subcategoria.py#listar_subcategorias",
+      "para": "app/models/subcategoria.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/subcategoria.py#listar_subcategorias",
+      "para": "entidade:dim-subcategorias",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/frequencia.py#Frequencia",
+      "para": "app/models/frequencia.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/frequencia.py#listar_frequencias",
+      "para": "app/models/frequencia.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/frequencia.py#listar_frequencias",
+      "para": "entidade:dim-frequencias",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/calendario.py#DiaCalendario",
+      "para": "app/models/calendario.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/calendario.py#listar_dias",
+      "para": "app/models/calendario.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/calendario.py#listar_dias",
+      "para": "entidade:dim-calendario",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/calendario.py#listar_dias",
+      "para": "regra:dia-semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/execucao.py#Execucao",
+      "para": "app/models/execucao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/execucao.py#listar_execucoes",
+      "para": "app/models/execucao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/execucao.py#listar_execucoes",
+      "para": "entidade:fact-execucoes",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/execucao.py#contar_por_meta",
+      "para": "app/models/execucao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/execucao.py#contar_por_meta",
+      "para": "entidade:fact-execucoes",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/execucao.py#contar_por_meta",
+      "para": "regra:um-checkin-por-meta-dia",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#Meta",
+      "para": "app/models/meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#Meta",
+      "para": "contrato:schema-meta-entity",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#Meta",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#listar_metas",
+      "para": "app/models/meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#listar_metas",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#salvar_meta",
+      "para": "app/models/meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/meta.py#salvar_meta",
+      "para": "entidade:dim-metas",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py",
+      "para": "app/models/datas.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_email",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_relato",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_relato",
+      "para": "regra:automatico-nao-grava-ata",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_relato",
+      "para": "contrato:email-relato-periodico",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#salvar_ata",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#salvar_ata",
+      "para": "entidade:diario-bordo",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#salvar_ata",
+      "para": "regra:uma-ata-por-dia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_com_ata",
+      "para": "app/services/email_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/email_service.py#enviar_com_ata",
+      "para": "regra:salvar-antes-de-enviar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py",
+      "para": "app/models/gravacao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#obter_servicos",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#obter_servicos",
+      "para": "contrato:api-google",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#mapear_tarefa",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#mapear_tarefa",
+      "para": "contrato:schema-google-tasks",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#mapear_tarefa",
+      "para": "regra:status-itens-agenda",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#mapear_tarefa",
+      "para": "regra:data-local-itens",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#mapear_evento",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#mapear_evento",
+      "para": "regra:data-local-itens",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#normalizar_titulo",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#sincronizar",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#sincronizar",
+      "para": "entidade:itens-agenda",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#sincronizar",
+      "para": "regra:sync-upsert-sem-apagar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/google_tasks_service.py#sincronizar",
+      "para": "regra:checkin-meta-por-titulo",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "para": "app/services/calculo_logistico_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "para": "regra:dias-alvo-por-frequencia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "para": "contrato:csv-metas-notion",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "para": "contrato:csv-dim-calendario",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#ler_csv_metas",
+      "para": "app/services/notion_import_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#ler_csv_metas",
+      "para": "contrato:schema-notion-import",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#ler_csv_metas",
+      "para": "contrato:csv-metas-12-areas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#importar_metas",
+      "para": "app/services/notion_import_service.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#importar_metas",
+      "para": "entidade:dim-metas",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#importar_metas",
+      "para": "entidade:dim-subcategorias",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/services/notion_import_service.py#importar_metas",
+      "para": "regra:dml-em-transacao",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py",
+      "para": "app/models/de_para.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py#MetaController",
+      "para": "app/controllers/meta_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py#MetaController",
+      "para": "app/models/meta.py#listar_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py#MetaController",
+      "para": "app/models/meta.py#salvar_meta",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/meta_controller.py#MetaController",
+      "para": "app/models/de_para.py#aplicar_de_para",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/calendario.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py#CalendarioController",
+      "para": "app/controllers/calendario_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py#CalendarioController",
+      "para": "app/models/calendario.py#listar_dias",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py#CalendarioController",
+      "para": "app/models/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/calendario_controller.py#CalendarioController",
+      "para": "app/models/execucao.py#listar_execucoes",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py",
+      "para": "app/services/google_tasks_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py#SyncController",
+      "para": "app/controllers/sync_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py#SyncController",
+      "para": "app/services/google_tasks_service.py#sincronizar",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/sync_controller.py#SyncController",
+      "para": "app/services/google_tasks_service.py#obter_servicos",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py",
+      "para": "app/models/meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py",
+      "para": "app/models/execucao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py#DashboardController",
+      "para": "app/controllers/dashboard_controller.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py#DashboardController",
+      "para": "app/models/execucao.py#contar_por_meta",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py#DashboardController",
+      "para": "app/models/meta.py#listar_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py#DashboardController",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/dashboard_controller.py#DashboardController",
+      "para": "regra:roda-3-a-12-eixos",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/de_para.py#aplicar_de_para",
+      "para": "app/models/de_para.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/de_para.py#aplicar_de_para",
+      "para": "regra:de-para-eixos",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/de_para.py#aplicar_de_para",
+      "para": "regra:dml-em-transacao",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/de_para.py#aplicar_de_para",
+      "para": "entidade:dim-metas",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py",
+      "para": "app/views/components/roda_da_vida.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py",
+      "para": "app/controllers/dashboard_controller.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "para": "app/views/dashboard/dashboard_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "para": "app/controllers/dashboard_controller.py#DashboardController",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "para": "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/controllers/meta_controller.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/views/components/cartao_meta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py#construir_metas",
+      "para": "app/views/metas/metas_view.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py#construir_metas",
+      "para": "app/controllers/meta_controller.py#MetaController",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py#construir_metas",
+      "para": "app/views/components/cartao_meta.py#cartao_meta",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/components/cartao_meta.py#cartao_meta",
+      "para": "app/views/components/cartao_meta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/dashboard/dashboard_view.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/metas/metas_view.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py",
+      "para": "app/views/janela_relato.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py#main",
+      "para": "app/main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py#main",
+      "para": "app/views/dashboard/dashboard_view.py#construir_dashboard",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py#main",
+      "para": "app/views/metas/metas_view.py#construir_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py#main",
+      "para": "app/views/janela_relato.py#construir_relato",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py#executar",
+      "para": "app/main.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/main.py#executar",
+      "para": "app/main.py#main",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/janela_relato.py#construir_relato",
+      "para": "app/views/janela_relato.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/janela_relato.py#construir_relato",
+      "para": "app/services/email_service.py#enviar_com_ata",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/janela_relato.py#construir_relato",
+      "para": "app/services/email_service.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/janela_relato.py#construir_relato",
+      "para": "regra:salvar-antes-de-enviar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "app/services/notion_import_service.py#importar_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/janela_relato.py#abrir_janela",
+      "para": "app/views/janela_relato.py#construir_relato",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py#main",
+      "para": "app/services/email_service.py#enviar_relato",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py#main",
+      "para": "app/services/google_tasks_service.py#sincronizar",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/relatos_cli.py#main",
+      "para": "app/services/google_tasks_service.py#obter_servicos",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/dashboard/dashboard_view.py",
+      "para": "app/views/dashboard/__init__.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/views/metas/metas_view.py",
+      "para": "app/views/metas/__init__.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
     }
   ]
 }

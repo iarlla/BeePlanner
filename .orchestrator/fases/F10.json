@@ -1,0 +1,224 @@
+{
+ "id": "F10",
+ "titulo": "UI Flet: entrypoint, controllers e views",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "flet fixado e roda_da_vida na API atual",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/views/components/roda_da_vida.py#desenhar_roda_dinamica"
+   ],
+   "arquivos_permitidos": [
+    "requirements.txt",
+    "app/views/components/roda_da_vida.py",
+    "tests/unit/views/test_roda_da_vida.py"
+   ],
+   "criterios_aceite": [
+    "requirements.txt ganha flet==<versão exata instalada no venv>; `venv/bin/pip install -r requirements.txt` funciona",
+    "Usa a API atual (ft.Colors, cv.Path.MoveTo/LineTo/Close); ValueError com 2 ou 13 eixos; 3 e 12 eixos geram um eixo por área mais a teia; valores 0..1 desenham o polígono de progresso",
+    "Teste sem abrir janela (só monta as shapes)",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T02",
+   "titulo": "De-Para de eixos em transação",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/models/de_para.py",
+    "app/models/de_para.py#aplicar_de_para"
+   ],
+   "arquivos_permitidos": [
+    "app/models/de_para.py",
+    "tests/unit/models/test_de_para.py"
+   ],
+   "criterios_aceite": [
+    "Executa só UPDATE dim_metas SET eixo_id = destino WHERE eixo_id = origem, um por par, e commit no fim; nenhum DELETE no módulo",
+    "Em erro faz rollback e relança; mapa vazio ou destino inexistente (checado por SELECT em dim_eixos) levanta ValueError antes de alterar",
+    "Testes com conexão/cursor falsos cobrem sucesso, rollback e ausência de DELETE",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T03",
+   "titulo": "meta_controller e calendario_controller",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/controllers/meta_controller.py",
+    "app/controllers/meta_controller.py#MetaController",
+    "app/controllers/calendario_controller.py",
+    "app/controllers/calendario_controller.py#CalendarioController"
+   ],
+   "arquivos_permitidos": [
+    "app/controllers/meta_controller.py",
+    "app/controllers/calendario_controller.py",
+    "tests/unit/controllers/test_meta_controller.py",
+    "tests/unit/controllers/test_calendario_controller.py"
+   ],
+   "criterios_aceite": [
+    "Controllers recebem fábrica de conexão, não importam flet nem escrevem SQL; fecham a conexão em finally",
+    "MetaController.salvar faz commit/rollback; trocar_eixos delega a aplicar_de_para",
+    "CalendarioController.mes devolve os dias do mês com itens e check-ins por data",
+    "Testes com models substituídos por monkeypatch",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T02"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T04",
+   "titulo": "sync_controller e dashboard_controller",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/controllers/sync_controller.py",
+    "app/controllers/sync_controller.py#SyncController",
+    "app/controllers/dashboard_controller.py",
+    "app/controllers/dashboard_controller.py#DashboardController"
+   ],
+   "arquivos_permitidos": [
+    "app/controllers/sync_controller.py",
+    "app/controllers/dashboard_controller.py",
+    "tests/unit/controllers/test_sync_controller.py",
+    "tests/unit/controllers/test_dashboard_controller.py"
+   ],
+   "criterios_aceite": [
+    "SyncController.sincronizar_agora devolve (True, resumo) ou (False, mensagem) sem propagar exceção",
+    "DashboardController.resumo(ano) agrupa por eixo (3 a 12), percentual = check-ins / alvo_75_percent limitado a 1.0, 0 se alvo = 0",
+    "Não importam flet; testes com models/serviços substituídos",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T05",
+   "titulo": "View do dashboard em Flet",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/views/dashboard/__init__.py",
+    "app/views/dashboard/dashboard_view.py",
+    "app/views/dashboard/dashboard_view.py#construir_dashboard"
+   ],
+   "arquivos_permitidos": [
+    "app/views/dashboard/__init__.py",
+    "app/views/dashboard/dashboard_view.py",
+    "tests/unit/views/test_dashboard_view.py"
+   ],
+   "criterios_aceite": [
+    "Layout mobile-first a partir de prototypes/view (dashboard), só referência: prototypes/ não muda",
+    "Usa desenhar_roda_dinamica com os valores do DashboardController e botão de sync que chama SyncController e mostra a mensagem",
+    "Teste monta o controle com controller falso sem abrir janela",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T01",
+    "T04"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T06",
+   "titulo": "View de metas e cartão de meta em Flet",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/views/metas/__init__.py",
+    "app/views/metas/metas_view.py",
+    "app/views/metas/metas_view.py#construir_metas",
+    "app/views/components/cartao_meta.py",
+    "app/views/components/cartao_meta.py#cartao_meta"
+   ],
+   "arquivos_permitidos": [
+    "app/views/metas/__init__.py",
+    "app/views/metas/metas_view.py",
+    "app/views/components/cartao_meta.py",
+    "tests/unit/views/test_metas_view.py"
+   ],
+   "criterios_aceite": [
+    "Lista agrupada por eixo com cartao_meta, formulário de criar/editar (salvar) e ação de troca de eixos (trocar_eixos), a partir de prototypes/view (metas)",
+    "Teste monta o controle com controller falso e verifica um cartão por meta",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T01",
+    "T03"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T07",
+   "titulo": "Relato manual em Flet e remoção do Tkinter",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/views/janela_relato.py#construir_relato",
+    "app/views/janela_relato.py#abrir_janela"
+   ],
+   "arquivos_permitidos": [
+    "app/views/janela_relato.py",
+    "scripts/python/agenda_email.py",
+    "tests/unit/views/test_janela_relato.py"
+   ],
+   "criterios_aceite": [
+    "construir_relato oferece tipo, destinatário (padrão EMAIL_DESTINATARIO), HTML editável e Enviar; diário usa enviar_com_ata, demais enviar_email (de app.services.email_service)",
+    "Nenhum import de tkinter em app/ e scripts/ (`grep -rn tkinter app scripts` vazio); importar o módulo não abre janela",
+    "agenda_email.py continua só garantindo a raiz no sys.path e chamando abrir_janela sob __main__, que agora abre a view Flet",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T01"
+   ],
+   "risco": "medio"
+  },
+  {
+   "id": "T08",
+   "titulo": "Entrypoint app/main.py",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/main.py",
+    "app/main.py#main",
+    "app/main.py#executar"
+   ],
+   "arquivos_permitidos": [
+    "app/main.py",
+    "tests/unit/test_main.py"
+   ],
+   "criterios_aceite": [
+    "`python -m app.main` a partir da raiz chama executar() → ft.app(target=main) sob __main__",
+    "main configura título, tema e navegação (NavigationBar) entre dashboard, metas e relato, criando controllers com fábrica de conexão de app.models.banco",
+    "Teste chama main com página falsa e verifica que adiciona a view inicial sem abrir janela nem conectar ao banco",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T05",
+    "T06",
+    "T07"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T09",
+   "titulo": "README da UI Flet",
+   "tipo_tarefa": "docs",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "README.md",
+    "docs/01_setup_ambiente.md"
+   ],
+   "criterios_aceite": [
+    "README documenta `python -m app.main`, a instalação de flet e o atalho agenda_email.py abrindo a view Flet; nenhuma menção a Tkinter como UI atual",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T08"
+   ],
+   "risco": "baixo"
+  }
+ ]
+}

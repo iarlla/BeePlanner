@@ -1,0 +1,119 @@
+{
+ "id": "F08",
+ "titulo": "Banco: DDL renumerado, consolidado e seeds transacionais",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "DDL 00 a 03: base, subcategorias, calendário, frequências",
+   "tipo_tarefa": "implementar-simples",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "database/ddl/00_base.sql",
+    "database/ddl/01_dim_subcategorias.sql",
+    "database/ddl/00_dim_calendario.sql",
+    "database/ddl/02_dim_calendario.sql",
+    "database/ddl/03_dim_frequencias.sql"
+   ],
+   "criterios_aceite": [
+    "00_base.sql cria o que é pré-requisito comum (SET client_encoding, schema public/comentário), sem CREATE USER nem senha",
+    "00_dim_calendario.sql movido com `git mv` para 02_dim_calendario.sql; o DML de povoamento fica entre BEGIN/COMMIT",
+    "01 e 03 usam CREATE TABLE IF NOT EXISTS e trazem as colunas consolidadas de master_schema.sql/schema_dinamico.sql/QUADRANTE.SQL (dim_frequencias com filtro_dias_semana e filtro_dia_mes); dados mestre saem do DDL e vão para seeds (F08/T03)",
+    "Cada arquivo só referencia tabelas de números menores",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T02",
+   "titulo": "DDL 04 a 07: metas, execuções, itens de agenda, diário",
+   "tipo_tarefa": "implementar-simples",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "database/ddl/04_dim_metas.sql",
+    "database/ddl/00_fact_execucoes.sql",
+    "database/ddl/05_fact_execucoes.sql",
+    "database/ddl/05_fact_itens_agenda.sql",
+    "database/ddl/06_fact_itens_agenda.sql",
+    "database/ddl/00_diario_bordo.sql",
+    "database/ddl/07_diario_bordo.sql"
+   ],
+   "criterios_aceite": [
+    "Renomes com `git mv`: 00_fact_execucoes→05_fact_execucoes, 05_fact_itens_agenda→06_fact_itens_agenda, 00_diario_bordo→07_diario_bordo",
+    "04_dim_metas mantém subcategoria_id (FK dim_subcategorias) e frequencia_id; eixo_id fica para 09_dim_eixos",
+    "05_fact_execucoes mantém UNIQUE(meta_id, data_conclusao) e fonte_origem padrão 'Google Tasks'; 06 mantém fact_itens_agenda, índice por data e sync_google_estado; 07 mantém diario_bordo com data_diario UNIQUE e campos futuros",
+    "CREATE TABLE/INDEX IF NOT EXISTS; cada arquivo só referencia tabelas de números menores",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "Seeds em database/seeds com BEGIN/COMMIT",
+   "tipo_tarefa": "implementar-simples",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "database/seeds/initial_data.sql",
+    "database/seeds/02_roda_da_vida.sql"
+   ],
+   "criterios_aceite": [
+    "initial_data.sql envolve todo o DML em BEGIN; ... COMMIT; e é idempotente (ON CONFLICT DO NOTHING ou WHERE NOT EXISTS)",
+    "02_roda_da_vida.sql recebe o DML de QUADRANTE.SQL e schema_dinamico.sql (configuracao_roda, dim_quadrantes, dim_eixos, frequências) entre BEGIN/COMMIT, com metas ligadas por eixo_id via UPDATE/INSERT sem DELETE",
+    "Exemplos de CRUD/DELETE e o bloco DCL com senha de schema_dinamico.sql não são copiados",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T04",
+   "titulo": "DDL 08 e 09, view do radar e remoção dos schemas antigos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "database/ddl/08_configuracao_roda.sql",
+    "database/ddl/09_dim_eixos.sql",
+    "database/views/vw_radar_roda_da_vida.sql",
+    "database/ddl/master_schema.sql",
+    "database/ddl/schema_dinamico.sql",
+    "database/ddl/QUADRANTE.SQL"
+   ],
+   "criterios_aceite": [
+    "08_configuracao_roda.sql cria configuracao_roda (CHECK qnt_eixos_min >= 3 e qnt_eixos_max <= 12) e dim_quadrantes",
+    "09_dim_eixos.sql cria dim_eixos (quadrante_id, icone, peso, cor, ordem 1..12, UNIQUE(id_config, ordem_apresentacao)) e ALTER TABLE dim_metas ADD COLUMN IF NOT EXISTS eixo_id INT REFERENCES dim_eixos(id_eixo)",
+    "vw_radar_roda_da_vida vai para database/views/ usando dim_metas.eixo_id",
+    "master_schema.sql, schema_dinamico.sql e QUADRANTE.SQL removidos com `git rm` depois que todo o conteúdo útil está nos arquivos 00 a 09, seeds ou views (nenhum DROP TABLE no DDL)",
+    "Rodar 00..09, depois seeds e views, em ordem, num banco vazio não dá erro (verificado com psql se houver PostgreSQL local; senão relatado)",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T01",
+    "T02",
+    "T03"
+   ],
+   "risco": "medio"
+  },
+  {
+   "id": "T05",
+   "titulo": "Teste estrutural do banco e docs de setup",
+   "tipo_tarefa": "teste-simples",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "tests/unit/database/test_ddl_estrutura.py",
+    "docs/03_setup_banco.md",
+    "README.md"
+   ],
+   "criterios_aceite": [
+    "Teste checa que database/ddl contém exatamente os 10 arquivos 00_base..09_dim_eixos, que os três schemas antigos não existem e que todo arquivo de database/seeds tem BEGIN e COMMIT",
+    "docs/03_setup_banco.md e README listam a ordem 00→09, seeds e views",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T04"
+   ],
+   "risco": "baixo"
+  }
+ ]
+}

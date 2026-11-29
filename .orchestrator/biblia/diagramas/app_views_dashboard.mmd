@@ -1,0 +1,18 @@
+flowchart LR
+  n_app_controllers_dashboard_controller_py["app/controllers/dashboard_controller.py"]
+  n_app_controllers_dashboard_controller_py_DashboardController["app/controllers/dashboard_controller.py#35;DashboardController"]
+  n_app_main_py["app/main.py"]
+  n_app_main_py_main["app/main.py#35;main"]
+  n_app_views_components_roda_da_vida_py["app/views/components/roda_da_vida.py"]
+  n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica["app/views/components/roda_da_vida.py#35;desenhar_roda_dinamica"]
+  n_app_views_dashboard___init___py["app/views/dashboard/__init__.py"]
+  n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
+  n_app_views_dashboard_dashboard_view_py -->|importa| n_app_views_components_roda_da_vida_py
+  n_app_views_dashboard_dashboard_view_py -->|importa| n_app_controllers_dashboard_controller_py
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard -->|pertence| n_app_views_dashboard_dashboard_view_py
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard -->|chama| n_app_controllers_dashboard_controller_py_DashboardController
+  n_app_views_dashboard_dashboard_view_py_construir_dashboard -->|chama| n_app_views_components_roda_da_vida_py_desenhar_roda_dinamica
+  n_app_main_py -->|importa| n_app_views_dashboard_dashboard_view_py
+  n_app_main_py_main -->|chama| n_app_views_dashboard_dashboard_view_py_construir_dashboard
+  n_app_views_dashboard_dashboard_view_py -->|pertence| n_app_views_dashboard___init___py

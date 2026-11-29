@@ -1,0 +1,238 @@
+{
+ "id": "F09",
+ "titulo": "Models e services",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "Models subcategoria e frequencia",
+   "tipo_tarefa": "implementar-simples",
+   "nos_alvo": [
+    "app/models/subcategoria.py",
+    "app/models/subcategoria.py#Subcategoria",
+    "app/models/subcategoria.py#listar_subcategorias",
+    "app/models/frequencia.py",
+    "app/models/frequencia.py#Frequencia",
+    "app/models/frequencia.py#listar_frequencias"
+   ],
+   "arquivos_permitidos": [
+    "app/models/subcategoria.py",
+    "app/models/frequencia.py",
+    "tests/unit/models/test_subcategoria.py",
+    "tests/unit/models/test_frequencia.py"
+   ],
+   "criterios_aceite": [
+    "Dataclasses frozen; funções de leitura recebem conn, fazem só SELECT com ORDER BY id e fecham o cursor",
+    "Testes com cursor falso (padrão de tests/unit/models/test_consulta.py), sem banco real",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T02",
+   "titulo": "Models calendario e execucao",
+   "tipo_tarefa": "implementar-simples",
+   "nos_alvo": [
+    "app/models/calendario.py",
+    "app/models/calendario.py#DiaCalendario",
+    "app/models/calendario.py#listar_dias",
+    "app/models/execucao.py",
+    "app/models/execucao.py#Execucao",
+    "app/models/execucao.py#listar_execucoes",
+    "app/models/execucao.py#contar_por_meta"
+   ],
+   "arquivos_permitidos": [
+    "app/models/calendario.py",
+    "app/models/execucao.py",
+    "tests/unit/models/test_calendario.py",
+    "tests/unit/models/test_execucao.py"
+   ],
+   "criterios_aceite": [
+    "listar_dias e listar_execucoes filtram por intervalo inclusivo com parâmetros (%s), sem f-string em SQL",
+    "contar_por_meta devolve {meta_id: n} só do ano pedido; dia_semana vem como ISO 1..7",
+    "Testes com cursor falso",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "Model meta conforme meta_entity.schema.json",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/models/meta.py",
+    "app/models/meta.py#Meta",
+    "app/models/meta.py#listar_metas",
+    "app/models/meta.py#salvar_meta"
+   ],
+   "arquivos_permitidos": [
+    "app/models/meta.py",
+    "tests/unit/models/test_meta.py",
+    "tests/contract/test_contrato_meta_entity.py"
+   ],
+   "criterios_aceite": [
+    "Meta.para_dict() valida contra specs/schemas/meta_entity.schema.json (teste em tests/contract/test_contrato_meta_entity.py)",
+    "salvar_meta faz INSERT ... RETURNING id quando id é None e UPDATE caso contrário; não faz commit",
+    "Testes com cursor falso",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T04",
+   "titulo": "Renomear envio.py para email_service.py",
+   "tipo_tarefa": "refator-mecanico",
+   "nos_alvo": [
+    "app/services/email_service.py",
+    "app/services/email_service.py#enviar_email",
+    "app/services/email_service.py#enviar_relato",
+    "app/services/email_service.py#salvar_ata",
+    "app/services/email_service.py#enviar_com_ata"
+   ],
+   "arquivos_permitidos": [
+    "app/services/envio.py",
+    "app/services/email_service.py",
+    "tests/unit/services/test_envio.py",
+    "tests/unit/services/test_email_service.py",
+    "app/controllers/relatos_cli.py",
+    "app/views/janela_relato.py",
+    "tests/unit/controllers/test_relatos_cli.py"
+   ],
+   "criterios_aceite": [
+    "`git mv` de app/services/envio.py → email_service.py e de tests/unit/services/test_envio.py → test_email_service.py; conteúdo das funções inalterado",
+    "Nenhuma referência a app.services.envio restante em app/, scripts/ e tests/ (`grep -rn 'services.envio\\|import envio' app scripts tests` vazio)",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T05",
+   "titulo": "Unir sync_google.py e google_api.py em google_tasks_service.py",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/services/google_tasks_service.py",
+    "app/services/google_tasks_service.py#obter_servicos",
+    "app/services/google_tasks_service.py#mapear_tarefa",
+    "app/services/google_tasks_service.py#mapear_evento",
+    "app/services/google_tasks_service.py#normalizar_titulo",
+    "app/services/google_tasks_service.py#sincronizar"
+   ],
+   "arquivos_permitidos": [
+    "app/services/sync_google.py",
+    "app/services/google_api.py",
+    "app/services/google_tasks_service.py",
+    "tests/unit/services/test_sync_google.py",
+    "tests/unit/services/test_sync_mapeamento.py",
+    "tests/unit/services/test_google_api.py",
+    "tests/unit/services/test_google_tasks_service.py",
+    "tests/unit/services/test_google_tasks_mapeamento.py",
+    "tests/unit/services/test_google_tasks_oauth.py",
+    "tests/contract/test_contrato_google_tasks.py",
+    "app/controllers/relatos_cli.py",
+    "tests/unit/controllers/test_relatos_cli.py"
+   ],
+   "criterios_aceite": [
+    "`git mv` sync_google.py → google_tasks_service.py e conteúdo de google_api.py incorporado; google_api.py removido com `git rm`",
+    "Testes renomeados com `git mv` (test_sync_google→test_google_tasks_service, test_sync_mapeamento→test_google_tasks_mapeamento, test_google_api→test_google_tasks_oauth) e apontando para app.services.google_tasks_service, inclusive monkeypatches e leitura de __file__",
+    "Libs do Google continuam importadas só dentro de obter_servicos",
+    "Nenhuma referência a sync_google ou google_api restante em app/ e tests/",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T04"
+   ],
+   "risco": "medio"
+  },
+  {
+   "id": "T06",
+   "titulo": "Testes de caracterização de calc_metas_2026 (antes da migração)",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "tests/unit/scripts/test_calc_metas_2026.py"
+   ],
+   "criterios_aceite": [
+    "Fixa o comportamento atual de calculate_targets com CSVs sintéticos em tmp_path (monkeypatch.chdir): diária, 'todo dia', semanal com dias citados em pt e en, '2 semanal' sem dias = 104, 'mensal' = 12, sem regra = 0, e alvo_75_percent arredondado",
+    "Inclui caso que documenta o mapa de dias 0-based (domingo = 0) contra dia_semana do calendário, sem corrigir",
+    "Lê o metas_processadas_2026.csv gerado; scripts/python/calc_metas_2026.py não é alterado nesta tarefa",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T07",
+   "titulo": "Migrar cálculo para calculo_logistico_service.py",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/services/calculo_logistico_service.py",
+    "app/services/calculo_logistico_service.py#calcular_dias_alvo"
+   ],
+   "arquivos_permitidos": [
+    "app/services/calculo_logistico_service.py",
+    "scripts/python/calc_metas_2026.py",
+    "tests/unit/services/test_calculo_logistico_service.py"
+   ],
+   "criterios_aceite": [
+    "calcular_dias_alvo é pura (não lê nem grava arquivo) e devolve cópia com total_dias_100 e alvo_75_percent",
+    "calculate_targets vira wrapper (lê CSVs, chama calcular_dias_alvo, grava o mesmo CSV) com a raiz do repositório no sys.path",
+    "tests/unit/scripts/test_calc_metas_2026.py passa sem nenhuma alteração",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T06"
+   ],
+   "risco": "medio"
+  },
+  {
+   "id": "T08",
+   "titulo": "notion_import_service.py a partir do seed",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "app/services/notion_import_service.py",
+    "app/services/notion_import_service.py#ler_csv_metas",
+    "app/services/notion_import_service.py#importar_metas"
+   ],
+   "arquivos_permitidos": [
+    "app/services/notion_import_service.py",
+    "scripts/daily_ops/seed_from_csv.py",
+    "tests/unit/services/test_notion_import_service.py"
+   ],
+   "criterios_aceite": [
+    "importar_metas resolve/cria subcategorias e insere metas numa transação (commit no fim; rollback e relança em erro), devolvendo o nº de metas",
+    "rodar_seed vira wrapper (garante a raiz no sys.path, abre conexão se não recebida, chama ler_csv_metas + importar_metas)",
+    "tests/unit/scripts/test_seed_from_csv.py e tests/contract/test_contrato_notion_import.py passam sem alteração",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T09",
+   "titulo": "Docs e .gs com os novos nomes de services",
+   "tipo_tarefa": "docs",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "README.md",
+    "docs/mapa-de-pastas-e-arquivos.md",
+    "scripts/apps_script/google_tasks_sync.gs"
+   ],
+   "criterios_aceite": [
+    "README e mapa de pastas citam email_service, google_tasks_service, calculo_logistico_service, notion_import_service e os novos models; nenhuma menção a envio.py, sync_google.py ou google_api.py",
+    "Cabeçalho OBSOLETO do .gs aponta para app/services/google_tasks_service.py; o .gs continua no repositório",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [
+    "T04",
+    "T05",
+    "T07",
+    "T08"
+   ],
+   "risco": "baixo"
+  }
+ ]
+}

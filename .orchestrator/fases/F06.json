@@ -1,0 +1,65 @@
+{
+ "id": "F06",
+ "titulo": "SDD: especificações de domínio e JSON Schemas",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "ETE_001 Roda da Vida e ETE_002 Cálculo de metas",
+   "tipo_tarefa": "docs",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "specs/domain/ETE_001_roda_da_vida.md",
+    "specs/domain/ETE_002_calculo_metas.md"
+   ],
+   "criterios_aceite": [
+    "ETE_001 descreve RN1 (3 a 12 eixos; abaixo de 3 não há polígono) e RN2 De-Para (metas dos eixos de origem reatribuídas a eixos de destino via dim_metas.eixo_id numa transação BEGIN/COMMIT, nunca DELETE, ROLLBACK em erro)",
+    "ETE_001 registra o modelo: configuracao_roda, dim_quadrantes, dim_eixos e dim_metas.subcategoria_id (área) + eixo_id opcional (roda)",
+    "ETE_002 define total_dias_100 por frequência (diária = todos os dias do ano; semanal = dias da semana citados; fallbacks '2 semanal' = 104 e 'mensal' = 12; senão 0) e alvo_75_percent = round(total_dias_100 * 0.75), com exemplos numéricos de 2026",
+    "ETE_002 registra como pendência o mapa de dias 0-based (domingo = 0) de calc_metas_2026.py versus o calendário ISO (1..7), sem decidir a correção",
+    "Conteúdo extraído de specs/contextoIA.md e specs/features/; cada ETE tem seções Objetivo, Regras (RN numeradas), Exemplos e Fontes",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T02",
+   "titulo": "ETE_003 Calendário e ETE_004 Relatos",
+   "tipo_tarefa": "docs",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "specs/domain/ETE_003_calendario.md",
+    "specs/domain/ETE_004_relatos.md"
+   ],
+   "criterios_aceite": [
+    "ETE_003 define dim_calendario (dia da semana ISO 1=seg..7=dom, fim de semana, bissexto) e semana ISO 8601 (rótulo AAAA-Www)",
+    "ETE_004 define os períodos diário/semanal ISO/mensal/anual, referência padrão, regra de que só a view manual grava a ata (antes do envio) e de que o automático nunca grava, sync antes do relato e saída != 0 em erro",
+    "Conteúdo extraído de specs/contextoIA.md e specs/features/relatos-periodicos.md; mesma estrutura de seções do ETE_001",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "JSON Schemas de importação Notion, Google Tasks e Meta",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "specs/schemas/notion_import.schema.json",
+    "specs/schemas/google_tasks.schema.json",
+    "specs/schemas/meta_entity.schema.json"
+   ],
+   "criterios_aceite": [
+    "Os três arquivos declaram \"$schema\": \"https://json-schema.org/draft/2020-12/schema\", $id e title, e são JSON válido (`python -c 'import json,sys;[json.load(open(p)) for p in sys.argv[1:]]' specs/schemas/*.json`)",
+    "notion_import: objeto de uma linha do CSV de metas com area e titulo string não vazios, frequencia_id inteiro >= 1, total_dias_100 e alvo_75_percent inteiros >= 0 (aceita números em string do CSV via padrão ^[0-9]+$ ou inteiro)",
+    "google_tasks: recurso Task com id e title obrigatórios, status enum needsAction|completed, due/completed/updated em format date-time, deleted/hidden booleanos, additionalProperties permitido",
+    "meta_entity: id (inteiro ou null), subcategoria_id, eixo_id (inteiro ou null), frequencia_id, titulo (1..255), total_dias_100 e alvo_75_percent inteiros >= 0; additionalProperties false",
+    "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  }
+ ]
+}
