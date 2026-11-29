@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 288 (planejado: 21, implementado: 267, validado: 0) · módulos: 23
+Nós: 293 (planejado: 21, implementado: 272, validado: 0) · módulos: 23
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 37 nós (planejado 21, implementado 16) · modulos/Conceitos.md
@@ -102,13 +102,13 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `tests/unit/controllers/test_dashboard_controller.py` (implementado)
 - `tests/unit/controllers/test_dashboard_controller.py#test_modulos_nao_importam_flet` (implementado)
 - +16 nós
-## tests/unit/database — 6 nós (implementado 6) · modulos/tests_unit_database.md
+## tests/unit/database — 11 nós (implementado 11) · modulos/tests_unit_database.md
 - `tests/unit/database/test_ddl_estrutura.py` (implementado)
 - `tests/unit/database/test_ddl_estrutura.py#test_ddl_contem_exatamente_os_10_arquivos_na_ordem` (implementado)
 - `tests/unit/database/test_ddl_estrutura.py#test_documentacao_lista_ordem_ddl_seeds_e_views` (implementado)
+- `tests/unit/database/test_ddl_estrutura.py#test_documentacao_lista_views_em_ordem_de_dependencia` (implementado)
 - `tests/unit/database/test_ddl_estrutura.py#test_schemas_antigos_nao_existem` (implementado)
-- `tests/unit/database/test_ddl_estrutura.py#test_todo_seed_tem_begin_e_commit` (implementado)
-- +1 nós
+- +6 nós
 ## tests/unit/models — 22 nós (implementado 22) · modulos/tests_unit_models.md
 - `tests/unit/models/test_calendario.py` (implementado)
 - `tests/unit/models/test_consulta.py` (implementado)

@@ -2106,7 +2106,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "95eb834f192c89ebe5a67cd92d55094f1481b30a1d9e63aeecd562cf1dab0b2f",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
       "id": "tests/unit/database/test_ddl_estrutura.py",
       "tipo": "modulo",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
@@ -2118,7 +2118,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "95eb834f192c89ebe5a67cd92d55094f1481b30a1d9e63aeecd562cf1dab0b2f",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
       "id": "tests/unit/database/test_ddl_estrutura.py#test_ddl_contem_exatamente_os_10_arquivos_na_ordem",
       "tipo": "funcao",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
@@ -2130,7 +2130,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "95eb834f192c89ebe5a67cd92d55094f1481b30a1d9e63aeecd562cf1dab0b2f",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
       "id": "tests/unit/database/test_ddl_estrutura.py#test_schemas_antigos_nao_existem",
       "tipo": "funcao",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
@@ -2142,7 +2142,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "95eb834f192c89ebe5a67cd92d55094f1481b30a1d9e63aeecd562cf1dab0b2f",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
       "id": "tests/unit/database/test_ddl_estrutura.py#test_todo_seed_tem_begin_e_commit",
       "tipo": "funcao",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
@@ -2154,7 +2154,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "95eb834f192c89ebe5a67cd92d55094f1481b30a1d9e63aeecd562cf1dab0b2f",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
       "id": "tests/unit/database/test_ddl_estrutura.py#test_views_esperadas_existem",
       "tipo": "funcao",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
@@ -2166,7 +2166,7 @@
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
-      "hash": "95eb834f192c89ebe5a67cd92d55094f1481b30a1d9e63aeecd562cf1dab0b2f",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
       "id": "tests/unit/database/test_ddl_estrutura.py#test_documentacao_lista_ordem_ddl_seeds_e_views",
       "tipo": "funcao",
       "arquivo": "tests/unit/database/test_ddl_estrutura.py",
@@ -3455,6 +3455,66 @@
       "tipo": "funcao",
       "arquivo": "tests/unit/controllers/test_dashboard_controller.py",
       "assinatura": "def test_resumo_meta_com_alvo_none_conta_como_zero(monkeypatch)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b785e5216905a05013f32a117fe93bb547947aaae81b092aadc78db695489be8",
+      "id": "tests/unit/database/test_ddl_estrutura.py#test_documentacao_lista_views_em_ordem_de_dependencia",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/database/test_ddl_estrutura.py",
+      "assinatura": "def test_documentacao_lista_views_em_ordem_de_dependencia(doc)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9013bac25c1bc04e86f0b1a4a7849d373ddee50912fa3b21b9fb2899cff2d3af",
+      "id": "tests/unit/database/test_migracao_frequencias.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/database/test_migracao_frequencias.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9013bac25c1bc04e86f0b1a4a7849d373ddee50912fa3b21b9fb2899cff2d3af",
+      "id": "tests/unit/database/test_migracao_frequencias.py#test_sql_contem_bloco_do_de_migracao",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/database/test_migracao_frequencias.py",
+      "assinatura": "def test_sql_contem_bloco_do_de_migracao()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9013bac25c1bc04e86f0b1a4a7849d373ddee50912fa3b21b9fb2899cff2d3af",
+      "id": "tests/unit/database/test_migracao_frequencias.py#test_sql_renomeia_regra_sql_especial_para_regra_especial",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/database/test_migracao_frequencias.py",
+      "assinatura": "def test_sql_renomeia_regra_sql_especial_para_regra_especial()",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9013bac25c1bc04e86f0b1a4a7849d373ddee50912fa3b21b9fb2899cff2d3af",
+      "id": "tests/unit/database/test_migracao_frequencias.py#test_sql_guarda_migracao_por_information_schema",
+      "tipo": "funcao",
+      "arquivo": "tests/unit/database/test_migracao_frequencias.py",
+      "assinatura": "def test_sql_guarda_migracao_por_information_schema()",
       "exportado": true
     }
   ],
@@ -5875,6 +5935,13 @@
       "origem": "indexado"
     },
     {
+      "de": "tests/unit/database/test_ddl_estrutura.py#test_documentacao_lista_views_em_ordem_de_dependencia",
+      "para": "tests/unit/database/test_ddl_estrutura.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "tests/unit/database/test_ddl_estrutura.py#test_schemas_antigos_nao_existem",
       "para": "tests/unit/database/test_ddl_estrutura.py",
       "tipo": "pertence",
@@ -5891,6 +5958,27 @@
     {
       "de": "tests/unit/database/test_ddl_estrutura.py#test_views_esperadas_existem",
       "para": "tests/unit/database/test_ddl_estrutura.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/database/test_migracao_frequencias.py#test_sql_contem_bloco_do_de_migracao",
+      "para": "tests/unit/database/test_migracao_frequencias.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/database/test_migracao_frequencias.py#test_sql_guarda_migracao_por_information_schema",
+      "para": "tests/unit/database/test_migracao_frequencias.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/database/test_migracao_frequencias.py#test_sql_renomeia_regra_sql_especial_para_regra_especial",
+      "para": "tests/unit/database/test_migracao_frequencias.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
