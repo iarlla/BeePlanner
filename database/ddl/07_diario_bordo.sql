@@ -1,4 +1,5 @@
-CREATE TABLE diario_bordo (
+-- Diário de bordo: uma ata por dia.
+CREATE TABLE IF NOT EXISTS diario_bordo (
     id SERIAL PRIMARY KEY,
     data_diario DATE NOT NULL UNIQUE, -- Uma ata por dia
     dia_ano INT,                      -- Ex: 45
