@@ -6,7 +6,14 @@ só são importadas de forma tardia (ver relatos.google_api).
 from __future__ import annotations
 
 from datetime import date, datetime, time
+from typing import Any
 from zoneinfo import ZoneInfo
+
+from relatos import gravacao as _gravacao
+from relatos.configuracao import Config
+
+_FONTE_TASKS = "google_tasks"
+_FONTE_CALENDAR = "google_calendar"
 
 
 def normalizar_titulo(titulo: str) -> str:
@@ -78,3 +85,110 @@ def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetim
         "status": status,
         "concluida_em": None,
     }
+
+
+def _paginar(metodo, **kwargs) -> list[dict]:
+    """Chama metodo(**kwargs).execute() seguindo nextPageToken até acabar."""
+    itens: list[dict] = []
+    token = None
+    while True:
+        args = dict(kwargs)
+        if token:
+            args["pageToken"] = token
+        resposta = metodo(**args).execute() or {}
+        itens.extend(resposta.get("items") or [])
+        token = resposta.get("nextPageToken")
+        if not token:
+            return itens
+
+
+def _evento_cancelado_sem_horario(evento: dict, calendario_id: str, tz: ZoneInfo,
+                                  agora: datetime) -> dict:
+    # No incremental o Calendar devolve cancelados só com id/status: nunca descartar.
+    original = evento.get("originalStartTime") or {}
+    if original.get("dateTime"):
+        data = _ler_instante(original["dateTime"]).astimezone(tz).date()
+    elif original.get("date"):
+        data = date.fromisoformat(original["date"])
+    elif evento.get("updated"):
+        data = _ler_instante(evento["updated"]).astimezone(tz).date()
+    else:
+        data = agora.astimezone(tz).date()
+    return {
+        "origem": _FONTE_CALENDAR,
+        "id_externo": evento["id"],
+        "tipo": "evento",
+        "titulo": (evento.get("summary") or "").strip(),
+        "data": data,
+        "inicio": None,
+        "fim": None,
+        "status": "cancelada",
+        "concluida_em": None,
+    }
+
+
+def _coletar_tarefas(servico, desde: str) -> list[dict]:
+    linhas: list[dict] = []
+    for lista in _paginar(servico.tasklists().list, maxResults=100):
+        tarefas = _paginar(servico.tasks().list, tasklist=lista["id"], maxResults=100,
+                           showCompleted=True, showHidden=True, showDeleted=True,
+                           updatedMin=desde)
+        for tarefa in tarefas:
+            linha = mapear_tarefa(tarefa, lista["id"])
+            if tarefa.get("deleted"):
+                linha["status"] = "cancelada"
+                linha["concluida_em"] = None
+            linhas.append(linha)
+    return linhas
+
+
+def _coletar_eventos(servico, calendarios: list[str], filtro: dict, tz: ZoneInfo,
+                     agora: datetime) -> list[dict]:
+    linhas: list[dict] = []
+    for calendario_id in calendarios:
+        eventos = _paginar(servico.events().list, calendarId=calendario_id,
+                           singleEvents=True, showDeleted=True, maxResults=2500, **filtro)
+        for evento in eventos:
+            inicio = evento.get("start") or {}
+            if evento.get("status") == "cancelled" and not (
+                    inicio.get("dateTime") or inicio.get("date")):
+                linhas.append(_evento_cancelado_sem_horario(evento, calendario_id, tz, agora))
+            else:
+                linhas.append(mapear_evento(evento, calendario_id, tz, agora))
+    return linhas
+
+
+def sincronizar(conn, servicos: tuple[Any, Any], config: Config,
+                agora: datetime | None = None) -> dict[str, int]:
+    """Sincroniza Google Tasks e Calendar no banco numa transação.
+
+    1a carga desde 1/jan do ano de `agora`; depois incremental pelo marcador
+    de cada fonte. Cancelados/apagados são gravados como `cancelada`, nunca
+    descartados. Devolve contagens por origem e de check-ins.
+    """
+    tasks, calendar = servicos
+    tz = config.tz_relato
+    agora = agora or datetime.now(tz)
+    inicio_ano = datetime(agora.astimezone(tz).year, 1, 1, tzinfo=tz).isoformat()
+    try:
+        marcador_tasks = _gravacao.ler_marcador(conn, _FONTE_TASKS)
+        marcador_cal = _gravacao.ler_marcador(conn, _FONTE_CALENDAR)
+
+        desde_tasks = marcador_tasks.isoformat() if marcador_tasks else inicio_ano
+        tarefas = _coletar_tarefas(tasks, desde_tasks)
+
+        filtro = ({"updatedMin": marcador_cal.isoformat()} if marcador_cal
+                  else {"timeMin": inicio_ano})
+        eventos = _coletar_eventos(calendar, list(config.google_calendarios), filtro, tz, agora)
+
+        n_tarefas = _gravacao.upsert_itens(conn, tarefas)
+        n_eventos = _gravacao.upsert_itens(conn, eventos)
+        n_checkins = _gravacao.registrar_checkins(conn, tarefas)
+
+        _gravacao.gravar_marcador(conn, _FONTE_TASKS, agora)
+        _gravacao.gravar_marcador(conn, _FONTE_CALENDAR, agora)
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    return {_FONTE_TASKS: n_tarefas, _FONTE_CALENDAR: n_eventos, "checkins": n_checkins}
