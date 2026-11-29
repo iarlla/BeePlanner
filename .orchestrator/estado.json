@@ -28,7 +28,7 @@
       "biblia_vazia": false
     },
     "F04": {
-      "status": "planejada",
+      "status": "aprovada",
       "nivel": "padrao"
     },
     "F05": {
@@ -60,7 +60,7 @@
       "biblia_vazia": false
     },
     "F03b": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F03b",
       "base": "main",
       "base_sha": "d66789951d95ab99f66fe89ec653a8d4739240da",
