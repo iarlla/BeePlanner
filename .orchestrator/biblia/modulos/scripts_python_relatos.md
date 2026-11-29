@@ -1,7 +1,8 @@
 # Módulo scripts/python/relatos
 
-45 nós (planejado 45)
+46 nós (planejado 39, implementado 7)
 
+- `scripts/python/relatos/__init__.py` (modulo, implementado)
 - `scripts/python/relatos/__main__.py` (modulo, planejado) — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.
 - `scripts/python/relatos/banco.py` (modulo, planejado) — Conexão PostgreSQL única dos relatos, com import tardio do psycopg2 para os testes rodarem sem driver.
 - `scripts/python/relatos/banco.py#conectar` (funcao, planejado) — Abre conexão psycopg2 com as credenciais DB_* do Config. · `def conectar(config: Config)`
@@ -13,12 +14,12 @@
 - `scripts/python/relatos/consulta.py#Item` (funcao, planejado) — Item simples de tarefa/evento consumido pelo modelo HTML, sem dependência de banco. · `@dataclass(frozen=True) class Item: tipo, titulo, data, inicio, fim, status, origem`
 - `scripts/python/relatos/consulta.py#buscar_ata` (funcao, planejado) — Lê o texto da ata do dia em diario_bordo, só leitura. · `def buscar_ata(conn, dia: date) -> str | None`
 - `scripts/python/relatos/consulta.py#buscar_itens` (funcao, planejado) — Lê fact_itens_agenda com data entre inicio e fim (inclusivo), ordenado por data, início e título. · `def buscar_itens(conn, inicio: date, fim: date) -> list[Item]`
-- `scripts/python/relatos/datas.py` (modulo, planejado) — Funções de data ISO 8601 compartilhadas por todo o Python do BeePlanner: semana, rótulo, dia da semana e dia do ano.
-- `scripts/python/relatos/datas.py#dia_do_ano` (funcao, planejado) — Número do dia no ano civil (1 a 366). · `def dia_do_ano(d: date) -> int`
-- `scripts/python/relatos/datas.py#dia_semana_iso` (funcao, planejado) — Dia da semana ISO, segunda = 1 ... domingo = 7 (isoweekday). · `def dia_semana_iso(d: date) -> int`
-- `scripts/python/relatos/datas.py#rotulo_semana` (funcao, planejado) — Rótulo da semana ISO no formato AAAA-Www (ex.: 2026-W48). · `def rotulo_semana(d: date) -> str`
-- `scripts/python/relatos/datas.py#semana_iso` (funcao, planejado) — Devolve (ano ISO, semana ISO) via date.isocalendar(). · `def semana_iso(d: date) -> tuple[int, int]`
-- `scripts/python/relatos/datas.py#semanas_no_ano` (funcao, planejado) — Quantidade de semanas ISO do ano (52 ou 53; 2026 tem 53). · `def semanas_no_ano(ano: int) -> int`
+- `scripts/python/relatos/datas.py` (modulo, implementado) — Funções de data ISO 8601 compartilhadas por todo o Python do BeePlanner: semana, rótulo, dia da semana e dia do ano.
+- `scripts/python/relatos/datas.py#dia_do_ano` (funcao, implementado) — Número do dia no ano civil (1 a 366). · `def dia_do_ano(d: date) -> int`
+- `scripts/python/relatos/datas.py#dia_semana_iso` (funcao, implementado) — Dia da semana ISO, segunda = 1 ... domingo = 7 (isoweekday). · `def dia_semana_iso(d: date) -> int`
+- `scripts/python/relatos/datas.py#rotulo_semana` (funcao, implementado) — Rótulo da semana ISO no formato AAAA-Www (ex.: 2026-W48). · `def rotulo_semana(d: date) -> str`
+- `scripts/python/relatos/datas.py#semana_iso` (funcao, implementado) — Devolve (ano ISO, semana ISO) via date.isocalendar(). · `def semana_iso(d: date) -> tuple[int, int]`
+- `scripts/python/relatos/datas.py#semanas_no_ano` (funcao, implementado) — Quantidade de semanas ISO do ano (52 ou 53; 2026 tem 53). · `def semanas_no_ano(ano: int) -> int`
 - `scripts/python/relatos/envio.py` (modulo, planejado) — Envio SMTP dos relatos e gravação da ata, separando o caminho da janela (grava antes) do automático (não grava).
 - `scripts/python/relatos/envio.py#enviar_com_ata` (funcao, planejado) — Caminho da janela: grava a ata e só depois envia; se o envio falhar a ata fica salva e retorna (False, motivo). · `def enviar_com_ata(conn, config: Config, para: list[str], assunto: str, html: str, dia: date) -> tuple[bool, str]`
 - `scripts/python/relatos/envio.py#enviar_email` (funcao, planejado) — Envia o HTML por SMTP SSL com EMAIL_ADDRESS/EMAIL_APP_PASSWORD; levanta exceção em falha. · `def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None`
