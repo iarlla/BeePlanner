@@ -106,6 +106,8 @@ Execute os scripts na ordem:
 3. Importe o CSV gerado por `calc_metas_2026.py` para a tabela `dim_metas`.
 4. Views em `database/views/`, na ordem de dependência: `vw_expectativa_metas.sql` → `vw_radar_roda_da_vida.sql` → `vw_dashboard_final.sql`. Observação: `vw_dashboard_final` depende de `vw_expectativa_metas`, então esta deve ser criada antes.
 
+> Guia completo de execução: [docs/04_executar_projeto.md](docs/04_executar_projeto.md). Índice da documentação: [docs/README.md](docs/README.md).
+
 ### 2. Configuração do App (Flet)
 
 A interface é feita em Flet. Não há mais Tkinter: a janela de relato antiga foi migrada para Flet.

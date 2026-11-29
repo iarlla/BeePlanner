@@ -1,6 +1,8 @@
-# 🗄️ Setup do Banco de Dados - BeePlanner 1.0
+# 🗄️ Setup do Banco de Dados - BeePlanner
 
 Esquema relacional (Star Schema) definido em `database/`: `ddl/`, `seeds/` e `views/`.
+
+Pré-requisito: PostgreSQL instalado, conforme [02_install_postgreSQL.md](02_install_postgreSQL.md). Depois de montar o banco, siga para [04_executar_projeto.md](04_executar_projeto.md). Índice geral da documentação: [README](README.md).
 
 ## 1. Criação do Database
 No seu cliente SQL (pgAdmin, DBeaver ou psql), execute:
