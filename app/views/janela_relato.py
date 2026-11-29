@@ -1,14 +1,16 @@
-"""Janela Tkinter de envio manual dos relatos.
+"""View Flet de envio manual dos relatos.
 
 Permite escolher o tipo de relato e o destinatário (padrão EMAIL_DESTINATARIO),
 editar o HTML pré-preenchido e enviar. No relato diário a ata é gravada em
 diario_bordo antes do SMTP (enviar_com_ata); os demais só enviam (enviar_email).
-Importar este módulo não abre janela: tkinter só é carregado em abrir_janela.
+Importar este módulo não abre janela: a janela só é aberta em abrir_janela.
 """
 
 from __future__ import annotations
 
 from datetime import date, datetime
+
+import flet as ft
 
 from app.config.configuracao import Config, carregar_config
 from app.models.banco import conectar
@@ -59,74 +61,71 @@ def _destinatarios(texto: str) -> list[str]:
     return [p.strip() for p in texto.split(",") if p.strip()]
 
 
-def abrir_janela(config: Config | None = None) -> None:
-    """Abre a janela de envio manual e bloqueia até ela ser fechada."""
-    import tkinter as tk
-    from tkinter import messagebox, scrolledtext
+def _atualizar(controle: ft.Control) -> None:
+    """Atualiza só se o controle já estiver numa página (fora disso, ignora)."""
+    try:
+        if controle.page is not None:
+            controle.update()
+    except Exception:  # noqa: BLE001 - controle ainda não montado
+        pass
 
-    config = config or carregar_config()
+
+def construir_relato(config: Config) -> ft.Control:
+    """Monta a view de envio manual: tipo, destinatário, assunto, HTML editável e Enviar."""
     estado: dict[str, object] = {"dia": _hoje(config)}
 
-    janela = tk.Tk()
-    janela.title("BeePlanner - Relatos")
-    janela.geometry("900x700")
+    tipo = ft.Dropdown(
+        label="Tipo de relato",
+        value="diario",
+        options=[ft.DropdownOption(key=t, text=t) for t in _TIPOS],
+        data="tipo",
+    )
+    para = ft.TextField(label="Destinatário", value=", ".join(config.destinatarios), data="para")
+    assunto = ft.TextField(label="Assunto", data="assunto")
+    html = ft.TextField(label="Conteúdo (HTML)", multiline=True, min_lines=10, max_lines=25, data="html")
+    status = ft.Text("", data="status")
+    raiz: ft.Column
 
-    topo = tk.Frame(janela, padx=10, pady=10)
-    topo.pack(fill=tk.X)
-
-    tk.Label(topo, text="Tipo de relato:").grid(row=0, column=0, sticky=tk.W, pady=5)
-    tipo_var = tk.StringVar(value="diario")
-    tk.OptionMenu(topo, tipo_var, *_TIPOS).grid(row=0, column=1, sticky=tk.W, pady=5)
-
-    tk.Label(topo, text="Destinatário:").grid(row=1, column=0, sticky=tk.W, pady=5)
-    entrada_para = tk.Entry(topo, width=50)
-    entrada_para.grid(row=1, column=1, sticky=tk.W, pady=5)
-    entrada_para.insert(0, ", ".join(config.destinatarios))
-
-    tk.Label(topo, text="Assunto:").grid(row=2, column=0, sticky=tk.W, pady=5)
-    entrada_assunto = tk.Entry(topo, width=50)
-    entrada_assunto.grid(row=2, column=1, sticky=tk.W, pady=5)
-
-    meio = tk.Frame(janela, padx=10, pady=5)
-    meio.pack(fill=tk.BOTH, expand=True)
-    tk.Label(meio, text="Conteúdo (HTML):").pack(anchor=tk.W)
-    editor = scrolledtext.ScrolledText(meio, wrap=tk.WORD, height=20)
-    editor.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)
-
-    def recarregar(*_args) -> None:
-        tipo = tipo_var.get()
+    def _recarregar(_e=None) -> None:
         try:
-            html, assunto, dia = _preparar(config, tipo)
+            conteudo, titulo, dia = _preparar(config, tipo.value or "diario")
         except Exception as erro:  # noqa: BLE001 - mostra o erro e segue editável
-            messagebox.showerror("Erro BeePlanner", f"Falha ao montar o relato: {erro}")
-            return
-        estado["dia"] = dia
-        entrada_assunto.delete(0, tk.END)
-        entrada_assunto.insert(0, assunto)
-        editor.delete("1.0", tk.END)
-        editor.insert(tk.END, html)
-
-    def acao_enviar() -> None:
-        para = _destinatarios(entrada_para.get())
-        assunto = entrada_assunto.get().strip()
-        html = editor.get("1.0", tk.END)
-        if not para or not assunto or not html.strip():
-            messagebox.showerror("Erro", "Por favor, preencha todos os campos.")
-            return
-        ok, msg = _enviar(config, tipo_var.get(), para, assunto, html, estado["dia"])
-        if ok:
-            messagebox.showinfo("Sucesso BeePlanner", f"Relato {msg}: {assunto}")
-            janela.destroy()
+            status.value = f"Falha ao montar o relato: {erro}"
         else:
-            messagebox.showerror("Erro BeePlanner", msg)
+            estado["dia"] = dia
+            assunto.value = titulo
+            html.value = conteudo
+            status.value = ""
+        _atualizar(raiz)
 
-    tipo_var.trace_add("write", recarregar)
+    def _ao_enviar(_e) -> None:
+        destinos = _destinatarios(para.value or "")
+        titulo = (assunto.value or "").strip()
+        conteudo = html.value or ""
+        if not destinos or not titulo or not conteudo.strip():
+            status.value = "Preencha destinatário, assunto e conteúdo."
+        else:
+            ok, msg = _enviar(config, tipo.value or "diario", destinos, titulo, conteudo, estado["dia"])
+            status.value = f"Relato {msg}: {titulo}" if ok else f"Erro: {msg}"
+        _atualizar(raiz)
 
-    botoes = tk.Frame(janela, padx=20, pady=20)
-    botoes.pack(fill=tk.X)
-    tk.Button(botoes, text="Cancelar", command=janela.destroy, width=15, bg="#ffcccc").pack(side=tk.LEFT)
-    tk.Button(botoes, text="ENVIAR 🐝", command=acao_enviar, width=20, bg="#ccffcc",
-              font=("Arial", 10, "bold")).pack(side=tk.RIGHT)
+    tipo.on_select = _recarregar
+    enviar = ft.FilledButton("Enviar", icon=ft.Icons.SEND, data="enviar", on_click=_ao_enviar)
+    raiz = ft.Column(
+        [ft.Text("Relatos", size=20, weight=ft.FontWeight.BOLD), tipo, para, assunto, html, enviar, status],
+        scroll=ft.ScrollMode.AUTO,
+        expand=True,
+    )
+    _recarregar()
+    return raiz
 
-    recarregar()
-    janela.mainloop()
+
+def abrir_janela(config: Config | None = None) -> None:
+    """Abre a view de relato numa janela Flet própria e bloqueia até ela ser fechada."""
+    config = config or carregar_config()
+
+    def _principal(page: ft.Page) -> None:
+        page.title = "BeePlanner - Relatos"
+        page.add(construir_relato(config))
+
+    ft.run(_principal)
