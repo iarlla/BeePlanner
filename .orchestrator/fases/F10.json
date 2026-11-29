@@ -17,6 +17,7 @@
    ],
    "criterios_aceite": [
     "requirements.txt ganha flet==<versão exata instalada no venv>; `venv/bin/pip install -r requirements.txt` funciona",
+    "requirements.txt fixa `jsonschema==4.26.0` (hoje a linha é `jsonschema`, sem versão), além do `flet==1.1.4`",
     "Usa a API atual (ft.Colors, cv.Path.MoveTo/LineTo/Close); ValueError com 2 ou 13 eixos; 3 e 12 eixos geram um eixo por área mais a teia; valores 0..1 desenham o polígono de progresso",
     "Teste sem abrir janela (só monta as shapes)",
     "`venv/bin/python -m pytest -q` na raiz passa (86 testes atuais + os novos, nenhum removido)"

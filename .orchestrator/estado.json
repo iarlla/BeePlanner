@@ -92,7 +92,7 @@
       "biblia_vazia": false
     },
     "F09": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F09",
       "base": "main",
       "base_sha": "d71d79c98198adb357efb4a83832ee140a6b0876",
@@ -100,7 +100,7 @@
       "biblia_vazia": false
     },
     "F10": {
-      "status": "planejada",
+      "status": "aprovada",
       "nivel": "padrao"
     },
     "F06": {
