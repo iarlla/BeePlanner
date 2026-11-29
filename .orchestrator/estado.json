@@ -140,8 +140,12 @@
       "biblia_vazia": false
     },
     "F14": {
-      "status": "aprovada",
-      "nivel": "padrao"
+      "status": "concluida",
+      "branch": "orq/F14",
+      "base": "main",
+      "base_sha": "0a6f0d4631b66f8c81cd30b01f3c8c23bc840469",
+      "nivel": "padrao",
+      "biblia_vazia": false
     }
   },
   "tarefas": {
@@ -580,15 +584,15 @@
       "untracked_antes": []
     },
     "F14/T01": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 2,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F14/T02": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

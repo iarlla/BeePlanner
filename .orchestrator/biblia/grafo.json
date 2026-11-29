@@ -4382,6 +4382,90 @@
       "origem": "planejado"
     },
     {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "entidade:dim-frequencias",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "entidade:dim-calendario",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "regra:dias-alvo-por-frequencia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-radar-roda-da-vida",
+      "para": "entidade:configuracao-roda",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-radar-roda-da-vida",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-radar-roda-da-vida",
+      "para": "entidade:fact-execucoes",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "contrato:vw-expectativa-metas",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "entidade:dim-subcategorias",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "entidade:fact-execucoes",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
       "de": "app/config/configuracao.py#Config",
       "para": "app/config/configuracao.py",
       "tipo": "pertence",
@@ -7061,90 +7145,6 @@
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
-    },
-    {
-      "de": "contrato:vw-expectativa-metas",
-      "para": "entidade:dim-metas",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-expectativa-metas",
-      "para": "entidade:dim-frequencias",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-expectativa-metas",
-      "para": "entidade:dim-calendario",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-expectativa-metas",
-      "para": "regra:alvo-75-porcento",
-      "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-expectativa-metas",
-      "para": "regra:dias-alvo-por-frequencia",
-      "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-radar-roda-da-vida",
-      "para": "entidade:configuracao-roda",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-radar-roda-da-vida",
-      "para": "entidade:dim-metas",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-radar-roda-da-vida",
-      "para": "entidade:fact-execucoes",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-dashboard-final",
-      "para": "contrato:vw-expectativa-metas",
-      "tipo": "depende",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-dashboard-final",
-      "para": "entidade:dim-metas",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-dashboard-final",
-      "para": "entidade:dim-subcategorias",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "contrato:vw-dashboard-final",
-      "para": "entidade:fact-execucoes",
-      "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
     }
   ]
 }
