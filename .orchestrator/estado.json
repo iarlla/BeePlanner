@@ -76,8 +76,12 @@
       "biblia_vazia": false
     },
     "F07": {
-      "status": "aprovada",
-      "nivel": "padrao"
+      "status": "concluida",
+      "branch": "orq/F07",
+      "base": "main",
+      "base_sha": "bf5d315456eb95bfb8f9d613c7fce6d0bd26268a",
+      "nivel": "padrao",
+      "biblia_vazia": false
     },
     "F08": {
       "status": "planejada",
@@ -256,22 +260,22 @@
       "untracked_antes": []
     },
     "F07/T01": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F07/T02": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F07/T03": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 2,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

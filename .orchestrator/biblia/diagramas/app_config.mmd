@@ -14,11 +14,11 @@ flowchart LR
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
   n_app_views_janela_relato_py_abrir_janela["app/views/janela_relato.py#35;abrir_janela"]
   n_contrato_env_relatos["contrato:env-relatos"]
-  n_tests_config_test_configuracao_py["tests/config/test_configuracao.py"]
-  n_tests_controllers_test_relatos_cli_py["tests/controllers/test_relatos_cli.py"]
-  n_tests_services_test_envio_py["tests/services/test_envio.py"]
-  n_tests_services_test_google_api_py["tests/services/test_google_api.py"]
-  n_tests_services_test_sync_google_py["tests/services/test_sync_google.py"]
+  n_tests_unit_config_test_configuracao_py["tests/unit/config/test_configuracao.py"]
+  n_tests_unit_controllers_test_relatos_cli_py["tests/unit/controllers/test_relatos_cli.py"]
+  n_tests_unit_services_test_envio_py["tests/unit/services/test_envio.py"]
+  n_tests_unit_services_test_google_api_py["tests/unit/services/test_google_api.py"]
+  n_tests_unit_services_test_sync_google_py["tests/unit/services/test_sync_google.py"]
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_config_configuracao_py_carregar_config
   n_app_config_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
@@ -34,12 +34,12 @@ flowchart LR
   n_app_services_sync_google_py -->|importa| n_app_config_configuracao_py
   n_app_views_janela_relato_py -->|importa| n_app_config_configuracao_py
   n_app_views_janela_relato_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_config_test_configuracao_py -->|importa| n_app_config_configuracao_py
-  n_tests_config_test_configuracao_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_controllers_test_relatos_cli_py -->|importa| n_app_config_configuracao_py
-  n_tests_controllers_test_relatos_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_services_test_envio_py -->|importa| n_app_config_configuracao_py
-  n_tests_services_test_envio_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_services_test_google_api_py -->|importa| n_app_config_configuracao_py
-  n_tests_services_test_google_api_py -.->|chama| n_app_config_configuracao_py_carregar_config
-  n_tests_services_test_sync_google_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_config_test_configuracao_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_config_test_configuracao_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_tests_unit_controllers_test_relatos_cli_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_controllers_test_relatos_cli_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_tests_unit_services_test_envio_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_services_test_envio_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_tests_unit_services_test_google_api_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_services_test_google_api_py -.->|chama| n_app_config_configuracao_py_carregar_config
+  n_tests_unit_services_test_sync_google_py -->|importa| n_app_config_configuracao_py

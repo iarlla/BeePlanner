@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 172 (planejado: 76, implementado: 96, validado: 0) · módulos: 20
+Nós: 191 (planejado: 76, implementado: 115, validado: 0) · módulos: 21
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 37 nós (planejado 21, implementado 16) · modulos/Conceitos.md
@@ -79,21 +79,28 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `scripts/python/agenda_email.py` — Atalho que abre a view Flet de relato (abrir_janela); sem lógica própria. (implementado)
 - `scripts/python/calc_metas_2026.py` — Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e … (implementado)
 - +5 nós
-## tests/config — 1 nó (implementado 1) · modulos/tests_config.md
-- `tests/config/test_configuracao.py` — Testa a leitura da configuração do app, como a separação de destinatários por vírgula e o fallback da variável de … (implementado)
-## tests/controllers — 1 nó (implementado 1) · modulos/tests_controllers.md
-- `tests/controllers/test_relatos_cli.py` (implementado)
-## tests/models — 4 nós (implementado 4) · modulos/tests_models.md
-- `tests/models/test_consulta.py` — Testa as consultas de itens e da ata com cursor falso, sem banco real. (implementado)
-- `tests/models/test_datas.py` — Testa as funções de data ISO, como a virada de ano e o rótulo da semana 53. (implementado)
-- `tests/models/test_gravacao.py` — Testa a gravação de itens, check-ins e marcadores, e a leitura de marcadores, com cursor falso. (implementado)
-- `tests/models/test_periodo.py` — Testa o cálculo dos períodos dos relatos e a data de referência, incluindo a virada de ano nas semanas ISO. (implementado)
-## tests/scripts — 1 nó (implementado 1) · modulos/tests_scripts.md
-- `tests/scripts/test_seed_from_csv.py` — Testa o script de carga inicial a partir de CSV com cursor falso, carregando o módulo pelo caminho do arquivo. (implementado)
-## tests/services — 4 nós (implementado 4) · modulos/tests_services.md
-- `tests/services/test_envio.py` — Testa o envio dos relatos por e-mail, o salvamento da ata e o envio com ata, com SMTP e banco … (implementado)
-- `tests/services/test_google_api.py` — Testa a autenticação OAuth e a criação dos serviços do Google com credenciais falsas. (implementado)
-- `tests/services/test_sync_google.py` — Testa a orquestração do sync com os serviços Google e a conexão falsos. (implementado)
-- `tests/services/test_sync_mapeamento.py` — Testa o mapeamento de tarefas e eventos do Google para linhas do banco, incluindo o tratamento de fuso horário e … (implementado)
-## tests/views — 1 nó (implementado 1) · modulos/tests_views.md
-- `tests/views/test_email_relato.py` — Testa a montagem do HTML dos relatos, o agrupamento de itens, o assunto, os blocos de rotina e o resumo … (implementado)
+## tests/contract — 19 nós (implementado 19) · modulos/tests_contract.md
+- `tests/contract/conftest.py` (implementado)
+- `tests/contract/conftest.py#schemas_validos` (implementado)
+- `tests/contract/conftest.py#validador` (implementado)
+- `tests/contract/test_contrato_google_tasks.py` (implementado)
+- `tests/contract/test_contrato_google_tasks.py#test_check_schema_dos_tres_schemas` (implementado)
+- +14 nós
+## tests/unit/config — 1 nó (implementado 1) · modulos/tests_unit_config.md
+- `tests/unit/config/test_configuracao.py` (implementado)
+## tests/unit/controllers — 1 nó (implementado 1) · modulos/tests_unit_controllers.md
+- `tests/unit/controllers/test_relatos_cli.py` (implementado)
+## tests/unit/models — 4 nós (implementado 4) · modulos/tests_unit_models.md
+- `tests/unit/models/test_consulta.py` (implementado)
+- `tests/unit/models/test_datas.py` (implementado)
+- `tests/unit/models/test_gravacao.py` (implementado)
+- `tests/unit/models/test_periodo.py` (implementado)
+## tests/unit/scripts — 1 nó (implementado 1) · modulos/tests_unit_scripts.md
+- `tests/unit/scripts/test_seed_from_csv.py` (implementado)
+## tests/unit/services — 4 nós (implementado 4) · modulos/tests_unit_services.md
+- `tests/unit/services/test_envio.py` (implementado)
+- `tests/unit/services/test_google_api.py` (implementado)
+- `tests/unit/services/test_sync_google.py` (implementado)
+- `tests/unit/services/test_sync_mapeamento.py` (implementado)
+## tests/unit/views — 1 nó (implementado 1) · modulos/tests_unit_views.md
+- `tests/unit/views/test_email_relato.py` (implementado)

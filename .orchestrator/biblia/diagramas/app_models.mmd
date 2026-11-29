@@ -68,12 +68,12 @@ flowchart LR
   n_regra_dml_em_transacao["regra:dml-em-transacao"]
   n_regra_um_checkin_por_meta_dia["regra:um-checkin-por-meta-dia"]
   n_scripts_python_gerar_data_padrao_py["scripts/python/gerar_data_padrao.py"]
-  n_tests_models_test_consulta_py["tests/models/test_consulta.py"]
-  n_tests_models_test_datas_py["tests/models/test_datas.py"]
-  n_tests_models_test_gravacao_py["tests/models/test_gravacao.py"]
-  n_tests_models_test_periodo_py["tests/models/test_periodo.py"]
-  n_tests_services_test_sync_google_py["tests/services/test_sync_google.py"]
-  n_tests_views_test_email_relato_py["tests/views/test_email_relato.py"]
+  n_tests_unit_models_test_consulta_py["tests/unit/models/test_consulta.py"]
+  n_tests_unit_models_test_datas_py["tests/unit/models/test_datas.py"]
+  n_tests_unit_models_test_gravacao_py["tests/unit/models/test_gravacao.py"]
+  n_tests_unit_models_test_periodo_py["tests/unit/models/test_periodo.py"]
+  n_tests_unit_services_test_sync_google_py["tests/unit/services/test_sync_google.py"]
+  n_tests_unit_views_test_email_relato_py["tests/unit/views/test_email_relato.py"]
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_banco_py_conectar
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_periodo
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_referencia_padrao
@@ -170,20 +170,20 @@ flowchart LR
   n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_referencia_padrao
   n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py
   n_scripts_python_gerar_data_padrao_py -.->|chama| n_app_models_datas_py_semana_iso
-  n_tests_models_test_consulta_py -->|importa| n_app_models_consulta_py
-  n_tests_models_test_consulta_py -.->|chama| n_app_models_consulta_py_Item
-  n_tests_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
-  n_tests_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
-  n_tests_models_test_datas_py -->|importa| n_app_models___init___py
-  n_tests_models_test_gravacao_py -->|importa| n_app_models_gravacao_py
-  n_tests_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_gravar_marcador
-  n_tests_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_ler_marcador
-  n_tests_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_registrar_checkins
-  n_tests_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_upsert_itens
-  n_tests_models_test_periodo_py -->|importa| n_app_models___init___py
-  n_tests_models_test_periodo_py -->|importa| n_app_models_periodo_py
-  n_tests_models_test_periodo_py -.->|chama| n_app_models_periodo_py_periodo
-  n_tests_models_test_periodo_py -.->|chama| n_app_models_periodo_py_referencia_padrao
-  n_tests_services_test_sync_google_py -->|importa| n_app_models___init___py
-  n_tests_views_test_email_relato_py -->|importa| n_app_models_consulta_py
-  n_tests_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
+  n_tests_unit_models_test_consulta_py -->|importa| n_app_models_consulta_py
+  n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_Item
+  n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
+  n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_tests_unit_models_test_datas_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_gravacao_py -->|importa| n_app_models_gravacao_py
+  n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_gravar_marcador
+  n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_ler_marcador
+  n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_registrar_checkins
+  n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_upsert_itens
+  n_tests_unit_models_test_periodo_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_periodo_py -->|importa| n_app_models_periodo_py
+  n_tests_unit_models_test_periodo_py -.->|chama| n_app_models_periodo_py_periodo
+  n_tests_unit_models_test_periodo_py -.->|chama| n_app_models_periodo_py_referencia_padrao
+  n_tests_unit_services_test_sync_google_py -->|importa| n_app_models___init___py
+  n_tests_unit_views_test_email_relato_py -->|importa| n_app_models_consulta_py
+  n_tests_unit_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item

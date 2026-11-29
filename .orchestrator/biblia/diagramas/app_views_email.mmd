@@ -14,7 +14,7 @@ flowchart LR
   n_app_views_janela_relato_py["app/views/janela_relato.py"]
   n_app_views_janela_relato_py_abrir_janela["app/views/janela_relato.py#35;abrir_janela"]
   n_contrato_email_relato_periodico["contrato:email-relato-periodico"]
-  n_tests_views_test_email_relato_py["tests/views/test_email_relato.py"]
+  n_tests_unit_views_test_email_relato_py["tests/unit/views/test_email_relato.py"]
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_montar_relato
   n_app_controllers_relatos_cli_py_main -->|chama| n_app_views_email_relato_py_assunto_relato
   n_app_views_janela_relato_py_abrir_janela -->|chama| n_app_views_email_relato_py_montar_relato
@@ -33,9 +33,9 @@ flowchart LR
   n_app_views_janela_relato_py -->|importa| n_app_views_email_relato_py
   n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_assunto_relato
   n_app_views_janela_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
-  n_tests_views_test_email_relato_py -->|importa| n_app_views_email_relato_py
-  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_agrupar_itens
-  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_assunto_relato
-  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_blocos_rotina
-  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
-  n_tests_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_resumo_status
+  n_tests_unit_views_test_email_relato_py -->|importa| n_app_views_email_relato_py
+  n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_agrupar_itens
+  n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_assunto_relato
+  n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_blocos_rotina
+  n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
+  n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_resumo_status
