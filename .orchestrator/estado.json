@@ -1,0 +1,213 @@
+{
+  "versao": 1,
+  "nivel": "padrao",
+  "fase_atual": null,
+  "fases": {
+    "F01": {
+      "status": "mesclada",
+      "branch": "orq/F01",
+      "base": "main",
+      "base_sha": "54ffc111134c541f28cb61425a5f797603735d68",
+      "nivel": "padrao",
+      "biblia_vazia": false
+    },
+    "F02": {
+      "status": "mesclada",
+      "branch": "orq/F02",
+      "base": "main",
+      "base_sha": "e30cf015aa3abd38cdb6953b2ed59728d4f6a39e",
+      "nivel": "padrao",
+      "biblia_vazia": false
+    },
+    "F03": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F04": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F05": {
+      "status": "planejada",
+      "nivel": "padrao"
+    },
+    "F01b": {
+      "status": "mesclada",
+      "branch": "orq/F01b",
+      "base": "main",
+      "base_sha": "960a3a61ae0a32a86999f5344b8cd254458c9551",
+      "nivel": "padrao",
+      "biblia_vazia": false
+    },
+    "F01c": {
+      "status": "mesclada",
+      "branch": "orq/F01c",
+      "base": "main",
+      "base_sha": "dfda94f06f075945e9d6e31d0fc2965b4edec81b",
+      "nivel": "padrao",
+      "biblia_vazia": false
+    },
+    "F02b": {
+      "status": "mesclada",
+      "branch": "orq/F02b",
+      "base": "main",
+      "base_sha": "a9564685ed562859ef90f4c7ed3a03538218754f",
+      "nivel": "padrao",
+      "biblia_vazia": false
+    }
+  },
+  "tarefas": {
+    "F01/T01": {
+      "status": "validada",
+      "tentativas": 2,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F01/T02": {
+      "status": "bloqueada",
+      "tentativas": 3,
+      "modelo": null,
+      "motivo": "escada esgotada: tipo implementar -> sonnet; tentativa 3: +2 degrau(s); passou do topo da escada",
+      "untracked_antes": []
+    },
+    "F01/T03": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F01/T04": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F02/T01": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F02/T02": {
+      "status": "bloqueada",
+      "tentativas": 2,
+      "modelo": null,
+      "motivo": "pedido_de_mudanca",
+      "untracked_antes": []
+    },
+    "F02/T03": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F02/T04": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F03/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F03/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F03/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F04/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F04/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F04/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F05/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F05/T02": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F05/T03": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F01b/T01": {
+      "status": "bloqueada",
+      "tentativas": 2,
+      "modelo": null,
+      "motivo": "pedido_de_mudanca",
+      "untracked_antes": []
+    },
+    "F01c/T01": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F02b/T01": {
+      "status": "validada",
+      "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    }
+  },
+  "pedidos": [
+    {
+      "fase": "F01b",
+      "tarefa": "T01",
+      "texto": "tests/relatos/test_periodo.py precisa de funções de teste, e o `checar` acusa cada `test_*` como \"simbolo_fora\" (exportado fora de nos_alvo e da bíblia). O projeto usa a convenção `_test_*` (pytest.ini: python_functions = test_* _test_*, como em test_datas.py), mas o classificador de permissões bloqueou a escrita com esse padrão por considerá-lo um drible do checker. Pedido: incluir os testes de test_periodo.py nos nós-alvo da tarefa, ou fazer o `checar` ignorar funções de teste, ou o usuário aprovar explicitamente a convenção `_test_*`."
+    },
+    {
+      "fase": "F02",
+      "tarefa": "T02",
+      "texto": "O nó-alvo scripts/python/relatos/config.py é ignorado pela regra `config.py` na linha 17 do .gitignore (confirmado com git check-ignore -v), por isso nunca entra no commit. Correção: incluir .gitignore nos arquivos permitidos da tarefa, para acrescentar `!scripts/python/relatos/config.py`, ou renomear o módulo (ex.: ajustes.py) nos nós-alvo. Observação: há uma cópia ignorada de scripts/python/relatos/config.py no disco, da tentativa 1, que o descarte não removeu."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "F01",
+ "titulo": "Datas ISO e testes",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "Pacote relatos com datas ISO e base do pytest",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/datas.py",
+    "scripts/python/relatos/datas.py#semana_iso",
+    "scripts/python/relatos/datas.py#rotulo_semana",
+    "scripts/python/relatos/datas.py#dia_semana_iso",
+    "scripts/python/relatos/datas.py#dia_do_ano",
+    "scripts/python/relatos/datas.py#semanas_no_ano"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/__init__.py",
+    "scripts/python/relatos/datas.py",
+    "pytest.ini",
+    "tests/relatos/test_datas.py"
+   ],
+   "criterios_aceite": [
+    "pytest.ini na raiz com pythonpath = scripts/python e testpaths = tests; `pytest -q` na raiz passa sem banco nem rede",
+    "semana_iso(date(2025,12,29)) == (2026, 1); rotulo_semana(date(2027,1,1)) == '2026-W53'; semanas_no_ano(2026) == 53",
+    "dia_semana_iso: segunda = 1, domingo = 7; dia_do_ano(date(2024,12,31)) == 366",
+    "Nenhum uso de strftime('%U') ou '%V' em datas.py; só date.isocalendar()/isoweekday()"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T02",
+   "titulo": "Períodos dos relatos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/periodo.py",
+    "scripts/python/relatos/periodo.py#periodo",
+    "scripts/python/relatos/periodo.py#referencia_padrao"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/periodo.py",
+    "tests/relatos/test_periodo.py"
+   ],
+   "criterios_aceite": [
+    "periodo('semanal', date(2026,1,1)) == (date(2025,12,29), date(2026,1,4), '2026-W01')",
+    "periodo('mensal', date(2026,2,10)) cobre 2026-02-01 a 2026-02-28; 'anual' cobre 1/jan a 31/dez; 'diario' devolve o próprio dia",
+    "tipo inválido levanta ValueError",
+    "referencia_padrao: hoje para diario/semanal; ontem para mensal/anual (ex.: 2027-01-01 anual → 2026-12-31)"
+   ],
+   "depende_de": [
+    "T01"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "Calendário e data padrão em ISO",
+   "tipo_tarefa": "refator-mecanico",
+   "nos_alvo": [
+    "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+    "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+    "scripts/python/generate_calendar.py",
+    "scripts/python/generate_calendar.py#generate_calendar_csv"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/gerar_data_padrao.py",
+    "scripts/python/Gerador_de_Calendário.py",
+    "scripts/python/generate_calendar.py"
+   ],
+   "criterios_aceite": [
+    "Nenhum '%U' nos três arquivos; a semana vem de relatos.datas.semana_iso",
+    "Coluna de dia da semana usa isoweekday (segunda = 1 ... domingo = 7) em Gerador_de_Calendário.py e generate_calendar.py; fim de semana = dia_semana >= 6",
+    "Lógica de dias-alvo de calculate_goal_target ajustada ao novo número dos dias, se depender dele",
+    "`pytest -q` continua passando"
+   ],
+   "depende_de": [
+    "T01"
+   ],
+   "risco": "medio"
+  },
+  {
+   "id": "T04",
+   "titulo": "Semana ISO no beeplanner.js",
+   "tipo_tarefa": "implementar-simples",
+   "nos_alvo": [
+    "demo/view/beeplanner.js",
+    "demo/view/beeplanner.js#semanaIso"
+   ],
+   "arquivos_permitidos": [
+    "demo/view/beeplanner.js"
+   ],
+   "criterios_aceite": [
+    "Função global semanaIso(data) devolve {ano, semana} ISO 8601 (29/12/2025 → 2026 semana 1; 01/01/2027 → 2026 semana 53)",
+    "calcularDataPadrao usa semanaIso no campo semana e em dataExtensa; comentários sobre %U removidos",
+    "Nenhuma página quebra: atualizarCabecalhoData segue preenchendo #data-extenso"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  }
+ ]
+}

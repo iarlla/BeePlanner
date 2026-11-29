@@ -31,6 +31,9 @@ data/processed/*
 !data/seeds/
 !data/seeds/.gitkeep
 
+# Exceção: versionar o plano e o estado do orq (o cache segue ignorado por .orchestrator/.gitignore)
+!.orchestrator/**/*.json
+
 # --- IDEs e Editores ---
 .vscode/
 .idea/

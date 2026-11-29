@@ -1,0 +1,8 @@
+{
+  "base_branch": "main",
+  "orcamento_fatia": 3000,
+  "testes": {
+    "comando": "venv/bin/python -m pytest -q"
+  },
+  "roteamento": {}
+}

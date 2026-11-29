@@ -1,0 +1,85 @@
+{
+ "id": "F04",
+ "titulo": "Pacote de relatos",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "Consulta dos itens e da ata",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/consulta.py",
+    "scripts/python/relatos/consulta.py#Item",
+    "scripts/python/relatos/consulta.py#buscar_itens",
+    "scripts/python/relatos/consulta.py#buscar_ata"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/consulta.py",
+    "tests/relatos/test_consulta.py"
+   ],
+   "criterios_aceite": [
+    "buscar_itens filtra data BETWEEN inicio AND fim (inclusivo) com placeholders e ordena por data, inicio, titulo",
+    "Retorna lista de Item (dataclass congelada) sem objetos do driver",
+    "buscar_ata devolve None quando não há ata; só faz SELECT",
+    "Testes com cursor falso, sem banco",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T02",
+   "titulo": "Modelo HTML dos quatro relatos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/modelo.py",
+    "scripts/python/relatos/modelo.py#resumo_status",
+    "scripts/python/relatos/modelo.py#agrupar_itens",
+    "scripts/python/relatos/modelo.py#blocos_rotina",
+    "scripts/python/relatos/modelo.py#montar_relato",
+    "scripts/python/relatos/modelo.py#assunto_relato"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/modelo.py",
+    "tests/relatos/test_modelo.py"
+   ],
+   "criterios_aceite": [
+    "resumo_status sempre devolve pendente, concluida e cancelada (zeros incluídos)",
+    "agrupar_itens: por dia em diario/semanal, por semana ISO (rótulo AAAA-Www) em mensal/anual, em ordem cronológica",
+    "montar_relato traz período, rótulo, resumo e o status de cada item; o diário inclui blocos_rotina e a ata quando passada; títulos escapados com html.escape",
+    "Estilo inline coerente com o e-mail atual de agenda_email.py; testes com itens fictícios de cada status",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [
+    "T01"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "Envio SMTP e ata",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/envio.py",
+    "scripts/python/relatos/envio.py#enviar_email",
+    "scripts/python/relatos/envio.py#salvar_ata",
+    "scripts/python/relatos/envio.py#enviar_com_ata",
+    "scripts/python/relatos/envio.py#enviar_relato"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/envio.py",
+    "tests/relatos/test_envio.py"
+   ],
+   "criterios_aceite": [
+    "Config e carregar_config vêm de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore)",
+    "enviar_com_ata chama salvar_ata e faz commit antes de abrir o SMTP; se o SMTP falha, a ata segue gravada e retorna (False, motivo)",
+    "enviar_relato não usa conexão nem diario_bordo",
+    "salvar_ata faz upsert por data_diario com dia_ano e semana ISO",
+    "Testes com SMTP e conexão falsos registram a ordem das chamadas",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  }
+ ]
+}

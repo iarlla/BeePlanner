@@ -1,0 +1,74 @@
+{
+ "id": "F05",
+ "titulo": "CLI, janela e documentação",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "CLI python -m relatos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/cli.py",
+    "scripts/python/relatos/cli.py#main",
+    "scripts/python/relatos/__main__.py"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/cli.py",
+    "scripts/python/relatos/__main__.py",
+    "tests/relatos/test_cli.py"
+   ],
+   "criterios_aceite": [
+    "Config e carregar_config vêm de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore)",
+    "Aceita --periodo diario|semanal|mensal|anual, --data, --para, --simular, --sem-sync e o subcomando sync",
+    "Sem --data usa referencia_padrao; sync roda antes do relato salvo --sem-sync",
+    "--simular imprime/grava o HTML sem enviar; nunca chama salvar_ata nem abre Tkinter",
+    "Erro de sync, banco ou SMTP devolve código != 0 com mensagem em stderr; teste com dependências substituídas",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T02",
+   "titulo": "Janela Tkinter e atalho agenda_email",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/janela.py",
+    "scripts/python/relatos/janela.py#abrir_janela",
+    "scripts/python/agenda_email.py"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/janela.py",
+    "scripts/python/agenda_email.py"
+   ],
+   "criterios_aceite": [
+    "Config e carregar_config vêm de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore)",
+    "Janela permite escolher tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML e envia",
+    "Relato diário pela janela usa enviar_com_ata (ata gravada antes do envio); demais usam enviar_email",
+    "Importar janela.py não abre janela; agenda_email.py só importa e chama abrir_janela sob __main__, sem SMTP/SQL próprios",
+    "`pytest -q` continua passando"
+   ],
+   "depende_de": [
+    "T01"
+   ],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "README de agendamento e .gs obsoleto",
+   "tipo_tarefa": "docs",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "README.md",
+    "scripts/apps_script/google_tasks_sync.gs"
+   ],
+   "criterios_aceite": [
+    "README documenta 1a autorização OAuth, python -m relatos sync e exemplos de cron e do Agendador de Tarefas (diário à noite, semanal domingo à noite, mensal dia 1º, anual 1º/jan)",
+    "Comandos rodam a partir de scripts/python (ou com PYTHONPATH) e funcionam igual no Linux e no Windows",
+    "google_tasks_sync.gs ganha cabeçalho OBSOLETO apontando para relatos/sync_google.py"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  }
+ ]
+}

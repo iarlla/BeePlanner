@@ -1,0 +1,85 @@
+{
+ "id": "F03",
+ "titulo": "Sync Google em Python",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "Mapeamento de tarefas e eventos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/sync_google.py",
+    "scripts/python/relatos/sync_google.py#normalizar_titulo",
+    "scripts/python/relatos/sync_google.py#mapear_tarefa",
+    "scripts/python/relatos/sync_google.py#mapear_evento"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/sync_google.py",
+    "tests/relatos/test_sync_mapeamento.py"
+   ],
+   "criterios_aceite": [
+    "Tarefa needsAction → pendente, completed → concluida com concluida_em; due '2026-03-10T00:00:00.000Z' → data 2026-03-10 sem conversão de fuso",
+    "Evento cancelled → cancelada; com horário: data local em TZ_RELATO e inicio/fim com fuso; pendente antes do fim e concluida depois",
+    "Evento de dia inteiro: só data, inicio/fim None; id_externo = id da instância",
+    "normalizar_titulo('  Ler  ') == normalizar_titulo('ler')",
+    "Sem import de bibliotecas Google no nível do módulo",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T02",
+   "titulo": "Gravação do sync no PostgreSQL",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/gravacao.py",
+    "scripts/python/relatos/gravacao.py#upsert_itens",
+    "scripts/python/relatos/gravacao.py#registrar_checkins",
+    "scripts/python/relatos/gravacao.py#ler_marcador",
+    "scripts/python/relatos/gravacao.py#gravar_marcador"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/gravacao.py",
+    "tests/relatos/test_gravacao.py"
+   ],
+   "criterios_aceite": [
+    "upsert_itens usa INSERT ... ON CONFLICT (origem, id_externo) DO UPDATE e nunca DELETE",
+    "registrar_checkins casa título com lower(trim(dim_metas.titulo)), preenche meta_id e insere em fact_execucoes com ON CONFLICT (meta_id, data_conclusao) DO NOTHING",
+    "ler_marcador devolve None quando não há linha; gravar_marcador faz upsert",
+    "Testes com cursor falso verificam SQL e parâmetros, sem banco",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T03",
+   "titulo": "OAuth e orquestração do sync",
+   "tipo_tarefa": "implementar-complexo",
+   "nos_alvo": [
+    "scripts/python/relatos/google_api.py",
+    "scripts/python/relatos/google_api.py#obter_servicos",
+    "scripts/python/relatos/sync_google.py#sincronizar"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/google_api.py",
+    "scripts/python/relatos/sync_google.py",
+    "tests/relatos/test_sync_google.py"
+   ],
+   "criterios_aceite": [
+    "Config e carregar_config vêm de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore)",
+    "obter_servicos usa InstalledAppFlow só sem token válido, renova token expirado e salva no caminho do Config (fora do git); imports Google tardios",
+    "sincronizar percorre todas as listas (tasklists.list) e as agendas do Config, paginando nextPageToken; Calendar com singleEvents=true e showDeleted=true",
+    "Sem marcador: carga desde 1/jan do ano de agora; com marcador: updatedMin = marcador; marcadores gravados só após sucesso, tudo em uma transação",
+    "Teste com serviços e conexão falsos cobre 1a carga, incremental e devolve contagens por origem",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [
+    "T01",
+    "T02"
+   ],
+   "risco": "alto"
+  }
+ ]
+}

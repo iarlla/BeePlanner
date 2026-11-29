@@ -1,0 +1,15 @@
+{"id": "F02b", "titulo": "Configuração e conexão dos relatos (configuracao.py)", "nivel": "padrao", "tarefas": [
+ {"id": "T01", "titulo": "Configuração (configuracao.py) e conexão dos relatos", "tipo_tarefa": "implementar",
+  "nos_alvo": ["scripts/python/relatos/configuracao.py", "scripts/python/relatos/configuracao.py#carregar_config", "scripts/python/relatos/configuracao.py#Config", "scripts/python/relatos/banco.py", "scripts/python/relatos/banco.py#conectar"],
+  "arquivos_permitidos": ["scripts/python/relatos/configuracao.py", "scripts/python/relatos/banco.py", "tests/relatos/test_configuracao.py", "scripts/python/relatos/config.py"],
+  "criterios_aceite": [
+   "Config (dataclass congelada) e carregar_config ficam em scripts/python/relatos/configuracao.py; nenhum módulo do repositório importa relatos.config",
+   "O .gitignore não é alterado; `git check-ignore scripts/python/relatos/configuracao.py tests/relatos/test_configuracao.py` não lista nada e os arquivos aparecem no `git status`",
+   "O resto ignorado scripts/python/relatos/config.py (da tentativa anterior) é apagado ou movido para configuracao.py",
+   "carregar_config(env) com dict fictício: EMAIL_DESTINATARIO 'a@x, b@y' vira ['a@x','b@y']; sem ele usa EMAIL_DEFAULT_DESTINATARY",
+   "TZ_RELATO padrão America/Sao_Paulo resolvido em ZoneInfo; GOOGLE_CALENDARIOS vira lista (padrão ['primary'])",
+   "banco.py importa Config de relatos.configuracao e psycopg2 só dentro de conectar; importar o módulo não exige o driver",
+   "Testes rodam sem .env real",
+   "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"],
+  "depende_de": [], "risco": "baixo"}
+]}

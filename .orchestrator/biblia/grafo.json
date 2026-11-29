@@ -1,0 +1,2507 @@
+{
+  "versao": 1,
+  "nos": [
+    {
+      "intencao": "Módulo JS compartilhado pelas páginas index, dashboard, metas, tarefas e roda-da-vida. Centraliza funções comuns, inclusive a data do cabeçalho com semana ISO 8601 (semanaIso), igual ao Python.",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "3703326865989cffb66d1042aca8bf853c328034148a7e0bffd1a3b0e4d21b9a",
+      "id": "demo/view/beeplanner.js",
+      "tipo": "modulo",
+      "arquivo": "demo/view/beeplanner.js",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Script de carga que lê metas_12_areas.csv e popula o PostgreSQL (dim_subcategorias/dim_metas com subcategoria_id), com conexão pelo .env.",
+      "status": "implementado",
+      "fase": "F02",
+      "origem": "indexado",
+      "hash": "69b0e7d6b02d721836348d3d6c0c88347781685998aa7530c08f8b072cac6d00",
+      "id": "scripts/daily_ops/seed_from_csv.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/daily_ops/seed_from_csv.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Executa a carga do CSV numa transação no Postgres: resolve a subcategoria de cada área e insere as metas em dim_metas.subcategoria_id; rollback em erro.",
+      "status": "implementado",
+      "fase": "F02",
+      "origem": "indexado",
+      "hash": "69b0e7d6b02d721836348d3d6c0c88347781685998aa7530c08f8b072cac6d00",
+      "id": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "tipo": "funcao",
+      "arquivo": "scripts/daily_ops/seed_from_csv.py",
+      "assinatura": "def rodar_seed(conn=None, caminho_csv='metas_12_areas.csv') -> None",
+      "exportado": true
+    },
+    {
+      "intencao": "Módulo que gera a dimensão de calendário do ano e calcula a quantidade de dias-alvo de cada meta a partir da frequência declarada.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a36fa8dc045bf3c336852826b0e0f498d2d54a4ac012e9aabea7e0c085caf579",
+      "id": "scripts/python/Gerador_de_Calendário.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/Gerador_de_Calendário.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Gera um DataFrame com um registro por dia entre dois anos, com ano, mês, dia da semana ISO (1 = segunda ... 7 = domingo) e flag de fim de semana, base para o cálculo das metas.",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "a36fa8dc045bf3c336852826b0e0f498d2d54a4ac012e9aabea7e0c085caf579",
+      "id": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/Gerador_de_Calendário.py",
+      "assinatura": "def generate_calendar_dimension(year_start, year_end)",
+      "exportado": true
+    },
+    {
+      "intencao": "Calcula quantos dias uma meta deve ser cumprida no ano: metas diárias contam todos os dias do calendário, e metas semanais contam os dias da semana citados no detalhe.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a36fa8dc045bf3c336852826b0e0f498d2d54a4ac012e9aabea7e0c085caf579",
+      "id": "scripts/python/Gerador_de_Calendário.py#calculate_goal_target",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/Gerador_de_Calendário.py",
+      "assinatura": "def calculate_goal_target(meta_row, calendar_df, year=2026)",
+      "exportado": true
+    },
+    {
+      "intencao": "Atalho mantido por compatibilidade: abre a janela de relatos (relatos.janela.abrir_janela). Sem lógica própria de HTML, banco ou SMTP.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "OBSOLETA: lógica movida para scripts/python/relatos/datas.py#dia_do_ano na F05; remover do agenda_email.py e da bíblia.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py#obter_dia_do_ano",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": "def obter_dia_do_ano()",
+      "exportado": true
+    },
+    {
+      "intencao": "OBSOLETA: lógica movida para scripts/python/relatos/datas.py na F05; remover do agenda_email.py e da bíblia.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py#obter_data_formatada",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": "def obter_data_formatada()",
+      "exportado": true
+    },
+    {
+      "intencao": "OBSOLETA: lógica movida para scripts/python/relatos/modelo.py na F05; remover do agenda_email.py e da bíblia.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py#criar_template_mensagem",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": "def criar_template_mensagem()",
+      "exportado": true
+    },
+    {
+      "intencao": "OBSOLETA: lógica movida para scripts/python/relatos/envio.py#salvar_ata na F05; remover do agenda_email.py e da bíblia.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py#salvar_no_banco",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": "def salvar_no_banco(texto_html)",
+      "exportado": true
+    },
+    {
+      "intencao": "OBSOLETA: lógica movida para scripts/python/relatos/envio.py#enviar_com_ata na F05; remover do agenda_email.py e da bíblia.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py#processar_envio",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": "def processar_envio(destinatario, assunto, mensagem_html)",
+      "exportado": true
+    },
+    {
+      "intencao": "OBSOLETA: lógica movida para scripts/python/relatos/janela.py na F05; remover do agenda_email.py e da bíblia.",
+      "status": "implementado",
+      "fase": "F05",
+      "origem": "indexado",
+      "hash": "7c54792235279db7379a71c5c43af378e7add445ad07c202c1976e2e649366ad",
+      "id": "scripts/python/agenda_email.py#acao_botao_enviar",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/agenda_email.py",
+      "assinatura": "def acao_botao_enviar()",
+      "exportado": true
+    },
+    {
+      "intencao": "Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e o calendário gerado em CSV.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a5b6edceb2f6c4a7d3acb69086355e882fd8db0ddf9c86806f83fc84a2c6cf36",
+      "id": "scripts/python/calc_metas_2026.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/calc_metas_2026.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Lê o CSV de metas e o calendário, filtra o ano de 2026 e calcula a quantidade-alvo de cada meta conforme a frequência e os dias da semana citados.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a5b6edceb2f6c4a7d3acb69086355e882fd8db0ddf9c86806f83fc84a2c6cf36",
+      "id": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/calc_metas_2026.py",
+      "assinatura": "def calculate_targets(notion_csv, calendar_csv)",
+      "exportado": true
+    },
+    {
+      "intencao": "Módulo Flet que desenha a roda da vida em formato de teia de aranha, com quantidade de eixos variável conforme as áreas cadastradas.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "8b6b8c96fdc5e51039c22511b6cf4e1ab653e819226d394618b6fe60a238a6be",
+      "id": "scripts/python/desenhar_roda_dinamica.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/desenhar_roda_dinamica.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Desenha o polígono de fundo da roda com n eixos (mínimo de 3) e os elementos de cada área, a partir do centro e raio informados.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "8b6b8c96fdc5e51039c22511b6cf4e1ab653e819226d394618b6fe60a238a6be",
+      "id": "scripts/python/desenhar_roda_dinamica.py#desenhar_roda_dinamica",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/desenhar_roda_dinamica.py",
+      "assinatura": "def desenhar_roda_dinamica(quantidade_eixos, raio=100, centro_x=150, centro_y=150)",
+      "exportado": true
+    },
+    {
+      "intencao": "Script que gera o CSV da dimensão de calendário para um intervalo de anos, com dia da semana ISO (segunda = 1 ... domingo = 7) e flags de fim de semana e ano bissexto.",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "1c8ee6e3303fe38abaea0ea76866ca4e28cccb4ae9f65baf61722b59ad18723e",
+      "id": "scripts/python/generate_calendar.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/generate_calendar.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Cria o DataFrame diário do intervalo, adiciona data, dia da semana ISO (segunda = 1 ... domingo = 7), fim de semana e bissexto, e salva o resultado em CSV.",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "1c8ee6e3303fe38abaea0ea76866ca4e28cccb4ae9f65baf61722b59ad18723e",
+      "id": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/generate_calendar.py",
+      "assinatura": "def generate_calendar_csv(start_year, end_year, filename=\"dim_calendario.csv\")",
+      "exportado": true
+    },
+    {
+      "intencao": "Módulo utilitário que formata a data e hora atuais em português do Brasil, tentando configurar a localidade pt_BR para os nomes de dias e meses.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "e946afd419f52bea3ad2a9a467a511f789cc54fe450025575cd6c35b775966af",
+      "id": "scripts/python/gerar_data_padrao.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/gerar_data_padrao.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": "Define a localidade pt_BR (fallback 'Portuguese_Brazil' no Windows) e retorna data e hora atuais formatadas, com semana ISO via relatos.datas (sem %U).",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "e946afd419f52bea3ad2a9a467a511f789cc54fe450025575cd6c35b775966af",
+      "id": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/gerar_data_padrao.py",
+      "assinatura": "def formatar_data_hora_atual()",
+      "exportado": true
+    },
+    {
+      "id": "regra:alvo-75-porcento",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "A meta anual é cumprida com 75% dos dias-alvo: alvo_75_percent = round(total_dias_100 * 0.75).",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:dias-alvo-por-frequencia",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "total_dias_100 vem da frequência: diária conta todos os dias do ano; semanal conta só os dias da semana citados no detalhe da meta.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:uma-ata-por-dia",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Só existe um diário de bordo por data; reenviar no mesmo dia atualiza a ata (upsert por data_diario).",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:salvar-antes-de-enviar",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Na janela, o diário é gravado no banco antes do envio SMTP, para não perder o registro se o e-mail falhar. O envio automático não grava ata.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:um-checkin-por-meta-dia",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "No máximo uma execução por meta por dia (UNIQUE meta_id, data_conclusao) em fact_execucoes.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:roda-3-a-12-eixos",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "A roda da vida (teia de aranha) tem de 3 a 12 eixos, um por área cadastrada; abaixo de 3 não se desenha polígono.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:semana-do-ano-domingo",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "OBSOLETA: substituída por regra:semana-iso (relatos periódicos). Não usar %U; remover este nó após a fase F01.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:dia-semana-domingo-zero",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "OBSOLETA: substituída por regra:dia-semana-iso (segunda = 1 ... domingo = 7). Remover este nó após a fase F01.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:diario-bordo",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Tabela PostgreSQL diario_bordo: uma ata diária com data, dia do ano e semana ISO, texto HTML e campos futuros de sentimento e tags. Gravada só pela janela.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:dim-metas",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Dimensão de metas: título, eixo/subcategoria, frequência, nível de realidade, total_dias_100 e alvo_75_percent.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:fact-execucoes",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Fato de execuções: check-in de uma meta numa data, com fonte de origem (padrão Google Tasks); alimentado pelo sync quando uma tarefa concluída casa com o título da meta.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:dim-calendario",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Dimensão de tempo: um registro por dia com ano, mês, dia da semana ISO (1=seg ... 7=dom, via ISODOW), fim de semana e bissexto.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:dim-frequencias",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Catálogo de frequências das metas (diária, semanal, mensal...) usado no cálculo dos dias-alvo.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:configuracao-roda",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Configuração mestre da roda da vida (nome, mínimo e máximo de eixos) e seus eixos em dim_eixos (schema QUADRANTE). O seed no Postgres deixa de gravá-la e usa dim_metas.subcategoria_id.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:csv-metas-notion",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "CSV exportado do Notion (data/raw/notion_metas_export.csv): colunas Meta, Categoria, Frequência (ex.: '2 Semanal'), Roda da vida, Status, Week/day/month etc.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:csv-dim-calendario",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "CSV dim_calendario.csv gerado por generate_calendar: data, ano, mês, dia da semana ISO (segunda=1 ... domingo=7), fim de semana, bissexto.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:csv-metas-12-areas",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "CSV metas_12_areas.csv consumido pelo seed: area, titulo, frequencia_id, total_dias_100, alvo_75_percent.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:email-agenda-diaria",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Variante diária de contrato:email-relato-periodico: cabeçalho de data ISO, blocos de rotina por período e espaço da ata do dia, enviado via SMTP com credenciais do .env.",
+      "status": "implementado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:semana-iso",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Semana do ano é ISO 8601 (início na segunda; semana 1 contém a 1a quinta). Python usa date.isocalendar() (nunca %U/%V), SQL usa ISOYEAR/IW, JS usa semanaIso própria; rótulo AAAA-Www.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:dia-semana-iso",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Dia da semana é ISO: segunda = 1 ... domingo = 7 (Python isoweekday, SQL ISODOW), no calendário gerado, no CSV e no banco.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:periodos-relato",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Períodos dos relatos: diário = o dia; semanal = semana ISO de segunda a domingo; mensal = o mês civil; anual = o ano civil. Filtro sempre pela data local em TZ_RELATO.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:status-itens-agenda",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Status: Tasks needsAction→pendente, completed→concluida; Calendar cancelled→cancelada, demais pendente até o fim do evento e concluida depois.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:data-local-itens",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Tarefas e eventos de dia inteiro guardam só data (prazo do Tasks: parte de data sem converter fuso); eventos com horário guardam data local em TZ_RELATO mais inicio/fim com fuso.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:checkin-meta-por-titulo",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Tarefa concluída cujo título (trim, sem diferenciar maiúsculas) é igual a dim_metas.titulo gera check-in em fact_execucoes e preenche meta_id, respeitando um check-in por meta/dia.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:sync-upsert-sem-apagar",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Sync grava por upsert em (origem, id_externo); cancelamentos e conclusões só atualizam status; nada é apagado. 1a carga desde 1/jan do ano corrente, depois incremental pelo marcador salvo.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:automatico-nao-grava-ata",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Só a janela grava a ata em diario_bordo (antes do envio). O envio pela CLI nunca grava nem sobrescreve a ata; no diário, a ata existente entra só como leitura.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "regra:sync-antes-do-relato",
+      "tipo": "regra",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "A CLI de relatos roda o sync do Google antes de montar o relato, salvo com --sem-sync; falha do sync ou do envio dá código de saída diferente de zero.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:itens-agenda",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Tabela fact_itens_agenda: tarefas e eventos do Google (origem, id_externo único por origem, tipo, titulo, data local, inicio/fim, status, concluida_em, meta_id, atualizado_em). Uma linha por ocorrência de evento recorrente.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "entidade:sync-google-estado",
+      "tipo": "entidade",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Tabela de marcadores do sync (uma linha por fonte: lista de tarefas ou agenda), com o instante/sync token da última execução para o modo incremental.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:email-relato-periodico",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "E-mail HTML de relato diário/semanal/mensal/anual: cabeçalho com período e rótulo ISO, resumo de contagem por status, itens agrupados por dia (diário/semanal) ou semana (mensal/anual); o diário mantém rotina e ata.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:cli-relatos",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "python -m relatos --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m relatos sync. --simular gera HTML sem enviar; erro → saída != 0.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:env-relatos",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "Chaves do .env: DB_*, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_DESTINATARIO (lista por vírgula), TZ_RELATO (padrão America/Sao_Paulo), GOOGLE_CALENDARIOS (agendas extras), caminho do token OAuth fora do git.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:api-google",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via OAuth de app instalado.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "demo/view/beeplanner.js#semanaIso",
+      "tipo": "funcao",
+      "arquivo": "demo/view/beeplanner.js",
+      "assinatura": "function semanaIso(data: Date): {ano: number, semana: number}",
+      "intencao": "Calcula ano e semana ISO 8601 de uma data local (quinta da semana define o ano), usada no cabeçalho em vez de %U.",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "planejado",
+      "hash": "3703326865989cffb66d1042aca8bf853c328034148a7e0bffd1a3b0e4d21b9a",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/datas.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/datas.py",
+      "assinatura": null,
+      "intencao": "Funções de data ISO 8601 compartilhadas por todo o Python do BeePlanner: semana, rótulo, dia da semana e dia do ano.",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "60bc460643254f66b489b778539e919c46d9b1a12a38ed427455b4ef02fd81b8",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/datas.py#semana_iso",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/datas.py",
+      "assinatura": "def semana_iso(d: date) -> tuple[int, int]",
+      "intencao": "Devolve (ano ISO, semana ISO) via date.isocalendar().",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "60bc460643254f66b489b778539e919c46d9b1a12a38ed427455b4ef02fd81b8",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/datas.py#rotulo_semana",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/datas.py",
+      "assinatura": "def rotulo_semana(d: date) -> str",
+      "intencao": "Rótulo da semana ISO no formato AAAA-Www (ex.: 2026-W48).",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "60bc460643254f66b489b778539e919c46d9b1a12a38ed427455b4ef02fd81b8",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/datas.py#dia_semana_iso",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/datas.py",
+      "assinatura": "def dia_semana_iso(d: date) -> int",
+      "intencao": "Dia da semana ISO, segunda = 1 ... domingo = 7 (isoweekday).",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "60bc460643254f66b489b778539e919c46d9b1a12a38ed427455b4ef02fd81b8",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/datas.py#dia_do_ano",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/datas.py",
+      "assinatura": "def dia_do_ano(d: date) -> int",
+      "intencao": "Número do dia no ano civil (1 a 366).",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "60bc460643254f66b489b778539e919c46d9b1a12a38ed427455b4ef02fd81b8",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/datas.py#semanas_no_ano",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/datas.py",
+      "assinatura": "def semanas_no_ano(ano: int) -> int",
+      "intencao": "Quantidade de semanas ISO do ano (52 ou 53; 2026 tem 53).",
+      "status": "implementado",
+      "fase": "F01",
+      "origem": "indexado",
+      "hash": "60bc460643254f66b489b778539e919c46d9b1a12a38ed427455b4ef02fd81b8",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/periodo.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/periodo.py",
+      "assinatura": null,
+      "intencao": "Cálculo dos períodos dos relatos (diário, semanal ISO, mensal, anual) e da referência padrão do agendamento.",
+      "status": "implementado",
+      "fase": "F01c",
+      "origem": "indexado",
+      "hash": "256a3b6564e9d918cec3ad950f80ba43fabd14b724ebd472a8e62a448ae9014a",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/periodo.py#periodo",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/periodo.py",
+      "assinatura": "def periodo(tipo: str, referencia: date) -> tuple[date, date, str]",
+      "intencao": "Devolve início, fim (inclusivos) e rótulo do período que contém a referência; rejeita tipo inválido com ValueError.",
+      "status": "implementado",
+      "fase": "F01c",
+      "origem": "indexado",
+      "hash": "256a3b6564e9d918cec3ad950f80ba43fabd14b724ebd472a8e62a448ae9014a",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/periodo.py#referencia_padrao",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/periodo.py",
+      "assinatura": "def referencia_padrao(tipo: str, hoje: date) -> date",
+      "intencao": "Data de referência do período que terminou: hoje para diário e semanal (rodam à noite), ontem para mensal e anual (rodam no dia 1º).",
+      "status": "implementado",
+      "fase": "F01c",
+      "origem": "indexado",
+      "hash": "256a3b6564e9d918cec3ad950f80ba43fabd14b724ebd472a8e62a448ae9014a",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/config.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/config.py",
+      "assinatura": null,
+      "intencao": "OBSOLETO: substituído por scripts/python/relatos/configuracao.py (config.py é ignorado pelo .gitignore). Remover da bíblia.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/config.py#carregar_config",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/config.py",
+      "assinatura": "def carregar_config(env: Mapping[str, str] | None = None) -> Config",
+      "intencao": "OBSOLETO: substituído por scripts/python/relatos/configuracao.py#carregar_config. Remover da bíblia.",
+      "status": "planejado",
+      "fase": null,
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/banco.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/banco.py",
+      "assinatura": null,
+      "intencao": "Conexão PostgreSQL única dos relatos, com import tardio do psycopg2 para os testes rodarem sem driver.",
+      "status": "implementado",
+      "fase": "F02b",
+      "origem": "indexado",
+      "hash": "a2cb6832a730f9b9f36236811f8a99154c942be61365deba513c966afdadb713",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/banco.py#conectar",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/banco.py",
+      "assinatura": "def conectar(config: Config)",
+      "intencao": "Abre conexão psycopg2 com as credenciais DB_* do Config.",
+      "status": "implementado",
+      "fase": "F02b",
+      "origem": "indexado",
+      "hash": "a2cb6832a730f9b9f36236811f8a99154c942be61365deba513c966afdadb713",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/sync_google.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/sync_google.py",
+      "assinatura": null,
+      "intencao": "Sincronização Google Tasks e Calendar para o PostgreSQL (substitui scripts/apps_script/google_tasks_sync.gs).",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/sync_google.py#normalizar_titulo",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/sync_google.py",
+      "assinatura": "def normalizar_titulo(titulo: str) -> str",
+      "intencao": "Normaliza título para casar com dim_metas.titulo: trim nas pontas e casefold.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/sync_google.py",
+      "assinatura": "def mapear_tarefa(tarefa: dict, lista_id: str) -> dict",
+      "intencao": "Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado).",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/sync_google.py",
+      "assinatura": "def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict",
+      "intencao": "Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim).",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/gravacao.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/gravacao.py",
+      "assinatura": null,
+      "intencao": "Escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/gravacao.py#upsert_itens",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/gravacao.py",
+      "assinatura": "def upsert_itens(conn, itens: list[dict]) -> int",
+      "intencao": "Grava itens por ON CONFLICT (origem, id_externo) DO UPDATE, sem apagar nada; devolve a quantidade gravada.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/gravacao.py",
+      "assinatura": "def registrar_checkins(conn, itens: list[dict]) -> int",
+      "intencao": "Para tarefas concluídas que casam com dim_metas.titulo, preenche meta_id e insere em fact_execucoes com ON CONFLICT DO NOTHING.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/gravacao.py#ler_marcador",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/gravacao.py",
+      "assinatura": "def ler_marcador(conn, fonte: str) -> datetime | None",
+      "intencao": "Lê o marcador da última sincronização da fonte; None na primeira execução.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/gravacao.py#gravar_marcador",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/gravacao.py",
+      "assinatura": "def gravar_marcador(conn, fonte: str, valor: datetime) -> None",
+      "intencao": "Grava (upsert) o marcador da fonte após sync bem-sucedido.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/google_api.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/google_api.py",
+      "assinatura": null,
+      "intencao": "Autenticação OAuth de app instalado e criação dos clientes Tasks/Calendar, com import tardio das bibliotecas Google.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/google_api.py#obter_servicos",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/google_api.py",
+      "assinatura": "def obter_servicos(config: Config) -> tuple[Any, Any]",
+      "intencao": "Carrega ou renova o token salvo fora do git (abre o navegador só na 1a vez) e devolve os serviços tasks v1 e calendar v3.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/sync_google.py#sincronizar",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/sync_google.py",
+      "assinatura": "def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]",
+      "intencao": "Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents), desde 1/jan ou desde o marcador, grava itens e check-ins e atualiza marcadores numa transação.",
+      "status": "planejado",
+      "fase": "F03",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/consulta.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/consulta.py",
+      "assinatura": null,
+      "intencao": "Leitura dos itens do período e da ata do dia no PostgreSQL, devolvendo dados simples para o modelo.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/consulta.py#Item",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/consulta.py",
+      "assinatura": "@dataclass(frozen=True) class Item: tipo, titulo, data, inicio, fim, status, origem",
+      "intencao": "Item simples de tarefa/evento consumido pelo modelo HTML, sem dependência de banco.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/consulta.py#buscar_itens",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/consulta.py",
+      "assinatura": "def buscar_itens(conn, inicio: date, fim: date) -> list[Item]",
+      "intencao": "Lê fact_itens_agenda com data entre inicio e fim (inclusivo), ordenado por data, início e título.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/consulta.py#buscar_ata",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/consulta.py",
+      "assinatura": "def buscar_ata(conn, dia: date) -> str | None",
+      "intencao": "Lê o texto da ata do dia em diario_bordo, só leitura.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/modelo.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/modelo.py",
+      "assinatura": null,
+      "intencao": "Montagem do HTML dos quatro tipos de relato, mantendo o estilo do e-mail atual; funções puras.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/modelo.py#resumo_status",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/modelo.py",
+      "assinatura": "def resumo_status(itens: list[Item]) -> dict[str, int]",
+      "intencao": "Conta itens por status (pendente, concluida, cancelada), sempre com as três chaves.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/modelo.py#agrupar_itens",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/modelo.py",
+      "assinatura": "def agrupar_itens(tipo: str, itens: list[Item]) -> list[tuple[str, list[Item]]]",
+      "intencao": "Agrupa por dia (diário/semanal) ou por semana ISO (mensal/anual), em ordem cronológica.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/modelo.py#blocos_rotina",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/modelo.py",
+      "assinatura": "def blocos_rotina() -> str",
+      "intencao": "HTML dos blocos de rotina por período do e-mail diário atual (manhã, tarde, noite) e espaço da ata.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/modelo.py#montar_relato",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/modelo.py",
+      "assinatura": "def montar_relato(tipo: str, inicio: date, fim: date, rotulo: str, itens: list[Item], ata_html: str | None = None) -> str",
+      "intencao": "Gera o HTML completo: cabeçalho com período e rótulo, resumo por status, itens agrupados com status; no diário inclui rotina e ata (leitura).",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/modelo.py#assunto_relato",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/modelo.py",
+      "assinatura": "def assunto_relato(tipo: str, rotulo: str) -> str",
+      "intencao": "Assunto do e-mail do relato, ex.: 'BeePlanner · Relato semanal 2026-W48'.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/envio.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/envio.py",
+      "assinatura": null,
+      "intencao": "Envio SMTP dos relatos e gravação da ata, separando o caminho da janela (grava antes) do automático (não grava).",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/envio.py#enviar_email",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/envio.py",
+      "assinatura": "def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None",
+      "intencao": "Envia o HTML por SMTP SSL com EMAIL_ADDRESS/EMAIL_APP_PASSWORD; levanta exceção em falha.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/envio.py#salvar_ata",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/envio.py",
+      "assinatura": "def salvar_ata(conn, dia: date, html: str) -> None",
+      "intencao": "Upsert da ata em diario_bordo por data_diario, com dia do ano e semana ISO.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/envio.py",
+      "assinatura": "def enviar_com_ata(conn, config: Config, para: list[str], assunto: str, html: str, dia: date) -> tuple[bool, str]",
+      "intencao": "Caminho da janela: grava a ata e só depois envia; se o envio falhar a ata fica salva e retorna (False, motivo).",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/envio.py#enviar_relato",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/envio.py",
+      "assinatura": "def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]",
+      "intencao": "Caminho automático: só envia, nunca toca em diario_bordo.",
+      "status": "planejado",
+      "fase": "F04",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/cli.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/cli.py",
+      "assinatura": null,
+      "intencao": "Linha de comando dos relatos e do sync, para o agendador (cron / Agendador de Tarefas); nunca abre janela.",
+      "status": "planejado",
+      "fase": "F05",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/cli.py#main",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/cli.py",
+      "assinatura": "def main(argv: list[str] | None = None) -> int",
+      "intencao": "Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código de erro.",
+      "status": "planejado",
+      "fase": "F05",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/__main__.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/__main__.py",
+      "assinatura": null,
+      "intencao": "Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.",
+      "status": "planejado",
+      "fase": "F05",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/janela.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/janela.py",
+      "assinatura": null,
+      "intencao": "Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata.",
+      "status": "planejado",
+      "fase": "F05",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/janela.py#abrir_janela",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/janela.py",
+      "assinatura": "def abrir_janela(config: Config | None = None) -> None",
+      "intencao": "Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata (diário) ou enviar_email.",
+      "status": "planejado",
+      "fase": "F05",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "scripts/python/relatos/__init__.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/__init__.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "c51d831c882ef4925b470d5901c5a4882ad8c847a62553d3deb9951c440577c0",
+      "id": "tests/relatos/test_datas.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_datas.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "7c0a2d40a3d11934b4c2c0b80f0827c061b4a835703b8bc22d4858add800cdb9",
+      "id": "tests/relatos/test_periodo.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_periodo.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b716d136bfbe2b98c8365a7c0ad85ec174b704478dd5046df174d3b569122984",
+      "id": "tests/test_seed_from_csv.py",
+      "tipo": "modulo",
+      "arquivo": "tests/test_seed_from_csv.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/configuracao.py",
+      "tipo": "modulo",
+      "arquivo": "scripts/python/relatos/configuracao.py",
+      "assinatura": null,
+      "intencao": "Leitura do .env para os relatos: banco, SMTP, destinatários, fuso do relato, agendas Google e caminho do token. Nome evita a regra `config.py` do .gitignore.",
+      "status": "implementado",
+      "fase": "F02b",
+      "origem": "indexado",
+      "hash": "74da4375eff4687e13be9eecff6bb175fc49ac59e5c4159942203c3466591fd9",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/configuracao.py#carregar_config",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/configuracao.py",
+      "assinatura": "def carregar_config(env: Mapping[str, str] | None = None) -> Config",
+      "intencao": "Monta o Config a partir do ambiente/.env, com TZ_RELATO padrão America/Sao_Paulo e EMAIL_DESTINATARIO separado por vírgula (fallback EMAIL_DEFAULT_DESTINATARY).",
+      "status": "implementado",
+      "fase": "F02b",
+      "origem": "indexado",
+      "hash": "74da4375eff4687e13be9eecff6bb175fc49ac59e5c4159942203c3466591fd9",
+      "exportado": true
+    },
+    {
+      "id": "scripts/python/relatos/configuracao.py#Config",
+      "tipo": "funcao",
+      "arquivo": "scripts/python/relatos/configuracao.py",
+      "assinatura": "class Config",
+      "intencao": "Configuração imutável dos relatos, recebida por banco, google_api, sync, envio e janela.",
+      "status": "implementado",
+      "fase": "F02b",
+      "origem": "indexado",
+      "hash": "74da4375eff4687e13be9eecff6bb175fc49ac59e5c4159942203c3466591fd9",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1f2e2e1cd75a78a51600607705b452c964ad9f2876be09c66fdf7f61c6850d62",
+      "id": "tests/relatos/test_configuracao.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_configuracao.py",
+      "assinatura": null,
+      "exportado": true
+    }
+  ],
+  "arestas": [
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "regra:dias-alvo-por-frequencia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#calculate_goal_target",
+      "para": "regra:dias-alvo-por-frequencia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "contrato:csv-metas-notion",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "contrato:csv-dim-calendario",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "para": "contrato:csv-dim-calendario",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "para": "regra:dia-semana-domingo-zero",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+      "para": "entidade:dim-calendario",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:csv-dim-calendario",
+      "para": "entidade:dim-calendario",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#salvar_no_banco",
+      "para": "entidade:diario-bordo",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#salvar_no_banco",
+      "para": "regra:uma-ata-por-dia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#processar_envio",
+      "para": "regra:salvar-antes-de-enviar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#processar_envio",
+      "para": "contrato:email-agenda-diaria",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#criar_template_mensagem",
+      "para": "contrato:email-agenda-diaria",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#obter_data_formatada",
+      "para": "regra:semana-do-ano-domingo",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "para": "regra:semana-do-ano-domingo",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "demo/view/beeplanner.js",
+      "para": "regra:semana-do-ano-domingo",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "contrato:csv-metas-12-areas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "entidade:configuracao-roda",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "entidade:dim-metas",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "regra:roda-3-a-12-eixos",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/desenhar_roda_dinamica.py#desenhar_roda_dinamica",
+      "para": "regra:roda-3-a-12-eixos",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:fact-execucoes",
+      "para": "entidade:dim-metas",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:fact-execucoes",
+      "para": "regra:um-checkin-por-meta-dia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:dim-metas",
+      "para": "entidade:dim-frequencias",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:dim-metas",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:csv-metas-12-areas",
+      "para": "entidade:dim-metas",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:csv-metas-notion",
+      "para": "entidade:dim-metas",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:configuracao-roda",
+      "para": "regra:roda-3-a-12-eixos",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "demo/view/beeplanner.js#semanaIso",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "demo/view/beeplanner.js",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+      "para": "regra:dia-semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "para": "regra:dia-semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "entidade:dim-calendario",
+      "para": "regra:dia-semana-iso",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#semana_iso",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#rotulo_semana",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#dia_semana_iso",
+      "para": "regra:dia-semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#semanas_no_ano",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "para": "scripts/python/relatos/datas.py#semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+      "para": "scripts/python/relatos/datas.py#dia_semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "para": "scripts/python/relatos/datas.py#dia_semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/periodo.py#periodo",
+      "para": "regra:periodos-relato",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/periodo.py#periodo",
+      "para": "scripts/python/relatos/datas.py#rotulo_semana",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/periodo.py",
+      "para": "scripts/python/relatos/datas.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/periodo.py#referencia_padrao",
+      "para": "regra:periodos-relato",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/config.py#carregar_config",
+      "para": "scripts/python/relatos/config.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/config.py#carregar_config",
+      "para": "contrato:env-relatos",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/banco.py#conectar",
+      "para": "contrato:env-relatos",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/banco.py",
+      "para": "scripts/python/relatos/config.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#normalizar_titulo",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#normalizar_titulo",
+      "para": "regra:checkin-meta-por-titulo",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "para": "regra:status-itens-agenda",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "para": "regra:data-local-itens",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "para": "contrato:api-google",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "para": "regra:status-itens-agenda",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "para": "regra:data-local-itens",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "para": "contrato:api-google",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#upsert_itens",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#upsert_itens",
+      "para": "entidade:itens-agenda",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#upsert_itens",
+      "para": "regra:sync-upsert-sem-apagar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "para": "entidade:fact-execucoes",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "para": "regra:checkin-meta-por-titulo",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "para": "regra:um-checkin-por-meta-dia",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#ler_marcador",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#ler_marcador",
+      "para": "entidade:sync-google-estado",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#gravar_marcador",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#gravar_marcador",
+      "para": "entidade:sync-google-estado",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/google_api.py#obter_servicos",
+      "para": "scripts/python/relatos/google_api.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/google_api.py#obter_servicos",
+      "para": "contrato:api-google",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/google_api.py#obter_servicos",
+      "para": "contrato:env-relatos",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/gravacao.py#upsert_itens",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/gravacao.py#ler_marcador",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/gravacao.py#gravar_marcador",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "regra:sync-upsert-sem-apagar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py",
+      "para": "scripts/python/relatos/google_api.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#Item",
+      "para": "scripts/python/relatos/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_itens",
+      "para": "scripts/python/relatos/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_itens",
+      "para": "entidade:itens-agenda",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_itens",
+      "para": "regra:periodos-relato",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_itens",
+      "para": "scripts/python/relatos/consulta.py#Item",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_ata",
+      "para": "scripts/python/relatos/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_ata",
+      "para": "entidade:diario-bordo",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#resumo_status",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#resumo_status",
+      "para": "regra:status-itens-agenda",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#agrupar_itens",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#agrupar_itens",
+      "para": "regra:semana-iso",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#agrupar_itens",
+      "para": "scripts/python/relatos/datas.py#rotulo_semana",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#blocos_rotina",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#blocos_rotina",
+      "para": "contrato:email-agenda-diaria",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#montar_relato",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#montar_relato",
+      "para": "contrato:email-relato-periodico",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#montar_relato",
+      "para": "scripts/python/relatos/modelo.py#resumo_status",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#montar_relato",
+      "para": "scripts/python/relatos/modelo.py#agrupar_itens",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#montar_relato",
+      "para": "scripts/python/relatos/modelo.py#blocos_rotina",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#assunto_relato",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#assunto_relato",
+      "para": "contrato:email-relato-periodico",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_email",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_email",
+      "para": "contrato:env-relatos",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_email",
+      "para": "contrato:email-relato-periodico",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#salvar_ata",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#salvar_ata",
+      "para": "entidade:diario-bordo",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#salvar_ata",
+      "para": "regra:uma-ata-por-dia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#salvar_ata",
+      "para": "scripts/python/relatos/datas.py#semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "para": "regra:salvar-antes-de-enviar",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "para": "scripts/python/relatos/envio.py#salvar_ata",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "para": "scripts/python/relatos/envio.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_relato",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_relato",
+      "para": "regra:automatico-nao-grava-ata",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_relato",
+      "para": "scripts/python/relatos/envio.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/cli.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "contrato:cli-relatos",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "regra:sync-antes-do-relato",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "regra:automatico-nao-grava-ata",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/periodo.py#periodo",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/periodo.py#referencia_padrao",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/sync_google.py#sincronizar",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/consulta.py#buscar_ata",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/modelo.py#montar_relato",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/envio.py#enviar_relato",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/config.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/banco.py#conectar",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/google_api.py#obter_servicos",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/__main__.py",
+      "para": "scripts/python/relatos/cli.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/janela.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/modelo.py#montar_relato",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/envio.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/periodo.py#periodo",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "regra:salvar-antes-de-enviar",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py",
+      "para": "scripts/python/relatos/janela.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/configuracao.py#carregar_config",
+      "para": "contrato:env-relatos",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/configuracao.py#Config",
+      "para": "contrato:env-relatos",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/banco.py",
+      "para": "scripts/python/relatos/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/cli.py#main",
+      "para": "scripts/python/relatos/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "scripts/python/relatos/janela.py#abrir_janela",
+      "para": "scripts/python/relatos/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "demo/view/beeplanner.js#semanaIso",
+      "para": "demo/view/beeplanner.js",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "para": "scripts/daily_ops/seed_from_csv.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#calculate_goal_target",
+      "para": "scripts/python/Gerador_de_Calendário.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension",
+      "para": "scripts/python/Gerador_de_Calendário.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#acao_botao_enviar",
+      "para": "scripts/python/agenda_email.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#criar_template_mensagem",
+      "para": "scripts/python/agenda_email.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#obter_data_formatada",
+      "para": "scripts/python/agenda_email.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#obter_dia_do_ano",
+      "para": "scripts/python/agenda_email.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#processar_envio",
+      "para": "scripts/python/agenda_email.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/agenda_email.py#salvar_no_banco",
+      "para": "scripts/python/agenda_email.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "para": "scripts/python/calc_metas_2026.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/desenhar_roda_dinamica.py#desenhar_roda_dinamica",
+      "para": "scripts/python/desenhar_roda_dinamica.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/generate_calendar.py#generate_calendar_csv",
+      "para": "scripts/python/generate_calendar.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "para": "scripts/python/gerar_data_padrao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/banco.py#conectar",
+      "para": "scripts/python/relatos/banco.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/configuracao.py#Config",
+      "para": "scripts/python/relatos/configuracao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/configuracao.py#carregar_config",
+      "para": "scripts/python/relatos/configuracao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#dia_do_ano",
+      "para": "scripts/python/relatos/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#dia_semana_iso",
+      "para": "scripts/python/relatos/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#rotulo_semana",
+      "para": "scripts/python/relatos/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#semana_iso",
+      "para": "scripts/python/relatos/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/datas.py#semanas_no_ano",
+      "para": "scripts/python/relatos/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/periodo.py#periodo",
+      "para": "scripts/python/relatos/periodo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/periodo.py#referencia_padrao",
+      "para": "scripts/python/relatos/periodo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    }
+  ]
+}

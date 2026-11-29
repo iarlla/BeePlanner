@@ -1,0 +1,93 @@
+{
+ "id": "F02",
+ "titulo": "Banco e seed no PostgreSQL",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "DDL de itens da agenda, marcador do sync e calendário ISO",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "entidade:itens-agenda",
+    "entidade:sync-google-estado",
+    "entidade:dim-calendario"
+   ],
+   "arquivos_permitidos": [
+    "database/ddl/05_fact_itens_agenda.sql",
+    "database/ddl/00_dim_calendario.sql",
+    "database/ddl/master_schema.sql"
+   ],
+   "criterios_aceite": [
+    "05_fact_itens_agenda.sql cria fact_itens_agenda com as colunas da spec, UNIQUE (origem, id_externo), CHECKs de origem/tipo/status, FK meta_id → dim_metas e índice por data",
+    "Cria a tabela de marcadores do sync (fonte PK, marcador, atualizado_em)",
+    "Script idempotente (IF NOT EXISTS) e incluído em master_schema.sql",
+    "00_dim_calendario.sql usa EXTRACT(ISODOW) (1=seg ... 7=dom) e fim de semana IN (6, 7)"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T02",
+   "titulo": "Configuração e conexão dos relatos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/config.py",
+    "scripts/python/relatos/config.py#carregar_config",
+    "scripts/python/relatos/banco.py",
+    "scripts/python/relatos/banco.py#conectar"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/config.py",
+    "scripts/python/relatos/banco.py",
+    "tests/relatos/test_config.py"
+   ],
+   "criterios_aceite": [
+    "carregar_config(env) com dict fictício: EMAIL_DESTINATARIO 'a@x, b@y' vira ['a@x','b@y']; sem ele usa EMAIL_DEFAULT_DESTINATARY",
+    "TZ_RELATO padrão America/Sao_Paulo resolvido em ZoneInfo; GOOGLE_CALENDARIOS vira lista (padrão ['primary'])",
+    "banco.py importa psycopg2 só dentro de conectar; importar o módulo não exige o driver",
+    "Testes rodam sem .env real",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  },
+  {
+   "id": "T03",
+   "titulo": "Seed das metas no PostgreSQL",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/daily_ops/seed_from_csv.py",
+    "scripts/daily_ops/seed_from_csv.py#rodar_seed"
+   ],
+   "arquivos_permitidos": [
+    "scripts/daily_ops/seed_from_csv.py",
+    "tests/test_seed_from_csv.py"
+   ],
+   "criterios_aceite": [
+    "Sem sqlite3; conexão psycopg2 com DB_* do .env quando conn não é passado",
+    "Insere em dim_metas usando subcategoria_id (resolve a área em dim_subcategorias, criando-a se faltar) e não grava configuracao_roda/dim_eixos",
+    "Transação com rollback e exceção relançada em erro (saída != 0)",
+    "Teste com conexão falsa e CSV temporário verifica SQL com placeholders %s e rollback em erro",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T04",
+   "titulo": "Dependências e example.env",
+   "tipo_tarefa": "docs",
+   "nos_alvo": [],
+   "arquivos_permitidos": [
+    "requirements.txt",
+    "example.env"
+   ],
+   "criterios_aceite": [
+    "requirements.txt lista psycopg2-binary, python-dotenv, pandas, google-api-python-client, google-auth-oauthlib, tzdata e pytest",
+    "example.env ganha EMAIL_DESTINATARIO, TZ_RELATO, GOOGLE_CALENDARIOS e GOOGLE_TOKEN_PATH, com comentários; EMAIL_DEFAULT_DESTINATARY marcado como legado"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  }
+ ]
+}

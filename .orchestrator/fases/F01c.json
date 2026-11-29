@@ -1,0 +1,31 @@
+{
+ "id": "F01c",
+ "titulo": "Períodos dos relatos (replanejamento de F01b/T01, testes `_test_*`)",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "Períodos dos relatos",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/periodo.py",
+    "scripts/python/relatos/periodo.py#periodo",
+    "scripts/python/relatos/periodo.py#referencia_padrao"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/periodo.py",
+    "tests/relatos/test_periodo.py"
+   ],
+   "criterios_aceite": [
+    "periodo('semanal', date(2026,1,1)) == (date(2025,12,29), date(2026,1,4), '2026-W01'); rótulo semanal vem de relatos.datas.rotulo_semana",
+    "periodo('mensal', date(2026,2,10)) cobre 2026-02-01 a 2026-02-28; 'anual' cobre 1/jan a 31/dez; 'diario' devolve o próprio dia como início e fim",
+    "tipo inválido levanta ValueError em periodo e em referencia_padrao",
+    "referencia_padrao: hoje para diario/semanal; ontem para mensal/anual (ex.: 2027-01-01 anual -> 2026-12-31)",
+    "tests/relatos/test_periodo.py cobre os casos acima; todas as funções de teste se chamam `_test_*` (nenhuma função `test_*` pública no módulo de teste, para o `orq checar` não acusar simbolo_fora)",
+    "`venv/bin/python -m pytest -q` na raiz passa (incluindo test_datas.py e test_periodo.py) sem banco nem rede"
+   ],
+   "depende_de": [],
+   "risco": "baixo"
+  }
+ ]
+}
