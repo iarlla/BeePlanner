@@ -28,7 +28,7 @@ source venv/bin/activate
 ```
 
 ## 4. Instalação de Dependências
-O projeto tem um `requirements.txt` na raiz. Algumas dependências têm versão fixada (por exemplo, `flet==1.1.4` para a UI e `jsonschema==4.26.0`); as demais são instaladas na versão mais recente. Instale:
+O projeto tem um `requirements.txt` na raiz. Todas as dependências têm versão fixada (`==`), e as versões foram testadas com Python 3.12. Os pacotes `flet-desktop` e `flet-web` já vêm instalados por esse arquivo, então a primeira execução da UI não precisa baixá-los. Instale:
 
 ```bash
 venv/bin/pip install -r requirements.txt

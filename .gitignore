@@ -11,13 +11,27 @@ venv/
 env/
 ENV/
 
+# --- Caches e artefatos de build ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.flet/
+
 # --- Variáveis de Ambiente e Segredos (CRÍTICO) ---
 .env
 .env.local
-config.py
-secrets.py
-# Como você tem senhas nos scripts atuais, recomendo usar .env
-# Mas se ainda não refatorou, cuidado ao commitar arquivos com senha!
+# Módulos de configuração/segredos só na raiz (não esconde módulos em app/)
+/config.py
+/secrets.py
+# Credenciais do Google
+token.json
+client_secret*.json
+credentials.json
 
 # --- Dados (Data Engineering) ---
 # Ignorar dados brutos (Privacidade) e processados (podem ser regerados)
@@ -28,9 +42,9 @@ data/processed/*
 !specs/schemas/*.json
 *.xlsx
 
-# Exceção: Manter a pasta de seeds (dados estáticos iniciais)
-!data/seeds/
-!data/seeds/.gitkeep
+# Exceções: CSVs já versionados no repositório
+!data/raw/notion_metas_export.csv
+!data/processed/metas_calculadas_2026.csv
 
 # Exceção: versionar o plano e o estado do orq (o cache segue ignorado por .orchestrator/.gitignore)
 !.orchestrator/**/*.json
@@ -44,7 +58,7 @@ data/processed/*
 *.log
 logs/
 *.sqlite3
-# Se você tiver dumps locais do Postgres
+# Dumps locais do Postgres
 *.sql
 !database/ddl/*.sql
 !database/seeds/*.sql
