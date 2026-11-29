@@ -1,0 +1,49 @@
+# Módulo scripts/python/relatos
+
+45 nós (planejado 45)
+
+- `scripts/python/relatos/__main__.py` (modulo, planejado) — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.
+- `scripts/python/relatos/banco.py` (modulo, planejado) — Conexão PostgreSQL única dos relatos, com import tardio do psycopg2 para os testes rodarem sem driver.
+- `scripts/python/relatos/banco.py#conectar` (funcao, planejado) — Abre conexão psycopg2 com as credenciais DB_* do Config. · `def conectar(config: Config)`
+- `scripts/python/relatos/cli.py` (modulo, planejado) — Linha de comando dos relatos e do sync, para o agendador (cron / Agendador de Tarefas); nunca abre janela.
+- `scripts/python/relatos/cli.py#main` (funcao, planejado) — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código de erro. · `def main(argv: list[str] | None = None) -> int`
+- `scripts/python/relatos/config.py` (modulo, planejado) — Leitura do .env para os relatos: banco, SMTP, destinatários, fuso do relato, agendas Google e caminho do token.
+- `scripts/python/relatos/config.py#carregar_config` (funcao, planejado) — Monta o Config (dataclass) a partir do ambiente/.env, com TZ_RELATO padrão America/Sao_Paulo e EMAIL_DESTINATARIO separado por vírgula (fallback EMAIL_DEFAULT_DESTINATARY). · `def carregar_config(env: Mapping[str, str] | None = None) -> Config`
+- `scripts/python/relatos/consulta.py` (modulo, planejado) — Leitura dos itens do período e da ata do dia no PostgreSQL, devolvendo dados simples para o modelo.
+- `scripts/python/relatos/consulta.py#Item` (funcao, planejado) — Item simples de tarefa/evento consumido pelo modelo HTML, sem dependência de banco. · `@dataclass(frozen=True) class Item: tipo, titulo, data, inicio, fim, status, origem`
+- `scripts/python/relatos/consulta.py#buscar_ata` (funcao, planejado) — Lê o texto da ata do dia em diario_bordo, só leitura. · `def buscar_ata(conn, dia: date) -> str | None`
+- `scripts/python/relatos/consulta.py#buscar_itens` (funcao, planejado) — Lê fact_itens_agenda com data entre inicio e fim (inclusivo), ordenado por data, início e título. · `def buscar_itens(conn, inicio: date, fim: date) -> list[Item]`
+- `scripts/python/relatos/datas.py` (modulo, planejado) — Funções de data ISO 8601 compartilhadas por todo o Python do BeePlanner: semana, rótulo, dia da semana e dia do ano.
+- `scripts/python/relatos/datas.py#dia_do_ano` (funcao, planejado) — Número do dia no ano civil (1 a 366). · `def dia_do_ano(d: date) -> int`
+- `scripts/python/relatos/datas.py#dia_semana_iso` (funcao, planejado) — Dia da semana ISO, segunda = 1 ... domingo = 7 (isoweekday). · `def dia_semana_iso(d: date) -> int`
+- `scripts/python/relatos/datas.py#rotulo_semana` (funcao, planejado) — Rótulo da semana ISO no formato AAAA-Www (ex.: 2026-W48). · `def rotulo_semana(d: date) -> str`
+- `scripts/python/relatos/datas.py#semana_iso` (funcao, planejado) — Devolve (ano ISO, semana ISO) via date.isocalendar(). · `def semana_iso(d: date) -> tuple[int, int]`
+- `scripts/python/relatos/datas.py#semanas_no_ano` (funcao, planejado) — Quantidade de semanas ISO do ano (52 ou 53; 2026 tem 53). · `def semanas_no_ano(ano: int) -> int`
+- `scripts/python/relatos/envio.py` (modulo, planejado) — Envio SMTP dos relatos e gravação da ata, separando o caminho da janela (grava antes) do automático (não grava).
+- `scripts/python/relatos/envio.py#enviar_com_ata` (funcao, planejado) — Caminho da janela: grava a ata e só depois envia; se o envio falhar a ata fica salva e retorna (False, motivo). · `def enviar_com_ata(conn, config: Config, para: list[str], assunto: str, html: str, dia: date) -> tuple[bool, str]`
+- `scripts/python/relatos/envio.py#enviar_email` (funcao, planejado) — Envia o HTML por SMTP SSL com EMAIL_ADDRESS/EMAIL_APP_PASSWORD; levanta exceção em falha. · `def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None`
+- `scripts/python/relatos/envio.py#enviar_relato` (funcao, planejado) — Caminho automático: só envia, nunca toca em diario_bordo. · `def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]`
+- `scripts/python/relatos/envio.py#salvar_ata` (funcao, planejado) — Upsert da ata em diario_bordo por data_diario, com dia do ano e semana ISO. · `def salvar_ata(conn, dia: date, html: str) -> None`
+- `scripts/python/relatos/google_api.py` (modulo, planejado) — Autenticação OAuth de app instalado e criação dos clientes Tasks/Calendar, com import tardio das bibliotecas Google.
+- `scripts/python/relatos/google_api.py#obter_servicos` (funcao, planejado) — Carrega ou renova o token salvo fora do git (abre o navegador só na 1a vez) e devolve os serviços tasks v1 e calendar v3. · `def obter_servicos(config: Config) -> tuple[Any, Any]`
+- `scripts/python/relatos/gravacao.py` (modulo, planejado) — Escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais.
+- `scripts/python/relatos/gravacao.py#gravar_marcador` (funcao, planejado) — Grava (upsert) o marcador da fonte após sync bem-sucedido. · `def gravar_marcador(conn, fonte: str, valor: datetime) -> None`
+- `scripts/python/relatos/gravacao.py#ler_marcador` (funcao, planejado) — Lê o marcador da última sincronização da fonte; None na primeira execução. · `def ler_marcador(conn, fonte: str) -> datetime | None`
+- `scripts/python/relatos/gravacao.py#registrar_checkins` (funcao, planejado) — Para tarefas concluídas que casam com dim_metas.titulo, preenche meta_id e insere em fact_execucoes com ON CONFLICT DO NOTHING. · `def registrar_checkins(conn, itens: list[dict]) -> int`
+- `scripts/python/relatos/gravacao.py#upsert_itens` (funcao, planejado) — Grava itens por ON CONFLICT (origem, id_externo) DO UPDATE, sem apagar nada; devolve a quantidade gravada. · `def upsert_itens(conn, itens: list[dict]) -> int`
+- `scripts/python/relatos/janela.py` (modulo, planejado) — Janela Tkinter de envio manual: escolha do tipo de relato e do destinatário, edição do HTML e envio com ata.
+- `scripts/python/relatos/janela.py#abrir_janela` (funcao, planejado) — Abre a janela com tipo de relato e destinatário (padrão EMAIL_DESTINATARIO), pré-preenche o HTML do relato e envia via enviar_com_ata (diário) ou enviar_email. · `def abrir_janela(config: Config | None = None) -> None`
+- `scripts/python/relatos/modelo.py` (modulo, planejado) — Montagem do HTML dos quatro tipos de relato, mantendo o estilo do e-mail atual; funções puras.
+- `scripts/python/relatos/modelo.py#agrupar_itens` (funcao, planejado) — Agrupa por dia (diário/semanal) ou por semana ISO (mensal/anual), em ordem cronológica. · `def agrupar_itens(tipo: str, itens: list[Item]) -> list[tuple[str, list[Item]]]`
+- `scripts/python/relatos/modelo.py#assunto_relato` (funcao, planejado) — Assunto do e-mail do relato, ex.: 'BeePlanner · Relato semanal 2026-W48'. · `def assunto_relato(tipo: str, rotulo: str) -> str`
+- `scripts/python/relatos/modelo.py#blocos_rotina` (funcao, planejado) — HTML dos blocos de rotina por período do e-mail diário atual (manhã, tarde, noite) e espaço da ata. · `def blocos_rotina() -> str`
+- `scripts/python/relatos/modelo.py#montar_relato` (funcao, planejado) — Gera o HTML completo: cabeçalho com período e rótulo, resumo por status, itens agrupados com status; no diário inclui rotina e ata (leitura). · `def montar_relato(tipo: str, inicio: date, fim: date, rotulo: str, itens: list[Item], ata_html: str | None = None) -> str`
+- `scripts/python/relatos/modelo.py#resumo_status` (funcao, planejado) — Conta itens por status (pendente, concluida, cancelada), sempre com as três chaves. · `def resumo_status(itens: list[Item]) -> dict[str, int]`
+- `scripts/python/relatos/periodo.py` (modulo, planejado) — Cálculo dos períodos dos relatos (diário, semanal ISO, mensal, anual) e da referência padrão do agendamento.
+- `scripts/python/relatos/periodo.py#periodo` (funcao, planejado) — Devolve início, fim (inclusivos) e rótulo do período que contém a referência; rejeita tipo inválido com ValueError. · `def periodo(tipo: str, referencia: date) -> tuple[date, date, str]`
+- `scripts/python/relatos/periodo.py#referencia_padrao` (funcao, planejado) — Data de referência do período que terminou: hoje para diário e semanal (rodam à noite), ontem para mensal e anual (rodam no dia 1º). · `def referencia_padrao(tipo: str, hoje: date) -> date`
+- `scripts/python/relatos/sync_google.py` (modulo, planejado) — Sincronização Google Tasks e Calendar para o PostgreSQL (substitui scripts/apps_script/google_tasks_sync.gs).
+- `scripts/python/relatos/sync_google.py#mapear_evento` (funcao, planejado) — Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim). · `def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict`
+- `scripts/python/relatos/sync_google.py#mapear_tarefa` (funcao, planejado) — Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado). · `def mapear_tarefa(tarefa: dict, lista_id: str) -> dict`
+- `scripts/python/relatos/sync_google.py#normalizar_titulo` (funcao, planejado) — Normaliza título para casar com dim_metas.titulo: trim nas pontas e casefold. · `def normalizar_titulo(titulo: str) -> str`
+- `scripts/python/relatos/sync_google.py#sincronizar` (funcao, planejado) — Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents), desde 1/jan ou desde o marcador, grava itens e check-ins e atualiza marcadores numa transação. · `def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]`

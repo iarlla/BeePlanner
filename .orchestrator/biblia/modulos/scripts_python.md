@@ -1,0 +1,22 @@
+# Módulo scripts/python
+
+18 nós (implementado 18)
+
+- `scripts/python/Gerador_de_Calendário.py` (modulo, implementado) — Módulo que gera a dimensão de calendário do ano e calcula a quantidade de dias-alvo de cada meta a partir da frequência declarada.
+- `scripts/python/Gerador_de_Calendário.py#calculate_goal_target` (funcao, implementado) — Calcula quantos dias uma meta deve ser cumprida no ano: metas diárias contam todos os dias do calendário, e metas semanais contam os dias da semana citados no detalhe. · `def calculate_goal_target(meta_row, calendar_df, year=2026)`
+- `scripts/python/Gerador_de_Calendário.py#generate_calendar_dimension` (funcao, implementado) — Gera um DataFrame com um registro por dia entre dois anos, com ano, mês, dia da semana ISO (1 = segunda ... 7 = domingo) e flag de fim de semana, base para o cálculo das metas. · `def generate_calendar_dimension(year_start, year_end)`
+- `scripts/python/agenda_email.py` (modulo, implementado) — Atalho mantido por compatibilidade: abre a janela de relatos (relatos.janela.abrir_janela). Sem lógica própria de HTML, banco ou SMTP.
+- `scripts/python/agenda_email.py#acao_botao_enviar` (funcao, implementado) — OBSOLETA: lógica movida para scripts/python/relatos/janela.py na F05; remover do agenda_email.py e da bíblia. · `def acao_botao_enviar()`
+- `scripts/python/agenda_email.py#criar_template_mensagem` (funcao, implementado) — OBSOLETA: lógica movida para scripts/python/relatos/modelo.py na F05; remover do agenda_email.py e da bíblia. · `def criar_template_mensagem()`
+- `scripts/python/agenda_email.py#obter_data_formatada` (funcao, implementado) — OBSOLETA: lógica movida para scripts/python/relatos/datas.py na F05; remover do agenda_email.py e da bíblia. · `def obter_data_formatada()`
+- `scripts/python/agenda_email.py#obter_dia_do_ano` (funcao, implementado) — OBSOLETA: lógica movida para scripts/python/relatos/datas.py#dia_do_ano na F05; remover do agenda_email.py e da bíblia. · `def obter_dia_do_ano()`
+- `scripts/python/agenda_email.py#processar_envio` (funcao, implementado) — OBSOLETA: lógica movida para scripts/python/relatos/envio.py#enviar_com_ata na F05; remover do agenda_email.py e da bíblia. · `def processar_envio(destinatario, assunto, mensagem_html)`
+- `scripts/python/agenda_email.py#salvar_no_banco` (funcao, implementado) — OBSOLETA: lógica movida para scripts/python/relatos/envio.py#salvar_ata na F05; remover do agenda_email.py e da bíblia. · `def salvar_no_banco(texto_html)`
+- `scripts/python/calc_metas_2026.py` (modulo, implementado) — Script que calcula a quantidade de dias-alvo de 2026 para cada meta, lendo o CSV de metas do Notion e o calendário gerado em CSV.
+- `scripts/python/calc_metas_2026.py#calculate_targets` (funcao, implementado) — Lê o CSV de metas e o calendário, filtra o ano de 2026 e calcula a quantidade-alvo de cada meta conforme a frequência e os dias da semana citados. · `def calculate_targets(notion_csv, calendar_csv)`
+- `scripts/python/desenhar_roda_dinamica.py` (modulo, implementado) — Módulo Flet que desenha a roda da vida em formato de teia de aranha, com quantidade de eixos variável conforme as áreas cadastradas.
+- `scripts/python/desenhar_roda_dinamica.py#desenhar_roda_dinamica` (funcao, implementado) — Desenha o polígono de fundo da roda com n eixos (mínimo de 3) e os elementos de cada área, a partir do centro e raio informados. · `def desenhar_roda_dinamica(quantidade_eixos, raio=100, centro_x=150, centro_y=150)`
+- `scripts/python/generate_calendar.py` (modulo, implementado) — Script que gera o CSV da dimensão de calendário para um intervalo de anos, com dia da semana ISO (segunda = 1 ... domingo = 7) e flags de fim de semana e ano bissexto.
+- `scripts/python/generate_calendar.py#generate_calendar_csv` (funcao, implementado) — Cria o DataFrame diário do intervalo, adiciona data, dia da semana ISO (segunda = 1 ... domingo = 7), fim de semana e bissexto, e salva o resultado em CSV. · `def generate_calendar_csv(start_year, end_year, filename="dim_calendario.csv")`
+- `scripts/python/gerar_data_padrao.py` (modulo, implementado) — Módulo utilitário que formata a data e hora atuais em português do Brasil, tentando configurar a localidade pt_BR para os nomes de dias e meses.
+- `scripts/python/gerar_data_padrao.py#formatar_data_hora_atual` (funcao, implementado) — Define a localidade pt_BR (fallback 'Portuguese_Brazil' no Windows) e retorna data e hora atuais formatadas, com semana ISO via relatos.datas (sem %U). · `def formatar_data_hora_atual()`

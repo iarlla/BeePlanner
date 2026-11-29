@@ -1,0 +1,9 @@
+flowchart LR
+  n_demo_view_beeplanner_js["demo/view/beeplanner.js"]
+  n_demo_view_beeplanner_js_semanaIso["demo/view/beeplanner.js#35;semanaIso"]
+  n_regra_semana_do_ano_domingo["regra:semana-do-ano-domingo"]
+  n_regra_semana_iso["regra:semana-iso"]
+  n_demo_view_beeplanner_js -->|implementa| n_regra_semana_do_ano_domingo
+  n_demo_view_beeplanner_js_semanaIso -->|pertence| n_demo_view_beeplanner_js
+  n_demo_view_beeplanner_js_semanaIso -->|implementa| n_regra_semana_iso
+  n_demo_view_beeplanner_js -->|implementa| n_regra_semana_iso
