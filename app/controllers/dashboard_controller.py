@@ -42,15 +42,16 @@ class DashboardController:
         total_alvo = 0
         for meta in metas:
             checkins = contagem.get(meta.id, 0)
+            alvo = meta.alvo_75_percent or 0
             total_checkins += checkins
-            total_alvo += meta.alvo_75_percent
+            total_alvo += alvo
             if meta.eixo_id is None:
                 continue
             eixo = por_eixo.setdefault(
                 meta.eixo_id, {"eixo_id": meta.eixo_id, "checkins": 0, "alvo": 0}
             )
             eixo["checkins"] += checkins
-            eixo["alvo"] += meta.alvo_75_percent
+            eixo["alvo"] += alvo
 
         eixos = [por_eixo[i] for i in sorted(por_eixo)][:MAX_EIXOS]
         for eixo in eixos:
