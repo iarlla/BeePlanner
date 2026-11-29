@@ -1,57 +1,90 @@
-import sqlite3
-import pandas as pd
+"""Carga de metas_12_areas.csv no PostgreSQL.
 
-def rodar_seed():
-    # 1. Ler o CSV gerado
-    df = pd.read_csv('metas_12_areas.csv')
-    
-    # 2. Conectar ao banco local do MVP (SQLite)
-    conn = sqlite3.connect('database/beeplanner.db')
-    cursor = conn.cursor()
-    
+Resolve a subcategoria de cada área em dim_subcategorias (criando-a se faltar)
+e insere as metas em dim_metas.subcategoria_id. Tudo numa transação: em erro,
+faz rollback e relança a exceção.
+"""
+import csv
+import os
+import sys
+
+
+def _conectar():
+    import psycopg2
+
     try:
-        cursor.execute("BEGIN TRANSACTION;")
-        
-        # 3. Criar a configuração Mestre (12 Eixos)
-        cursor.execute("""
-            INSERT INTO configuracao_roda (nome_config, qnt_eixos_min, qnt_eixos_max) 
-            VALUES ('Teia de Aranha (12 Eixos)', 3, 12)
-        """)
-        id_config = cursor.lastrowid
-        
-        # 4. Extrair áreas únicas e inserir dinamicamente em dim_eixos
-        areas_unicas = df['area'].unique()
-        mapa_eixos = {}
-        
-        for ordem, nome_area in enumerate(areas_unicas, start=1):
-            cursor.execute("""
-                INSERT INTO dim_eixos (id_config, nome_eixo, ordem_apresentacao) 
-                VALUES (?, ?, ?)
-            """, (id_config, nome_area, ordem))
-            mapa_eixos[nome_area] = cursor.lastrowid
-            
-        # 5. Inserir as Metas vinculando aos Eixos dinâmicos
-        for _, row in df.iterrows():
-            # Simplificação para o MVP: assumindo frequencia_id = 1 (Genérico) para todos inicialmente
-            cursor.execute("""
-                INSERT INTO dim_metas (eixo_id, frequencia_id, titulo, total_dias_100, alvo_75_percent) 
-                VALUES (?, ?, ?, ?, ?)
-            """, (
-                mapa_eixos[row['area']], 
-                1, 
-                row['Meta'], 
-                row['total_dias_100'], 
-                row['alvo_75_percent']
-            ))
-            
-        cursor.execute("COMMIT;")
-        print("✅ Seed finalizado: 1 Configuração, 12 Eixos e 36 Metas inseridas com sucesso!")
-        
-    except Exception as e:
-        cursor.execute("ROLLBACK;")
-        print(f"❌ Erro na transação: {e}")
+        from dotenv import load_dotenv
+
+        load_dotenv()
+    except ImportError:
+        pass
+    return psycopg2.connect(
+        host=os.getenv("DB_HOST"),
+        port=os.getenv("DB_PORT") or None,
+        dbname=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+    )
+
+
+def _ler_csv(caminho_csv):
+    with open(caminho_csv, newline="", encoding="utf-8") as arq:
+        return list(csv.DictReader(arq))
+
+
+def _resolver_subcategoria(cursor, area, cache):
+    if area in cache:
+        return cache[area]
+    cursor.execute(
+        "SELECT id FROM dim_subcategorias WHERE area_vida = %s ORDER BY id LIMIT 1",
+        (area,),
+    )
+    linha = cursor.fetchone()
+    if linha is None:
+        cursor.execute(
+            "INSERT INTO dim_subcategorias (nome, area_vida) VALUES (%s, %s) RETURNING id",
+            (area, area),
+        )
+        linha = cursor.fetchone()
+    cache[area] = linha[0]
+    return linha[0]
+
+
+def rodar_seed(conn=None, caminho_csv='metas_12_areas.csv') -> None:
+    linhas = _ler_csv(caminho_csv)
+    propria = conn is None
+    if propria:
+        conn = _conectar()
+    cursor = conn.cursor()
+    try:
+        cache = {}
+        for row in linhas:
+            sub_id = _resolver_subcategoria(cursor, row["area"].strip(), cache)
+            cursor.execute(
+                "INSERT INTO dim_metas (subcategoria_id, frequencia_id, titulo, "
+                "total_dias_100, alvo_75_percent) VALUES (%s, %s, %s, %s, %s)",
+                (
+                    sub_id,
+                    int(row["frequencia_id"]),
+                    row["titulo"],
+                    int(row["total_dias_100"]),
+                    int(row["alvo_75_percent"]),
+                ),
+            )
+        conn.commit()
+        print(f"Seed finalizado: {len(cache)} áreas e {len(linhas)} metas inseridas.")
+    except Exception:
+        conn.rollback()
+        raise
     finally:
-        conn.close()
+        cursor.close()
+        if propria:
+            conn.close()
+
 
 if __name__ == "__main__":
-    rodar_seed()
+    try:
+        rodar_seed()
+    except Exception as e:
+        print(f"Erro na transação: {e}", file=sys.stderr)
+        sys.exit(1)
