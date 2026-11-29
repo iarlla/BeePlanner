@@ -9,3 +9,22 @@ CREATE TABLE IF NOT EXISTS dim_frequencias (
     filtro_dia_mes INT,
     regra_especial TEXT
 );
+
+-- Migração: bancos antigos têm a coluna regra_sql_especial.
+-- Renomeia só quando a antiga existe e a nova não; idempotente.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = current_schema()
+          AND table_name = 'dim_frequencias'
+          AND column_name = 'regra_sql_especial'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = current_schema()
+          AND table_name = 'dim_frequencias'
+          AND column_name = 'regra_especial'
+    ) THEN
+        ALTER TABLE dim_frequencias RENAME COLUMN regra_sql_especial TO regra_especial;
+    END IF;
+END $$;
