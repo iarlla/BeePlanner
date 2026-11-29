@@ -60,8 +60,12 @@
       "biblia_vazia": false
     },
     "F03b": {
-      "status": "aprovada",
-      "nivel": "padrao"
+      "status": "concluida",
+      "branch": "orq/F03b",
+      "base": "main",
+      "base_sha": "d66789951d95ab99f66fe89ec653a8d4739240da",
+      "nivel": "padrao",
+      "biblia_vazia": false
     }
   },
   "tarefas": {
@@ -206,15 +210,15 @@
       "untracked_antes": []
     },
     "F03b/T01": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 2,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F03b/T02": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 2,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

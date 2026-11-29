@@ -1,6 +1,6 @@
 # Módulo scripts/python/relatos
 
-49 nós (planejado 25, implementado 24)
+49 nós (planejado 22, implementado 27)
 
 - `scripts/python/relatos/__init__.py` (modulo, implementado)
 - `scripts/python/relatos/__main__.py` (modulo, planejado) — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido.
@@ -28,8 +28,8 @@
 - `scripts/python/relatos/envio.py#enviar_email` (funcao, planejado) — Envia o HTML por SMTP SSL com EMAIL_ADDRESS/EMAIL_APP_PASSWORD; levanta exceção em falha. · `def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None`
 - `scripts/python/relatos/envio.py#enviar_relato` (funcao, planejado) — Caminho automático: só envia, nunca toca em diario_bordo. · `def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]`
 - `scripts/python/relatos/envio.py#salvar_ata` (funcao, planejado) — Upsert da ata em diario_bordo por data_diario, com dia do ano e semana ISO. · `def salvar_ata(conn, dia: date, html: str) -> None`
-- `scripts/python/relatos/google_api.py` (modulo, planejado) — Autenticação OAuth de app instalado e criação dos clientes Tasks/Calendar, com import tardio das bibliotecas Google.
-- `scripts/python/relatos/google_api.py#obter_servicos` (funcao, planejado) — Carrega ou renova o token salvo fora do git (abre o navegador só na 1a vez) e devolve os serviços tasks v1 e calendar v3. · `def obter_servicos(config: Config) -> tuple[Any, Any]`
+- `scripts/python/relatos/google_api.py` (modulo, implementado) — Autenticação OAuth de app instalado e criação dos clientes Tasks/Calendar, com import tardio das bibliotecas Google.
+- `scripts/python/relatos/google_api.py#obter_servicos` (funcao, implementado) — Carrega ou renova o token salvo fora do git (abre o navegador só na 1a vez) e devolve os serviços tasks v1 e calendar v3. · `def obter_servicos(config: Config) -> tuple[Any, Any]`
 - `scripts/python/relatos/gravacao.py` (modulo, implementado) — Escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais.
 - `scripts/python/relatos/gravacao.py#gravar_marcador` (funcao, implementado) — Grava (upsert) o marcador da fonte após sync bem-sucedido. · `def gravar_marcador(conn, fonte: str, valor: datetime) -> None`
 - `scripts/python/relatos/gravacao.py#ler_marcador` (funcao, implementado) — Lê o marcador da última sincronização da fonte; None na primeira execução. · `def ler_marcador(conn, fonte: str) -> datetime | None`
@@ -50,4 +50,4 @@
 - `scripts/python/relatos/sync_google.py#mapear_evento` (funcao, implementado) — Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim). · `def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict`
 - `scripts/python/relatos/sync_google.py#mapear_tarefa` (funcao, implementado) — Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado). · `def mapear_tarefa(tarefa: dict, lista_id: str) -> dict`
 - `scripts/python/relatos/sync_google.py#normalizar_titulo` (funcao, implementado) — Normaliza título para casar com dim_metas.titulo: trim nas pontas e casefold. · `def normalizar_titulo(titulo: str) -> str`
-- `scripts/python/relatos/sync_google.py#sincronizar` (funcao, planejado) — Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents, apagados/cancelados incluídos), desde 1/jan ou desde o marcador; grava itens (cancelados/apagados como `cancelada`, nunca descartados) e check-ins e atualiza marcadores numa transação. Serviços recebidos por injeção. · `def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]`
+- `scripts/python/relatos/sync_google.py#sincronizar` (funcao, implementado) — Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents, apagados/cancelados incluídos), desde 1/jan ou desde o marcador; grava itens (cancelados/apagados como `cancelada`, nunca descartados) e check-ins e atualiza marcadores numa transação. Serviços recebidos por injeção. · `def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]`

@@ -104,7 +104,6 @@ flowchart LR
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|depende| n_regra_um_checkin_por_meta_dia
   n_scripts_python_relatos_gravacao_py_ler_marcador -->|le| n_entidade_sync_google_estado
   n_scripts_python_relatos_gravacao_py_gravar_marcador -->|escreve| n_entidade_sync_google_estado
-  n_scripts_python_relatos_google_api_py_obter_servicos -->|pertence| n_scripts_python_relatos_google_api_py
   n_scripts_python_relatos_google_api_py_obter_servicos -->|depende| n_contrato_api_google
   n_scripts_python_relatos_google_api_py_obter_servicos -->|le| n_contrato_env_relatos
   n_scripts_python_relatos_sync_google_py_sincronizar -->|chama| n_scripts_python_relatos_sync_google_py_mapear_tarefa
@@ -187,6 +186,7 @@ flowchart LR
   n_scripts_python_relatos_datas_py_rotulo_semana -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semana_iso -->|pertence| n_scripts_python_relatos_datas_py
   n_scripts_python_relatos_datas_py_semanas_no_ano -->|pertence| n_scripts_python_relatos_datas_py
+  n_scripts_python_relatos_google_api_py_obter_servicos -->|pertence| n_scripts_python_relatos_google_api_py
   n_scripts_python_relatos_gravacao_py_gravar_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_ler_marcador -->|pertence| n_scripts_python_relatos_gravacao_py
   n_scripts_python_relatos_gravacao_py_registrar_checkins -->|pertence| n_scripts_python_relatos_gravacao_py
