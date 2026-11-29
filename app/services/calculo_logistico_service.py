@@ -1,4 +1,4 @@
-"""Cálculo dos dias-alvo das metas (migrado de scripts/python/calc_metas_2026.py).
+"""Cálculo dos dias-alvo das metas (ponto de entrada: app.controllers.metas_cli, subcomando calcular).
 
 Função pura sobre DataFrames: não lê nem grava arquivos.
 """

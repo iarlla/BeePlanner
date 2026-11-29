@@ -1,6 +1,6 @@
 # ETE_002 — Cálculo de metas
 
-Status: rascunho (F06/T01) · Tipo: domínio · Fontes: `specs/contextoIA.md` (Arquitetura de Dados, RN), `specs/features/mvc-sdd-ampliado.md` (F09), `scripts/python/calc_metas_2026.py` (referência do cálculo atual)
+Status: rascunho (F06/T01) · Tipo: domínio · Fontes: `specs/contextoIA.md` (Arquitetura de Dados, RN), `specs/features/mvc-sdd-ampliado.md` (F09), `app/services/calculo_logistico_service.py#calcular_dias_alvo` (referência do cálculo atual; comando `app.controllers.metas_cli calcular`; origem histórica em `scripts/python/calc_metas_2026.py`, removido na F16; ver app/controllers/metas_cli.py / app.main)
 
 ## Objetivo
 
@@ -40,7 +40,7 @@ Exemplo de arredondamento: uma meta com `total_dias_100` = 2 tem `alvo_75_percen
 
 ## Pendências
 
-- **Mapa de dias da semana (não decidido).** `scripts/python/calc_metas_2026.py` mapeia os dias com base 0 e domingo = 0 (`sunday`/`domingo` = 0, `monday`/`segunda` = 1, ..., `saturday`/`sábado` = 6). A coluna `dia_semana` do calendário pode seguir o padrão ISO (segunda = 1, ..., domingo = 7). Nesse caso, o domingo nunca casa com o mapa (0 não existe no calendário ISO) e metas com "domingo" ficam com `total_dias_100` = 0. Esta fatia só registra a divergência. A correção (e qual padrão adotar) fica para decisão posterior, junto com a validação do conteúdo de `dim_calendario`.
+- **Mapa de dias da semana (não decidido).** O cálculo atual (`calculo_logistico_service.py#calcular_dias_alvo`, origem em `scripts/python/calc_metas_2026.py`, removido na F16; ver app/controllers/metas_cli.py / app.main) mapeia os dias com base 0 e domingo = 0 (`sunday`/`domingo` = 0, `monday`/`segunda` = 1, ..., `saturday`/`sábado` = 6). A coluna `dia_semana` do calendário pode seguir o padrão ISO (segunda = 1, ..., domingo = 7). Nesse caso, o domingo nunca casa com o mapa (0 não existe no calendário ISO) e metas com "domingo" ficam com `total_dias_100` = 0. Esta fatia só registra a divergência. A correção (e qual padrão adotar) fica para decisão posterior, junto com a validação do conteúdo de `dim_calendario`.
 - **Fallbacks estatísticos.** Os valores 104 (2 semanal) e 12 (mensal) são constantes fixas do script atual. Validar se devem permanecer como fallback ou virar cálculo a partir do calendário.
 - **Correspondência por texto.** A detecção dos dias e frequências é feita por substring em texto livre (ex.: "segunda" dentro do detalhe). Está fora do escopo desta fatia e deve ser revisada na migração para `calculo_logistico_service.py` (F09).
 
@@ -48,4 +48,5 @@ Exemplo de arredondamento: uma meta com `total_dias_100` = 2 tem `alvo_75_percen
 
 - `specs/contextoIA.md`: `dim_metas` com `total_dias_100` e `alvo_75_percent`; regra dos 75% como critério de sucesso.
 - `specs/features/mvc-sdd-ampliado.md`: F09 (`calculo_logistico_service.py` a partir de `scripts/python/calc_metas_2026.py`, com testes de caracterização antes da migração).
-- `scripts/python/calc_metas_2026.py`: função `calculate_targets` (linhas 8 a 29), referência do cálculo atual.
+- `app/services/calculo_logistico_service.py#calcular_dias_alvo`: referência do cálculo atual, executada pelo comando `app.controllers.metas_cli calcular`.
+- `scripts/python/calc_metas_2026.py` (nota histórica): função `calculate_targets` (linhas 8 a 29), origem do cálculo; removido na F16, ver app/controllers/metas_cli.py / app.main.

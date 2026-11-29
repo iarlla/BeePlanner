@@ -1,10 +1,13 @@
 # Módulo tests/unit/models
 
-22 nós (implementado 22)
+25 nós (implementado 25)
 
 - `tests/unit/models/test_calendario.py` (modulo, implementado)
 - `tests/unit/models/test_consulta.py` (modulo, implementado)
 - `tests/unit/models/test_datas.py` (modulo, implementado)
+- `tests/unit/models/test_datas.py#test_formatar_data_padrao_data_fixa_completa` (funcao, implementado) · `def test_formatar_data_padrao_data_fixa_completa()`
+- `tests/unit/models/test_datas.py#test_formatar_data_padrao_dia_do_ano_bissexto` (funcao, implementado) · `def test_formatar_data_padrao_dia_do_ano_bissexto()`
+- `tests/unit/models/test_datas.py#test_formatar_data_padrao_semana_iso_virada_de_ano` (funcao, implementado) · `def test_formatar_data_padrao_semana_iso_virada_de_ano()`
 - `tests/unit/models/test_de_para.py` (modulo, implementado)
 - `tests/unit/models/test_de_para.py#test_destino_inexistente_levanta_value_error_antes_de_alterar` (funcao, implementado) · `def test_destino_inexistente_levanta_value_error_antes_de_alterar()`
 - `tests/unit/models/test_de_para.py#test_erro_faz_rollback_e_relanca` (funcao, implementado) · `def test_erro_faz_rollback_e_relanca()`

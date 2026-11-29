@@ -1,6 +1,6 @@
 # Módulo tests/unit/views
 
-32 nós (implementado 32)
+31 nós (implementado 31)
 
 - `tests/unit/views/test_dashboard_view.py` (modulo, implementado)
 - `tests/unit/views/test_dashboard_view.py#test_botao_sync_chama_controller_e_mostra_mensagem` (funcao, implementado) · `def test_botao_sync_chama_controller_e_mostra_mensagem()`
@@ -11,13 +11,12 @@
 - `tests/unit/views/test_email_relato.py` (modulo, implementado)
 - `tests/unit/views/test_janela_relato.py` (modulo, implementado)
 - `tests/unit/views/test_janela_relato.py#test_abrir_janela_usa_flet` (funcao, implementado) · `def test_abrir_janela_usa_flet(monkeypatch)`
-- `tests/unit/views/test_janela_relato.py#test_agenda_email_so_chama_abrir_janela` (funcao, implementado) · `def test_agenda_email_so_chama_abrir_janela()`
 - `tests/unit/views/test_janela_relato.py#test_campos_vazios_nao_envia` (funcao, implementado) · `def test_campos_vazios_nao_envia(monkeypatch)`
 - `tests/unit/views/test_janela_relato.py#test_construir_relato_preenche_campos` (funcao, implementado) · `def test_construir_relato_preenche_campos(monkeypatch)`
 - `tests/unit/views/test_janela_relato.py#test_diario_envia_com_ata` (funcao, implementado) · `def test_diario_envia_com_ata(monkeypatch)`
 - `tests/unit/views/test_janela_relato.py#test_falha_no_email_mostra_erro` (funcao, implementado) · `def test_falha_no_email_mostra_erro(monkeypatch)`
 - `tests/unit/views/test_janela_relato.py#test_importar_nao_abre_janela` (funcao, implementado) · `def test_importar_nao_abre_janela()`
-- `tests/unit/views/test_janela_relato.py#test_sem_tkinter_em_app_e_scripts` (funcao, implementado) · `def test_sem_tkinter_em_app_e_scripts()`
+- `tests/unit/views/test_janela_relato.py#test_sem_tkinter_em_app` (funcao, implementado) · `def test_sem_tkinter_em_app()`
 - `tests/unit/views/test_janela_relato.py#test_semanal_envia_sem_ata` (funcao, implementado) · `def test_semanal_envia_sem_ata(monkeypatch)`
 - `tests/unit/views/test_metas_view.py` (modulo, implementado)
 - `tests/unit/views/test_metas_view.py#test_cartao_meta_limita_progresso` (funcao, implementado) · `def test_cartao_meta_limita_progresso()`

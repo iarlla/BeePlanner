@@ -6,7 +6,7 @@ Este documento descreve a suíte de testes automatizados existente no projeto, c
 
 - Runner: **pytest**.
 - Configuração em `pytest.ini`:
-  - `pythonpath = . scripts/python`: permite importar o pacote `app` (na raiz) e os scripts de `scripts/python`.
+  - `pythonpath = .`: permite importar o pacote `app` a partir da raiz.
   - `testpaths = tests`: a coleta parte de `tests/`.
   - `python_functions = test_* _test_*`: funções de teste são as que começam com `test_` ou `_test_`.
 
@@ -20,7 +20,6 @@ tests/
     ├── controllers/
     ├── database/
     ├── models/
-    ├── scripts/
     ├── services/
     ├── views/
     └── test_main.py
@@ -54,10 +53,9 @@ Valida payloads e linhas de dados contra os JSON Schemas em `specs/schemas/`. `c
 ### 4.2 Unitários (`tests/unit/`)
 
 - **config/**: `test_configuracao.py` cobre a leitura da configuração da aplicação.
-- **controllers/**: `CalendarioController`, `DashboardController`, `MetaController` e `SyncController` com models e serviços substituídos por dublês; `test_relatos_cli.py` testa a CLI de relatos sem banco, Google ou SMTP.
+- **controllers/**: `CalendarioController`, `DashboardController`, `MetaController` e `SyncController` com models e serviços substituídos por dublês; `test_relatos_cli.py` testa a CLI de relatos sem banco, Google ou SMTP; `test_metas_cli_calcular.py` fixa o subcomando `calcular` (cálculo dos dias-alvo, incluindo regras de frequência e arredondamento de 75%); `test_metas_cli_importar.py` cobre o subcomando `importar` (CSV de metas) com conexão falsa.
 - **database/**: `test_ddl_estrutura.py` verifica a ordem e a presença dos arquivos DDL, seeds e views documentados; `test_migracao_frequencias.py` verifica o bloco de migração de frequências no SQL.
-- **models/**: entidades e acesso a dados (`calendario`, `consulta`, `datas`, `de_para`, `execucao`, `frequencia`, `gravacao`, `meta`, `periodo`, `subcategoria`) usando cursores falsos, sem banco real.
-- **scripts/**: `test_calc_metas_2026.py` fixa o comportamento de `calculate_targets` (caracterização, incluindo regras de frequência e arredondamento de 75%); `test_seed_from_csv.py` cobre o script de seed a partir de CSV.
+- **models/**: entidades e acesso a dados (`calendario`, `consulta`, `datas`, `de_para`, `execucao`, `frequencia`, `gravacao`, `meta`, `periodo`, `subcategoria`) usando cursores falsos, sem banco real. `test_datas.py` cobre `formatar_data_padrao`, que substituiu o antigo `gerar_data_padrao.py`.
 - **services/**: cálculo logístico (função pura sobre DataFrames), e-mail, mapeamento e OAuth do Google Tasks, orquestração do sync do Google Tasks e importação do Notion (conexão falsa).
 - **views/**: componentes e telas Flet (dashboard, metas, relato por e-mail, janela de relato, roda da vida), sem abrir janela real.
 - **test_main.py**: ponto de entrada da aplicação `app/main.py`.

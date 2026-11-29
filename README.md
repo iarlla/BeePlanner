@@ -49,18 +49,13 @@ graph TD
 │   ├── config/                 # Leitura do .env
 │   ├── models/                 # Acesso a dados e domínio (banco, consulta, gravacao, datas, periodo, subcategoria, frequencia, calendario, execucao, meta)
 │   ├── views/                  # components/ (Flet) e email/ (modelo HTML dos relatos)
-│   ├── controllers/            # Orquestração view <-> model
+│   ├── controllers/            # Orquestração view <-> model; metas_cli.py (calcular/importar metas), relatos_cli.py (relatos)
 │   └── services/               # email_service (SMTP), google_tasks_service (Google Tasks), calculo_logistico_service (cálculo de metas), notion_import_service (importação Notion)
 │
 ├── database/                   # Modelagem SQL (Star Schema): ddl/, views/, seeds/
 ├── prototypes/                 # Protótipos de UI (HTML/CSS/JS)
 │
-├── scripts/
-│   ├── python/                 # Utilitários (calendário, metas, agenda_email.py)
-│   ├── apps_script/            # google_tasks_sync.gs (Tasks -> DB)
-│   └── daily_ops/              # seed_from_csv.py
-│
-├── tests/                      # Espelha app/ (config, models, views, services, scripts)
+├── tests/                      # Espelha app/ (config, models, views, services, controllers)
 └── docs/                       # Documentação e Blueprints
 ```
 
@@ -81,7 +76,7 @@ Script `Google Apps Script` que roda diariamente para capturar tarefas concluíd
 
 ### 3. Diário de Bordo / Ata (Python App) 🆕
 
-Interface em Flet (`app/views/janela_relato.py`), aberta pelo `app/main.py` ou pelo atalho `scripts/python/agenda_email.py`, para formalizar o encerramento do dia e enviar os relatos.
+Interface em Flet (`app/views/janela_relato.py`), aberta pelo `app/main.py`, para formalizar o encerramento do dia e enviar os relatos.
 
 * **Feature:** Envio de e-mail formatado via SMTP (Gmail).
 * **Padronização:** Assunto automático com o "Dia do Ano" (ex: *Ata do dia 45*), facilitando a busca futura.
@@ -103,7 +98,7 @@ Execute os scripts na ordem:
 
 1. DDL em `database/ddl/`, na ordem `00_base.sql` → `01_dim_subcategorias.sql` → `02_dim_calendario.sql` → `03_dim_frequencias.sql` → `04_dim_metas.sql` → `05_fact_execucoes.sql` → `06_fact_itens_agenda.sql` → `07_diario_bordo.sql` → `08_configuracao_roda.sql` → `09_dim_eixos.sql`
 2. Seeds em `database/seeds/`: `initial_data.sql` (popula frequências e categorias) e depois `02_roda_da_vida.sql`
-3. Importe o CSV gerado por `calc_metas_2026.py` para a tabela `dim_metas`.
+3. Calcule os dias-alvo das metas com `venv/bin/python -m app.controllers.metas_cli calcular` e importe o CSV para a tabela `dim_metas` com `venv/bin/python -m app.controllers.metas_cli importar`.
 4. Views em `database/views/`, na ordem de dependência: `vw_expectativa_metas.sql` → `vw_radar_roda_da_vida.sql` → `vw_dashboard_final.sql`. Observação: `vw_dashboard_final` depende de `vw_expectativa_metas`, então esta deve ser criada antes.
 
 > Guia completo de execução: [docs/04_executar_projeto.md](docs/04_executar_projeto.md). Índice da documentação: [docs/README.md](docs/README.md).
@@ -120,10 +115,6 @@ venv/bin/pip install -r requirements.txt
 3. Execução da aplicação principal (navegação entre dashboard, metas e relato), a partir da **raiz do repositório**:
 ```bash
 venv/bin/python -m app.main
-```
-4. Atalho de envio manual dos relatos. `scripts/python/agenda_email.py` não tem lógica própria: apenas abre a view Flet de relato (`abrir_janela`):
-```bash
-venv/bin/python scripts/python/agenda_email.py
 ```
 
 *A view de relato permite escolher o tipo (diário, semanal, mensal ou anual), o destinatário, editar o HTML e enviar. No diário, o envio inclui a ata do dia.*
@@ -166,7 +157,7 @@ python -m app.controllers.relatos_cli --periodo diario
 * **Iniciar em:** `C:\caminho\para\BeePlanner` (a raiz do repositório)
 * **Disparadores:** diário às 23:30; semanal, domingo às 22:00; mensal, dia 1º às 08:00; anual, 1º/jan às 08:00.
 
-### 3. Utilitário de Data (`gerar_data_padrao.py`)
+### 3. Utilitário de Data (`app/models/datas.py#formatar_data_padrao`)
 
 Módulo auxiliar que formata datas no padrão brasileiro com metadados de engenharia (Dia do Ano, Semana ISO).
 

@@ -1,16 +1,9 @@
 """Contrato: parâmetros de INSERT do seed contra meta_entity.schema.json."""
-import importlib.util
-from pathlib import Path
-
 import jsonschema
 import pytest
 
+from app.controllers.metas_cli import importar_csv
 from app.models.meta import Meta
-
-_CAMINHO = Path(__file__).resolve().parents[2] / "scripts" / "daily_ops" / "seed_from_csv.py"
-_spec = importlib.util.spec_from_file_location("seed_from_csv_contrato", _CAMINHO)
-_seed = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_seed)
 
 _COLUNAS = ("subcategoria_id", "frequencia_id", "titulo", "total_dias_100", "alvo_75_percent")
 _META_OK = {"subcategoria_id": 1, "frequencia_id": 2, "titulo": "Correr",
@@ -67,7 +60,7 @@ def _metas_inseridas(tmp_path):
         encoding="utf-8",
     )
     conn = _ConexaoFalsa()
-    _seed.rodar_seed(conn=conn, caminho_csv=str(arq))
+    importar_csv(arq, conn=conn)
     return [
         dict(zip(_COLUNAS, params))
         for sql, params in conn.executados

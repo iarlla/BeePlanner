@@ -29,13 +29,12 @@ flowchart LR
   n_tests_unit_views_test_email_relato_py["tests/unit/views/test_email_relato.py"]
   n_tests_unit_views_test_janela_relato_py["tests/unit/views/test_janela_relato.py"]
   n_tests_unit_views_test_janela_relato_py_test_abrir_janela_usa_flet["tests/unit/views/test_janela_relato.py#35;test_abrir_janela_usa_flet"]
-  n_tests_unit_views_test_janela_relato_py_test_agenda_email_so_chama_abrir_janela["tests/unit/views/test_janela_relato.py#35;test_agenda_email_so_chama_abrir_janela"]
   n_tests_unit_views_test_janela_relato_py_test_campos_vazios_nao_envia["tests/unit/views/test_janela_relato.py#35;test_campos_vazios_nao_envia"]
   n_tests_unit_views_test_janela_relato_py_test_construir_relato_preenche_campos["tests/unit/views/test_janela_relato.py#35;test_construir_relato_preenche_campos"]
   n_tests_unit_views_test_janela_relato_py_test_diario_envia_com_ata["tests/unit/views/test_janela_relato.py#35;test_diario_envia_com_ata"]
   n_tests_unit_views_test_janela_relato_py_test_falha_no_email_mostra_erro["tests/unit/views/test_janela_relato.py#35;test_falha_no_email_mostra_erro"]
   n_tests_unit_views_test_janela_relato_py_test_importar_nao_abre_janela["tests/unit/views/test_janela_relato.py#35;test_importar_nao_abre_janela"]
-  n_tests_unit_views_test_janela_relato_py_test_sem_tkinter_em_app_e_scripts["tests/unit/views/test_janela_relato.py#35;test_sem_tkinter_em_app_e_scripts"]
+  n_tests_unit_views_test_janela_relato_py_test_sem_tkinter_em_app["tests/unit/views/test_janela_relato.py#35;test_sem_tkinter_em_app"]
   n_tests_unit_views_test_janela_relato_py_test_semanal_envia_sem_ata["tests/unit/views/test_janela_relato.py#35;test_semanal_envia_sem_ata"]
   n_tests_unit_views_test_metas_view_py["tests/unit/views/test_metas_view.py"]
   n_tests_unit_views_test_metas_view_py_test_cartao_meta_limita_progresso["tests/unit/views/test_metas_view.py#35;test_cartao_meta_limita_progresso"]
@@ -68,13 +67,12 @@ flowchart LR
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_montar_relato
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_views_email_relato_py_resumo_status
   n_tests_unit_views_test_janela_relato_py_test_abrir_janela_usa_flet -->|pertence| n_tests_unit_views_test_janela_relato_py
-  n_tests_unit_views_test_janela_relato_py_test_agenda_email_so_chama_abrir_janela -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py_test_campos_vazios_nao_envia -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py_test_construir_relato_preenche_campos -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py_test_diario_envia_com_ata -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py_test_falha_no_email_mostra_erro -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py_test_importar_nao_abre_janela -->|pertence| n_tests_unit_views_test_janela_relato_py
-  n_tests_unit_views_test_janela_relato_py_test_sem_tkinter_em_app_e_scripts -->|pertence| n_tests_unit_views_test_janela_relato_py
+  n_tests_unit_views_test_janela_relato_py_test_sem_tkinter_em_app -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py_test_semanal_envia_sem_ata -->|pertence| n_tests_unit_views_test_janela_relato_py
   n_tests_unit_views_test_janela_relato_py -->|importa| n_app_config_configuracao_py
   n_tests_unit_views_test_janela_relato_py -.->|chama| n_app_config_configuracao_py_Config

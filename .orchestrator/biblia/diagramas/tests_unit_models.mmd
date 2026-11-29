@@ -7,6 +7,8 @@ flowchart LR
   n_app_models_consulta_py_Item["app/models/consulta.py#35;Item"]
   n_app_models_consulta_py_buscar_ata["app/models/consulta.py#35;buscar_ata"]
   n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_datas_py["app/models/datas.py"]
+  n_app_models_datas_py_formatar_data_padrao["app/models/datas.py#35;formatar_data_padrao"]
   n_app_models_de_para_py["app/models/de_para.py"]
   n_app_models_de_para_py_aplicar_de_para["app/models/de_para.py#35;aplicar_de_para"]
   n_app_models_execucao_py["app/models/execucao.py"]
@@ -34,6 +36,9 @@ flowchart LR
   n_tests_unit_models_test_calendario_py["tests/unit/models/test_calendario.py"]
   n_tests_unit_models_test_consulta_py["tests/unit/models/test_consulta.py"]
   n_tests_unit_models_test_datas_py["tests/unit/models/test_datas.py"]
+  n_tests_unit_models_test_datas_py_test_formatar_data_padrao_data_fixa_completa["tests/unit/models/test_datas.py#35;test_formatar_data_padrao_data_fixa_completa"]
+  n_tests_unit_models_test_datas_py_test_formatar_data_padrao_dia_do_ano_bissexto["tests/unit/models/test_datas.py#35;test_formatar_data_padrao_dia_do_ano_bissexto"]
+  n_tests_unit_models_test_datas_py_test_formatar_data_padrao_semana_iso_virada_de_ano["tests/unit/models/test_datas.py#35;test_formatar_data_padrao_semana_iso_virada_de_ano"]
   n_tests_unit_models_test_de_para_py["tests/unit/models/test_de_para.py"]
   n_tests_unit_models_test_de_para_py_test_destino_inexistente_levanta_value_error_antes_de_alterar["tests/unit/models/test_de_para.py#35;test_destino_inexistente_levanta_value_error_antes_de_alterar"]
   n_tests_unit_models_test_de_para_py_test_erro_faz_rollback_e_relanca["tests/unit/models/test_de_para.py#35;test_erro_faz_rollback_e_relanca"]
@@ -61,7 +66,12 @@ flowchart LR
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_Item
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_tests_unit_models_test_datas_py_test_formatar_data_padrao_data_fixa_completa -->|pertence| n_tests_unit_models_test_datas_py
+  n_tests_unit_models_test_datas_py_test_formatar_data_padrao_dia_do_ano_bissexto -->|pertence| n_tests_unit_models_test_datas_py
+  n_tests_unit_models_test_datas_py_test_formatar_data_padrao_semana_iso_virada_de_ano -->|pertence| n_tests_unit_models_test_datas_py
   n_tests_unit_models_test_datas_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_datas_py -->|importa| n_app_models_datas_py
+  n_tests_unit_models_test_datas_py -.->|chama| n_app_models_datas_py_formatar_data_padrao
   n_tests_unit_models_test_de_para_py_test_destino_inexistente_levanta_value_error_antes_de_alterar -->|pertence| n_tests_unit_models_test_de_para_py
   n_tests_unit_models_test_de_para_py_test_erro_faz_rollback_e_relanca -->|pertence| n_tests_unit_models_test_de_para_py
   n_tests_unit_models_test_de_para_py_test_mapa_vazio_levanta_value_error_sem_tocar -->|pertence| n_tests_unit_models_test_de_para_py

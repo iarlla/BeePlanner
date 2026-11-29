@@ -73,23 +73,7 @@ flowchart LR
   n_regra_sync_upsert_sem_apagar["regra:sync-upsert-sem-apagar"]
   n_regra_um_checkin_por_meta_dia["regra:um-checkin-por-meta-dia"]
   n_regra_uma_ata_por_dia["regra:uma-ata-por-dia"]
-  n_scripts_daily_ops_seed_from_csv_py_rodar_seed["scripts/daily_ops/seed_from_csv.py#35;rodar_seed"]
-  n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target["scripts/python/Gerador_de_Calendário.py#35;calculate_goal_target"]
-  n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension["scripts/python/Gerador_de_Calendário.py#35;generate_calendar_dimension"]
-  n_scripts_python_calc_metas_2026_py_calculate_targets["scripts/python/calc_metas_2026.py#35;calculate_targets"]
-  n_scripts_python_generate_calendar_py_generate_calendar_csv["scripts/python/generate_calendar.py#35;generate_calendar_csv"]
-  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual["scripts/python/gerar_data_padrao.py#35;formatar_data_hora_atual"]
-  n_scripts_python_calc_metas_2026_py_calculate_targets -->|implementa| n_regra_alvo_75_porcento
-  n_scripts_python_calc_metas_2026_py_calculate_targets -->|implementa| n_regra_dias_alvo_por_frequencia
-  n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target -->|implementa| n_regra_dias_alvo_por_frequencia
-  n_scripts_python_calc_metas_2026_py_calculate_targets -->|le| n_contrato_csv_metas_notion
-  n_scripts_python_calc_metas_2026_py_calculate_targets -->|le| n_contrato_csv_dim_calendario
-  n_scripts_python_generate_calendar_py_generate_calendar_csv -->|escreve| n_contrato_csv_dim_calendario
-  n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|escreve| n_entidade_dim_calendario
   n_contrato_csv_dim_calendario -->|pertence| n_entidade_dim_calendario
-  n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|le| n_contrato_csv_metas_12_areas
-  n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|escreve| n_entidade_dim_metas
-  n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|implementa| n_regra_roda_3_a_12_eixos
   n_entidade_fact_execucoes -->|depende| n_entidade_dim_metas
   n_entidade_fact_execucoes -->|implementa| n_regra_um_checkin_por_meta_dia
   n_entidade_dim_metas -->|depende| n_entidade_dim_frequencias
@@ -97,9 +81,6 @@ flowchart LR
   n_contrato_csv_metas_12_areas -->|pertence| n_entidade_dim_metas
   n_contrato_csv_metas_notion -->|pertence| n_entidade_dim_metas
   n_entidade_configuracao_roda -->|depende| n_regra_roda_3_a_12_eixos
-  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|implementa| n_regra_semana_iso
-  n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|implementa| n_regra_dia_semana_iso
-  n_scripts_python_generate_calendar_py_generate_calendar_csv -->|implementa| n_regra_dia_semana_iso
   n_entidade_dim_calendario -->|depende| n_regra_dia_semana_iso
   n_app_controllers_relatos_cli_py_main -->|implementa| n_contrato_cli_relatos
   n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_sync_antes_do_relato

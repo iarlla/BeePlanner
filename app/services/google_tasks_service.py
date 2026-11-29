@@ -1,6 +1,6 @@
 """OAuth de app instalado e sincronização Google Tasks e Calendar para o PostgreSQL.
 
-Substitui scripts/apps_script/google_tasks_sync.gs. As bibliotecas do Google
+Substitui o antigo Apps Script. As bibliotecas do Google
 (auth, oauthlib e discovery) são importadas só dentro de obter_servicos, para que importar
 este módulo não exija as libs instaladas. O token fica em
 config.google_token_path (fora do git); o client secret do app instalado é lido

@@ -25,8 +25,8 @@ Data: 2026-11-29 · Nível orq: padrão · Pré-requisito: F05 mesclada (CLI em 
 ## F09 — Models e services
 - app/models/{subcategoria,calendario,frequencia,meta,execucao}.py.
 - Renomear app/services/envio.py → email_service.py; sync_google.py + google_api.py → google_tasks_service.py; atualizar imports e testes.
-- calculo_logistico_service.py a partir de scripts/python/calc_metas_2026.py — testes de caracterização ANTES da migração.
-- notion_import_service.py a partir de scripts/daily_ops/seed_from_csv.py.
+- calculo_logistico_service.py a partir de scripts/python/calc_metas_2026.py (removido na F16; ver app/controllers/metas_cli.py / app.main) — testes de caracterização ANTES da migração.
+- notion_import_service.py a partir de scripts/daily_ops/seed_from_csv.py (removido na F16; ver app/controllers/metas_cli.py / app.main).
 - Mantidos: banco, consulta, gravacao, datas, periodo. O .gs continua, marcado obsoleto.
 
 ## F10 — UI Flet
