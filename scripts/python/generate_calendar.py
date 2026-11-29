@@ -10,9 +10,9 @@ def generate_calendar_csv(start_year, end_year, filename="dim_calendario.csv"):
     df["ano"] = df["data_id"].dt.year
     df["mes"] = df["data_id"].dt.month
     df["dia"] = df["data_id"].dt.day
-    # Converte Segunda=0 (Pandas) para Domingo=0 (SQL Standard)
-    df["dia_semana"] = (df["data_id"].dt.weekday + 1) % 7
-    df["is_fim_semana"] = df["dia_semana"].isin([0, 6])
+    # Dia da semana ISO: segunda = 1 ... domingo = 7 (isoweekday)
+    df["dia_semana"] = df["data_id"].dt.dayofweek + 1
+    df["is_fim_semana"] = df["dia_semana"] >= 6
     df["is_bissexto"] = df["data_id"].dt.is_leap_year
     
     df.to_csv(filename, index=False)

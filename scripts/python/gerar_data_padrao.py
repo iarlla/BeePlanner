@@ -1,6 +1,8 @@
 import datetime
 import locale
 
+from relatos.datas import semana_iso
+
 def formatar_data_hora_atual():
   """
   Define a localidade para português do Brasil e formata a data e hora atuais.
@@ -21,9 +23,12 @@ def formatar_data_hora_atual():
   # Pega a data e hora atuais
   agora = datetime.datetime.now()
 
+  # Semana ISO 8601 (segunda como primeiro dia), via relatos.datas
+  _, semana = semana_iso(agora.date())
+
   # Formata a string de acordo com as diretivas fornecidas
   # %j -> Dia do ano como um número decimal [001,366]
-  # %U -> Número da semana do ano (Domingo como primeiro dia) [00,53]
+  # Semana -> Número da semana ISO 8601 (preenchido por relatos.datas)
   # %A -> Nome completo do dia da semana (localizado)
   # %d -> Dia do mês como um número decimal [01,31]
   # %B -> Nome completo do mês (localizado)
@@ -31,7 +36,7 @@ def formatar_data_hora_atual():
   # %H -> Hora (relógio 24h) como um número decimal [00,23]
   # %M -> Minuto como um número decimal [00,59]
   # %S -> Segundo como um número decimal [00,61]
-  formato = "Dia %j, Semana %U, %A, %d de %B de %Y, %H:%M:%S"
+  formato = f"Dia %j, Semana {semana:02d}, %A, %d de %B de %Y, %H:%M:%S"
   data_hora_formatada = agora.strftime(formato)
 
   return data_hora_formatada
