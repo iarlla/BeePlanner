@@ -2,9 +2,9 @@ from datetime import date
 
 import pytest
 
-from app.services import envio
+from app.services import email_service
 from app.config.configuracao import carregar_config
-from app.services.envio import enviar_com_ata, enviar_email, enviar_relato, salvar_ata
+from app.services.email_service import enviar_com_ata, enviar_email, enviar_relato, salvar_ata
 
 
 def _config():
@@ -104,7 +104,7 @@ def _test_salvar_ata_upsert_com_dia_ano_e_semana_iso():
 
 def _test_enviar_com_ata_grava_e_comita_antes_do_smtp(monkeypatch):
     reg = []
-    monkeypatch.setattr(envio.smtplib, "SMTP_SSL", _SmtpFalso(reg))
+    monkeypatch.setattr(email_service.smtplib, "SMTP_SSL", _SmtpFalso(reg))
     ok, motivo = enviar_com_ata(_ConexaoFalsa(reg), _config(), ["a@x.com"], "A", "<p/>", date(2026, 3, 2))
     assert ok is True
     nomes = [r[0] for r in reg]
@@ -114,7 +114,7 @@ def _test_enviar_com_ata_grava_e_comita_antes_do_smtp(monkeypatch):
 
 def _test_enviar_com_ata_falha_smtp_mantem_ata(monkeypatch):
     reg = []
-    monkeypatch.setattr(envio.smtplib, "SMTP_SSL", _SmtpFalso(reg, falhar=True))
+    monkeypatch.setattr(email_service.smtplib, "SMTP_SSL", _SmtpFalso(reg, falhar=True))
     ok, motivo = enviar_com_ata(_ConexaoFalsa(reg), _config(), ["a@x.com"], "A", "<p/>", date(2026, 3, 2))
     assert ok is False
     assert "falha de login" in motivo
@@ -125,7 +125,7 @@ def _test_enviar_com_ata_falha_smtp_mantem_ata(monkeypatch):
 
 def _test_enviar_relato_so_envia(monkeypatch):
     reg = []
-    monkeypatch.setattr(envio.smtplib, "SMTP_SSL", _SmtpFalso(reg))
+    monkeypatch.setattr(email_service.smtplib, "SMTP_SSL", _SmtpFalso(reg))
     ok, _ = enviar_relato(_config(), ["a@x.com"], "A", "<p/>")
     assert ok is True
     assert [r[0] for r in reg if r[0] in ("execute", "commit")] == []
@@ -133,7 +133,7 @@ def _test_enviar_relato_so_envia(monkeypatch):
 
 
 def _test_enviar_relato_falha_retorna_motivo(monkeypatch):
-    monkeypatch.setattr(envio.smtplib, "SMTP_SSL", _SmtpFalso([], falhar=True))
+    monkeypatch.setattr(email_service.smtplib, "SMTP_SSL", _SmtpFalso([], falhar=True))
     ok, motivo = enviar_relato(_config(), ["a@x.com"], "A", "<p/>")
     assert ok is False and "falha de login" in motivo
 

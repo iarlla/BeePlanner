@@ -19,16 +19,12 @@ flowchart LR
   n_app_services_email_service_py_enviar_com_ata["app/services/email_service.py#35;enviar_com_ata"]
   n_app_services_email_service_py_enviar_relato["app/services/email_service.py#35;enviar_relato"]
   n_app_services_email_service_py_salvar_ata["app/services/email_service.py#35;salvar_ata"]
-  n_app_services_envio_py_enviar_relato["app/services/envio.py#35;enviar_relato"]
-  n_app_services_envio_py_salvar_ata["app/services/envio.py#35;salvar_ata"]
-  n_app_services_google_api_py_obter_servicos["app/services/google_api.py#35;obter_servicos"]
   n_app_services_google_tasks_service_py_mapear_evento["app/services/google_tasks_service.py#35;mapear_evento"]
   n_app_services_google_tasks_service_py_mapear_tarefa["app/services/google_tasks_service.py#35;mapear_tarefa"]
   n_app_services_google_tasks_service_py_obter_servicos["app/services/google_tasks_service.py#35;obter_servicos"]
   n_app_services_google_tasks_service_py_sincronizar["app/services/google_tasks_service.py#35;sincronizar"]
   n_app_services_notion_import_service_py_importar_metas["app/services/notion_import_service.py#35;importar_metas"]
   n_app_services_notion_import_service_py_ler_csv_metas["app/services/notion_import_service.py#35;ler_csv_metas"]
-  n_app_services_sync_google_py_sincronizar["app/services/sync_google.py#35;sincronizar"]
   n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
   n_app_views_janela_relato_py_construir_relato["app/views/janela_relato.py#35;construir_relato"]
   n_contrato_api_google["contrato:api-google"]
@@ -103,14 +99,9 @@ flowchart LR
   n_app_config_configuracao_py_carregar_config -->|le| n_contrato_env_relatos
   n_app_models_gravacao_py_upsert_itens -->|escreve| n_entidade_itens_agenda
   n_app_models_consulta_py_buscar_itens -->|le| n_entidade_itens_agenda
-  n_app_services_sync_google_py_sincronizar -->|escreve| n_entidade_itens_agenda
   n_app_models_gravacao_py_ler_marcador -->|le| n_entidade_sync_google_estado
   n_app_models_gravacao_py_gravar_marcador -->|escreve| n_entidade_sync_google_estado
   n_app_views_email_relato_py_montar_relato -->|implementa| n_contrato_email_relato_periodico
-  n_app_services_envio_py_enviar_relato -->|depende| n_contrato_email_relato_periodico
-  n_app_services_google_api_py_obter_servicos -->|implementa| n_contrato_api_google
-  n_app_services_sync_google_py_sincronizar -->|le| n_contrato_api_google
-  n_app_services_envio_py_salvar_ata -->|escreve| n_entidade_diario_bordo
   n_prototypes_view_beeplanner_js -->|implementa| n_regra_semana_iso
   n_contrato_schema_notion_import -->|depende| n_contrato_csv_metas_12_areas
   n_contrato_schema_google_tasks -->|depende| n_contrato_api_google

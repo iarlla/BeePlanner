@@ -47,10 +47,10 @@ graph TD
 │
 ├── app/                        # Aplicação Python/Flet (MVC)
 │   ├── config/                 # Leitura do .env
-│   ├── models/                 # Acesso a dados e domínio (banco, consulta, gravacao, datas, periodo)
+│   ├── models/                 # Acesso a dados e domínio (banco, consulta, gravacao, datas, periodo, subcategoria, frequencia, calendario, execucao, meta)
 │   ├── views/                  # components/ (Flet) e email/ (modelo HTML dos relatos)
 │   ├── controllers/            # Orquestração view <-> model
-│   └── services/               # SMTP e integrações Google
+│   └── services/               # email_service (SMTP), google_tasks_service (Google Tasks), calculo_logistico_service (cálculo de metas), notion_import_service (importação Notion)
 │
 ├── database/                   # Modelagem SQL (Star Schema): ddl/, views/, seeds/
 ├── prototypes/                 # Protótipos de UI (HTML/CSS/JS)

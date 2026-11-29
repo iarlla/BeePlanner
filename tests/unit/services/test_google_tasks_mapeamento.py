@@ -2,8 +2,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from app.services import sync_google
-from app.services.sync_google import mapear_evento, mapear_tarefa, normalizar_titulo
+from app.services import google_tasks_service
+from app.services.google_tasks_service import mapear_evento, mapear_tarefa, normalizar_titulo
 
 TZ = ZoneInfo("America/Sao_Paulo")
 
@@ -69,7 +69,7 @@ def _test_normalizar_titulo():
 
 
 def _test_sem_import_google_no_modulo():
-    fonte = Path(sync_google.__file__).read_text(encoding="utf-8")
+    fonte = Path(google_tasks_service.__file__).read_text(encoding="utf-8")
     for linha in fonte.splitlines():
         if not linha.startswith((" ", "\t")):
             assert "googleapiclient" not in linha and "google." not in linha

@@ -1,13 +1,13 @@
 # Módulo app/models
 
-40 nós (planejado 19, implementado 21)
+40 nós (planejado 2, implementado 38)
 
 - `app/models/__init__.py` (modulo, implementado) — Marca o pacote de models do app; não contém lógica.
 - `app/models/banco.py` (modulo, implementado) — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar.
 - `app/models/banco.py#conectar` (funcao, implementado) — Abre a conexão com o PostgreSQL usando as credenciais DB_* da Config, para ser reaproveitada nas leituras e gravações. · `def conectar(config: Config)`
-- `app/models/calendario.py` (modulo, planejado) — Model do dia de calendário e leitura de dim_calendario.
-- `app/models/calendario.py#DiaCalendario` (funcao, planejado) — Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto). · `class DiaCalendario`
-- `app/models/calendario.py#listar_dias` (funcao, planejado) — Lê os dias entre inicio e fim (inclusive) em ordem de data. · `def listar_dias(conn, inicio: date, fim: date) -> list[DiaCalendario]`
+- `app/models/calendario.py` (modulo, implementado) — Model do dia de calendário e leitura de dim_calendario.
+- `app/models/calendario.py#DiaCalendario` (funcao, implementado) — Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto). · `class DiaCalendario`
+- `app/models/calendario.py#listar_dias` (funcao, implementado) — Lê os dias entre inicio e fim (inclusive) em ordem de data. · `def listar_dias(conn, inicio: date, fim: date) -> list[DiaCalendario]`
 - `app/models/consulta.py` (modulo, implementado) — Lê do PostgreSQL os itens do período e a ata do dia, devolvendo dados simples que alimentam o modelo HTML dos relatos.
 - `app/models/consulta.py#Item` (funcao, implementado) — Representa um item de tarefa ou evento do período (tipo, título, data, início, fim, status e origem) sem depender do banco. · `class Item`
 - `app/models/consulta.py#buscar_ata` (funcao, implementado) — Retorna o texto da ata do dia guardada em diario_bordo, ou None se não houver; só faz leitura. · `def buscar_ata(conn, dia: date) -> str | None`
@@ -20,25 +20,25 @@
 - `app/models/datas.py#semanas_no_ano` (funcao, implementado) — Informa quantas semanas ISO tem o ano (52 ou 53), tomando 28 de dezembro como referência. · `def semanas_no_ano(ano: int) -> int`
 - `app/models/de_para.py` (modulo, planejado) — De-Para de eixos da roda (RN2) em transação.
 - `app/models/de_para.py#aplicar_de_para` (funcao, planejado) — Para cada eixo origem→destino faz UPDATE dim_metas SET eixo_id numa transação (commit no fim, rollback e relança em erro); nunca DELETE; devolve metas movidas. · `def aplicar_de_para(conn, mapa: dict[int, int]) -> int`
-- `app/models/execucao.py` (modulo, planejado) — Model de execução (check-in) de meta e leitura de fact_execucoes.
-- `app/models/execucao.py#Execucao` (funcao, planejado) — Dataclass de um check-in (id, meta_id, data_conclusao, fonte_origem). · `class Execucao`
-- `app/models/execucao.py#contar_por_meta` (funcao, planejado) — Conta os check-ins do ano por meta_id, base do progresso da roda. · `def contar_por_meta(conn, ano: int) -> dict[int, int]`
-- `app/models/execucao.py#listar_execucoes` (funcao, planejado) — Lê os check-ins entre duas datas (inclusive), ordenados por data e meta. · `def listar_execucoes(conn, inicio: date, fim: date) -> list[Execucao]`
-- `app/models/frequencia.py` (modulo, planejado) — Model da frequência de metas e leitura de dim_frequencias.
-- `app/models/frequencia.py#Frequencia` (funcao, planejado) — Dataclass imutável de uma linha de dim_frequencias (id, nome, tipo DIARIO/SEMANAL/MENSAL). · `class Frequencia`
-- `app/models/frequencia.py#listar_frequencias` (funcao, planejado) — Lê o catálogo de frequências ordenado por id; só leitura. · `def listar_frequencias(conn) -> list[Frequencia]`
+- `app/models/execucao.py` (modulo, implementado) — Model de execução (check-in) de meta e leitura de fact_execucoes.
+- `app/models/execucao.py#Execucao` (funcao, implementado) — Dataclass de um check-in (id, meta_id, data_conclusao, fonte_origem). · `class Execucao`
+- `app/models/execucao.py#contar_por_meta` (funcao, implementado) — Conta os check-ins do ano por meta_id, base do progresso da roda. · `def contar_por_meta(conn, ano: int) -> dict[int, int]`
+- `app/models/execucao.py#listar_execucoes` (funcao, implementado) — Lê os check-ins entre duas datas (inclusive), ordenados por data e meta. · `def listar_execucoes(conn, inicio: date, fim: date) -> list[Execucao]`
+- `app/models/frequencia.py` (modulo, implementado) — Model da frequência de metas e leitura de dim_frequencias.
+- `app/models/frequencia.py#Frequencia` (funcao, implementado) — Dataclass imutável de uma linha de dim_frequencias (id, nome, tipo DIARIO/SEMANAL/MENSAL). · `class Frequencia`
+- `app/models/frequencia.py#listar_frequencias` (funcao, implementado) — Lê o catálogo de frequências ordenado por id; só leitura. · `def listar_frequencias(conn) -> list[Frequencia]`
 - `app/models/gravacao.py` (modulo, implementado) — Faz a escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais por fonte, sem apagar registros.
 - `app/models/gravacao.py#gravar_marcador` (funcao, implementado) — Grava ou atualiza o marcador de última sincronização da fonte, chamado só após um sync bem-sucedido. · `def gravar_marcador(conn, fonte: str, valor: datetime) -> None`
 - `app/models/gravacao.py#ler_marcador` (funcao, implementado) — Lê o marcador da última sincronização da fonte, retornando None na primeira execução para disparar a carga inicial. · `def ler_marcador(conn, fonte: str) -> datetime | None`
 - `app/models/gravacao.py#registrar_checkins` (funcao, implementado) — Gera check-ins para tarefas concluídas cujo título casa com uma meta cadastrada e devolve quantos foram inseridos, ignorando conflitos. · `def registrar_checkins(conn, itens: list[dict]) -> int`
 - `app/models/gravacao.py#upsert_itens` (funcao, implementado) — Grava os itens em fact_itens_agenda pela chave (origem, id_externo), atualizando os existentes, e devolve a quantidade processada. · `def upsert_itens(conn, itens: list[dict]) -> int`
-- `app/models/meta.py` (modulo, planejado) — Model da meta e leitura/gravação de dim_metas.
-- `app/models/meta.py#Meta` (funcao, planejado) — Dataclass da meta (id, subcategoria_id, eixo_id, frequencia_id, titulo, total_dias_100, alvo_75_percent) com para_dict() conforme meta_entity.schema.json. · `class Meta`
-- `app/models/meta.py#listar_metas` (funcao, planejado) — Lê todas as metas ordenadas por subcategoria e título. · `def listar_metas(conn) -> list[Meta]`
-- `app/models/meta.py#salvar_meta` (funcao, planejado) — Insere (id None) ou atualiza a meta e devolve o id; não faz commit (quem chama controla a transação). · `def salvar_meta(conn, meta: Meta) -> int`
+- `app/models/meta.py` (modulo, implementado) — Model da meta e leitura/gravação de dim_metas.
+- `app/models/meta.py#Meta` (funcao, implementado) — Dataclass da meta (id, subcategoria_id, eixo_id, frequencia_id, titulo, total_dias_100, alvo_75_percent) com para_dict() conforme meta_entity.schema.json. · `class Meta`
+- `app/models/meta.py#listar_metas` (funcao, implementado) — Lê todas as metas ordenadas por subcategoria e título. · `def listar_metas(conn) -> list[Meta]`
+- `app/models/meta.py#salvar_meta` (funcao, implementado) — Insere (id None) ou atualiza a meta e devolve o id; não faz commit (quem chama controla a transação). · `def salvar_meta(conn, meta: Meta) -> int`
 - `app/models/periodo.py` (modulo, implementado) — Calcula os períodos dos relatos (diário, semanal ISO, mensal e anual) e a data de referência padrão para o agendamento.
 - `app/models/periodo.py#periodo` (funcao, implementado) — Devolve início, fim (inclusivos) e rótulo do período do tipo pedido que contém a data de referência; rejeita tipos inválidos. · `def periodo(tipo: str, referencia: date) -> tuple[date, date, str]`
 - `app/models/periodo.py#referencia_padrao` (funcao, implementado) — Define a data de referência do envio: hoje para relatos diários e semanais, e ontem para mensais e anuais, já que fecham o período anterior. · `def referencia_padrao(tipo: str, hoje: date) -> date`
-- `app/models/subcategoria.py` (modulo, planejado) — Model da subcategoria (área de vida) e leitura de dim_subcategorias.
-- `app/models/subcategoria.py#Subcategoria` (funcao, planejado) — Dataclass imutável de uma linha de dim_subcategorias (id, nome, area_vida). · `class Subcategoria`
-- `app/models/subcategoria.py#listar_subcategorias` (funcao, planejado) — Lê todas as subcategorias ordenadas por id; só leitura. · `def listar_subcategorias(conn) -> list[Subcategoria]`
+- `app/models/subcategoria.py` (modulo, implementado) — Model da subcategoria (área de vida) e leitura de dim_subcategorias.
+- `app/models/subcategoria.py#Subcategoria` (funcao, implementado) — Dataclass imutável de uma linha de dim_subcategorias (id, nome, area_vida). · `class Subcategoria`
+- `app/models/subcategoria.py#listar_subcategorias` (funcao, implementado) — Lê todas as subcategorias ordenadas por id; só leitura. · `def listar_subcategorias(conn) -> list[Subcategoria]`

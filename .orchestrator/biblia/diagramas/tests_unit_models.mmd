@@ -1,32 +1,87 @@
 flowchart LR
   n_app_models___init___py["app/models/__init__.py"]
+  n_app_models_calendario_py["app/models/calendario.py"]
+  n_app_models_calendario_py_DiaCalendario["app/models/calendario.py#35;DiaCalendario"]
+  n_app_models_calendario_py_listar_dias["app/models/calendario.py#35;listar_dias"]
   n_app_models_consulta_py["app/models/consulta.py"]
   n_app_models_consulta_py_Item["app/models/consulta.py#35;Item"]
   n_app_models_consulta_py_buscar_ata["app/models/consulta.py#35;buscar_ata"]
   n_app_models_consulta_py_buscar_itens["app/models/consulta.py#35;buscar_itens"]
+  n_app_models_execucao_py["app/models/execucao.py"]
+  n_app_models_execucao_py_Execucao["app/models/execucao.py#35;Execucao"]
+  n_app_models_execucao_py_contar_por_meta["app/models/execucao.py#35;contar_por_meta"]
+  n_app_models_execucao_py_listar_execucoes["app/models/execucao.py#35;listar_execucoes"]
+  n_app_models_frequencia_py["app/models/frequencia.py"]
+  n_app_models_frequencia_py_Frequencia["app/models/frequencia.py#35;Frequencia"]
+  n_app_models_frequencia_py_listar_frequencias["app/models/frequencia.py#35;listar_frequencias"]
   n_app_models_gravacao_py["app/models/gravacao.py"]
   n_app_models_gravacao_py_gravar_marcador["app/models/gravacao.py#35;gravar_marcador"]
   n_app_models_gravacao_py_ler_marcador["app/models/gravacao.py#35;ler_marcador"]
   n_app_models_gravacao_py_registrar_checkins["app/models/gravacao.py#35;registrar_checkins"]
   n_app_models_gravacao_py_upsert_itens["app/models/gravacao.py#35;upsert_itens"]
+  n_app_models_meta_py["app/models/meta.py"]
+  n_app_models_meta_py_Meta["app/models/meta.py#35;Meta"]
+  n_app_models_meta_py_listar_metas["app/models/meta.py#35;listar_metas"]
+  n_app_models_meta_py_salvar_meta["app/models/meta.py#35;salvar_meta"]
   n_app_models_periodo_py["app/models/periodo.py"]
   n_app_models_periodo_py_periodo["app/models/periodo.py#35;periodo"]
   n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
+  n_app_models_subcategoria_py["app/models/subcategoria.py"]
+  n_app_models_subcategoria_py_Subcategoria["app/models/subcategoria.py#35;Subcategoria"]
+  n_app_models_subcategoria_py_listar_subcategorias["app/models/subcategoria.py#35;listar_subcategorias"]
+  n_tests_unit_models_test_calendario_py["tests/unit/models/test_calendario.py"]
   n_tests_unit_models_test_consulta_py["tests/unit/models/test_consulta.py"]
   n_tests_unit_models_test_datas_py["tests/unit/models/test_datas.py"]
+  n_tests_unit_models_test_execucao_py["tests/unit/models/test_execucao.py"]
+  n_tests_unit_models_test_frequencia_py["tests/unit/models/test_frequencia.py"]
   n_tests_unit_models_test_gravacao_py["tests/unit/models/test_gravacao.py"]
+  n_tests_unit_models_test_meta_py["tests/unit/models/test_meta.py"]
+  n_tests_unit_models_test_meta_py_test_listar_metas_devolve_dataclasses["tests/unit/models/test_meta.py#35;test_listar_metas_devolve_dataclasses"]
+  n_tests_unit_models_test_meta_py_test_listar_metas_faz_select_ordenado_e_fecha_cursor["tests/unit/models/test_meta.py#35;test_listar_metas_faz_select_ordenado_e_fecha_cursor"]
+  n_tests_unit_models_test_meta_py_test_listar_metas_vazio["tests/unit/models/test_meta.py#35;test_listar_metas_vazio"]
+  n_tests_unit_models_test_meta_py_test_meta_e_imutavel["tests/unit/models/test_meta.py#35;test_meta_e_imutavel"]
+  n_tests_unit_models_test_meta_py_test_meta_para_dict_devolve_todos_os_campos["tests/unit/models/test_meta.py#35;test_meta_para_dict_devolve_todos_os_campos"]
+  n_tests_unit_models_test_meta_py_test_salvar_meta_com_id_faz_update_e_devolve_o_mesmo_id["tests/unit/models/test_meta.py#35;test_salvar_meta_com_id_faz_update_e_devolve_o_mesmo_id"]
+  n_tests_unit_models_test_meta_py_test_salvar_meta_sem_id_faz_insert_returning_id_sem_commit["tests/unit/models/test_meta.py#35;test_salvar_meta_sem_id_faz_insert_returning_id_sem_commit"]
   n_tests_unit_models_test_periodo_py["tests/unit/models/test_periodo.py"]
+  n_tests_unit_models_test_subcategoria_py["tests/unit/models/test_subcategoria.py"]
+  n_tests_unit_models_test_calendario_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_calendario_py -->|importa| n_app_models_calendario_py
+  n_tests_unit_models_test_calendario_py -.->|chama| n_app_models_calendario_py_DiaCalendario
+  n_tests_unit_models_test_calendario_py -.->|chama| n_app_models_calendario_py_listar_dias
   n_tests_unit_models_test_consulta_py -->|importa| n_app_models_consulta_py
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_Item
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_ata
   n_tests_unit_models_test_consulta_py -.->|chama| n_app_models_consulta_py_buscar_itens
   n_tests_unit_models_test_datas_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_execucao_py -->|importa| n_app_models___init___py
+  n_tests_unit_models_test_execucao_py -->|importa| n_app_models_execucao_py
+  n_tests_unit_models_test_execucao_py -.->|chama| n_app_models_execucao_py_Execucao
+  n_tests_unit_models_test_execucao_py -.->|chama| n_app_models_execucao_py_contar_por_meta
+  n_tests_unit_models_test_execucao_py -.->|chama| n_app_models_execucao_py_listar_execucoes
+  n_tests_unit_models_test_frequencia_py -->|importa| n_app_models_frequencia_py
+  n_tests_unit_models_test_frequencia_py -.->|chama| n_app_models_frequencia_py_Frequencia
+  n_tests_unit_models_test_frequencia_py -.->|chama| n_app_models_frequencia_py_listar_frequencias
   n_tests_unit_models_test_gravacao_py -->|importa| n_app_models_gravacao_py
   n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_gravar_marcador
   n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_ler_marcador
   n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_registrar_checkins
   n_tests_unit_models_test_gravacao_py -.->|chama| n_app_models_gravacao_py_upsert_itens
+  n_tests_unit_models_test_meta_py_test_listar_metas_devolve_dataclasses -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py_test_listar_metas_faz_select_ordenado_e_fecha_cursor -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py_test_listar_metas_vazio -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py_test_meta_e_imutavel -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py_test_meta_para_dict_devolve_todos_os_campos -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py_test_salvar_meta_com_id_faz_update_e_devolve_o_mesmo_id -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py_test_salvar_meta_sem_id_faz_insert_returning_id_sem_commit -->|pertence| n_tests_unit_models_test_meta_py
+  n_tests_unit_models_test_meta_py -->|importa| n_app_models_meta_py
+  n_tests_unit_models_test_meta_py -.->|chama| n_app_models_meta_py_Meta
+  n_tests_unit_models_test_meta_py -.->|chama| n_app_models_meta_py_listar_metas
+  n_tests_unit_models_test_meta_py -.->|chama| n_app_models_meta_py_salvar_meta
   n_tests_unit_models_test_periodo_py -->|importa| n_app_models___init___py
   n_tests_unit_models_test_periodo_py -->|importa| n_app_models_periodo_py
   n_tests_unit_models_test_periodo_py -.->|chama| n_app_models_periodo_py_periodo
   n_tests_unit_models_test_periodo_py -.->|chama| n_app_models_periodo_py_referencia_padrao
+  n_tests_unit_models_test_subcategoria_py -->|importa| n_app_models_subcategoria_py
+  n_tests_unit_models_test_subcategoria_py -.->|chama| n_app_models_subcategoria_py_Subcategoria
+  n_tests_unit_models_test_subcategoria_py -.->|chama| n_app_models_subcategoria_py_listar_subcategorias
