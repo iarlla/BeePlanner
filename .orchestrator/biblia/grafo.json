@@ -967,22 +967,22 @@
       "arquivo": "scripts/python/relatos/consulta.py",
       "assinatura": null,
       "intencao": "Leitura dos itens do período e da ata do dia no PostgreSQL, devolvendo dados simples para o modelo.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "8f6e6fd4d4de9e437d3487534e1c994ad30976035de39d97f4c6065bb1ae762a",
       "exportado": true
     },
     {
       "id": "scripts/python/relatos/consulta.py#Item",
       "tipo": "funcao",
       "arquivo": "scripts/python/relatos/consulta.py",
-      "assinatura": "@dataclass(frozen=True) class Item: tipo, titulo, data, inicio, fim, status, origem",
+      "assinatura": "class Item",
       "intencao": "Item simples de tarefa/evento consumido pelo modelo HTML, sem dependência de banco.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "8f6e6fd4d4de9e437d3487534e1c994ad30976035de39d97f4c6065bb1ae762a",
       "exportado": true
     },
     {
@@ -991,10 +991,10 @@
       "arquivo": "scripts/python/relatos/consulta.py",
       "assinatura": "def buscar_itens(conn, inicio: date, fim: date) -> list[Item]",
       "intencao": "Lê fact_itens_agenda com data entre inicio e fim (inclusivo), ordenado por data, início e título.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "8f6e6fd4d4de9e437d3487534e1c994ad30976035de39d97f4c6065bb1ae762a",
       "exportado": true
     },
     {
@@ -1003,10 +1003,10 @@
       "arquivo": "scripts/python/relatos/consulta.py",
       "assinatura": "def buscar_ata(conn, dia: date) -> str | None",
       "intencao": "Lê o texto da ata do dia em diario_bordo, só leitura.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "8f6e6fd4d4de9e437d3487534e1c994ad30976035de39d97f4c6065bb1ae762a",
       "exportado": true
     },
     {
@@ -1015,10 +1015,10 @@
       "arquivo": "scripts/python/relatos/modelo.py",
       "assinatura": null,
       "intencao": "Montagem do HTML dos quatro tipos de relato, mantendo o estilo do e-mail atual; funções puras.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "6cedcc174100b90780d6e12f9a2f0c1e0370f4d4a547ad141e651cd4b5264c76",
       "exportado": true
     },
     {
@@ -1027,10 +1027,10 @@
       "arquivo": "scripts/python/relatos/modelo.py",
       "assinatura": "def resumo_status(itens: list[Item]) -> dict[str, int]",
       "intencao": "Conta itens por status (pendente, concluida, cancelada), sempre com as três chaves.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "6cedcc174100b90780d6e12f9a2f0c1e0370f4d4a547ad141e651cd4b5264c76",
       "exportado": true
     },
     {
@@ -1039,10 +1039,10 @@
       "arquivo": "scripts/python/relatos/modelo.py",
       "assinatura": "def agrupar_itens(tipo: str, itens: list[Item]) -> list[tuple[str, list[Item]]]",
       "intencao": "Agrupa por dia (diário/semanal) ou por semana ISO (mensal/anual), em ordem cronológica.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "6cedcc174100b90780d6e12f9a2f0c1e0370f4d4a547ad141e651cd4b5264c76",
       "exportado": true
     },
     {
@@ -1051,10 +1051,10 @@
       "arquivo": "scripts/python/relatos/modelo.py",
       "assinatura": "def blocos_rotina() -> str",
       "intencao": "HTML dos blocos de rotina por período do e-mail diário atual (manhã, tarde, noite) e espaço da ata.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "6cedcc174100b90780d6e12f9a2f0c1e0370f4d4a547ad141e651cd4b5264c76",
       "exportado": true
     },
     {
@@ -1063,10 +1063,10 @@
       "arquivo": "scripts/python/relatos/modelo.py",
       "assinatura": "def montar_relato(tipo: str, inicio: date, fim: date, rotulo: str, itens: list[Item], ata_html: str | None = None) -> str",
       "intencao": "Gera o HTML completo: cabeçalho com período e rótulo, resumo por status, itens agrupados com status; no diário inclui rotina e ata (leitura).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "6cedcc174100b90780d6e12f9a2f0c1e0370f4d4a547ad141e651cd4b5264c76",
       "exportado": true
     },
     {
@@ -1075,10 +1075,10 @@
       "arquivo": "scripts/python/relatos/modelo.py",
       "assinatura": "def assunto_relato(tipo: str, rotulo: str) -> str",
       "intencao": "Assunto do e-mail do relato, ex.: 'BeePlanner · Relato semanal 2026-W48'.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "6cedcc174100b90780d6e12f9a2f0c1e0370f4d4a547ad141e651cd4b5264c76",
       "exportado": true
     },
     {
@@ -1087,22 +1087,22 @@
       "arquivo": "scripts/python/relatos/envio.py",
       "assinatura": null,
       "intencao": "Envio SMTP dos relatos e gravação da ata, separando o caminho da janela (grava antes) do automático (não grava).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4667615c58efc426807ca707e3b045c17a72fcc7c579497ff8e3184b5b17257b",
       "exportado": true
     },
     {
       "id": "scripts/python/relatos/envio.py#enviar_email",
       "tipo": "funcao",
       "arquivo": "scripts/python/relatos/envio.py",
-      "assinatura": "def enviar_email(config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL) -> None",
+      "assinatura": "def enviar_email( config: Config, para: list[str], assunto: str, html: str, smtp_factory=smtplib.SMTP_SSL ) -> None",
       "intencao": "Envia o HTML por SMTP SSL com EMAIL_ADDRESS/EMAIL_APP_PASSWORD; levanta exceção em falha.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4667615c58efc426807ca707e3b045c17a72fcc7c579497ff8e3184b5b17257b",
       "exportado": true
     },
     {
@@ -1111,22 +1111,22 @@
       "arquivo": "scripts/python/relatos/envio.py",
       "assinatura": "def salvar_ata(conn, dia: date, html: str) -> None",
       "intencao": "Upsert da ata em diario_bordo por data_diario, com dia do ano e semana ISO.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4667615c58efc426807ca707e3b045c17a72fcc7c579497ff8e3184b5b17257b",
       "exportado": true
     },
     {
       "id": "scripts/python/relatos/envio.py#enviar_com_ata",
       "tipo": "funcao",
       "arquivo": "scripts/python/relatos/envio.py",
-      "assinatura": "def enviar_com_ata(conn, config: Config, para: list[str], assunto: str, html: str, dia: date) -> tuple[bool, str]",
+      "assinatura": "def enviar_com_ata( conn, config: Config, para: list[str], assunto: str, html: str, dia: date ) -> tuple[bool, str]",
       "intencao": "Caminho da janela: grava a ata e só depois envia; se o envio falhar a ata fica salva e retorna (False, motivo).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4667615c58efc426807ca707e3b045c17a72fcc7c579497ff8e3184b5b17257b",
       "exportado": true
     },
     {
@@ -1135,10 +1135,10 @@
       "arquivo": "scripts/python/relatos/envio.py",
       "assinatura": "def enviar_relato(config: Config, para: list[str], assunto: str, html: str) -> tuple[bool, str]",
       "intencao": "Caminho automático: só envia, nunca toca em diario_bordo.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F04",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "4667615c58efc426807ca707e3b045c17a72fcc7c579497ff8e3184b5b17257b",
       "exportado": true
     },
     {
@@ -1342,6 +1342,42 @@
       "id": "tests/relatos/test_sync_google.py",
       "tipo": "modulo",
       "arquivo": "tests/relatos/test_sync_google.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b83b4bc4285c871784cee149934819f560e6a0502fb4aee9903b624f7a8e2165",
+      "id": "tests/relatos/test_consulta.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_consulta.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "3522fd331704c7637e20f7f88f68e55698bb328ec62d70510c7b94a4d75ef96f",
+      "id": "tests/relatos/test_modelo.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_modelo.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "5f1fd48a81be693442fc5fbe5c7c23bd40e23721f62534f7824739e91c753642",
+      "id": "tests/relatos/test_envio.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_envio.py",
       "assinatura": null,
       "exportado": true
     }
@@ -1880,20 +1916,6 @@
       "origem": "planejado"
     },
     {
-      "de": "scripts/python/relatos/consulta.py#Item",
-      "para": "scripts/python/relatos/consulta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/consulta.py#buscar_itens",
-      "para": "scripts/python/relatos/consulta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
       "de": "scripts/python/relatos/consulta.py#buscar_itens",
       "para": "entidade:itens-agenda",
       "tipo": "le",
@@ -1916,13 +1938,6 @@
     },
     {
       "de": "scripts/python/relatos/consulta.py#buscar_ata",
-      "para": "scripts/python/relatos/consulta.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/consulta.py#buscar_ata",
       "para": "entidade:diario-bordo",
       "tipo": "le",
       "melhor_esforco": false,
@@ -1930,22 +1945,8 @@
     },
     {
       "de": "scripts/python/relatos/modelo.py#resumo_status",
-      "para": "scripts/python/relatos/modelo.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/modelo.py#resumo_status",
       "para": "regra:status-itens-agenda",
       "tipo": "depende",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/modelo.py#agrupar_itens",
-      "para": "scripts/python/relatos/modelo.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -1965,22 +1966,8 @@
     },
     {
       "de": "scripts/python/relatos/modelo.py#blocos_rotina",
-      "para": "scripts/python/relatos/modelo.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/modelo.py#blocos_rotina",
       "para": "contrato:email-agenda-diaria",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/modelo.py#montar_relato",
-      "para": "scripts/python/relatos/modelo.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2014,22 +2001,8 @@
     },
     {
       "de": "scripts/python/relatos/modelo.py#assunto_relato",
-      "para": "scripts/python/relatos/modelo.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/modelo.py#assunto_relato",
       "para": "contrato:email-relato-periodico",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/envio.py#enviar_email",
-      "para": "scripts/python/relatos/envio.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2044,13 +2017,6 @@
       "de": "scripts/python/relatos/envio.py#enviar_email",
       "para": "contrato:email-relato-periodico",
       "tipo": "escreve",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/envio.py#salvar_ata",
-      "para": "scripts/python/relatos/envio.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2077,13 +2043,6 @@
     },
     {
       "de": "scripts/python/relatos/envio.py#enviar_com_ata",
-      "para": "scripts/python/relatos/envio.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/envio.py#enviar_com_ata",
       "para": "regra:salvar-antes-de-enviar",
       "tipo": "implementa",
       "melhor_esforco": false,
@@ -2100,13 +2059,6 @@
       "de": "scripts/python/relatos/envio.py#enviar_com_ata",
       "para": "scripts/python/relatos/envio.py#enviar_email",
       "tipo": "chama",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/envio.py#enviar_relato",
-      "para": "scripts/python/relatos/envio.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2440,6 +2392,27 @@
       "origem": "indexado"
     },
     {
+      "de": "scripts/python/relatos/consulta.py#Item",
+      "para": "scripts/python/relatos/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_ata",
+      "para": "scripts/python/relatos/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/consulta.py#buscar_itens",
+      "para": "scripts/python/relatos/consulta.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "scripts/python/relatos/datas.py#dia_do_ano",
       "para": "scripts/python/relatos/datas.py",
       "tipo": "pertence",
@@ -2475,6 +2448,34 @@
       "origem": "indexado"
     },
     {
+      "de": "scripts/python/relatos/envio.py#enviar_com_ata",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_email",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#enviar_relato",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/envio.py#salvar_ata",
+      "para": "scripts/python/relatos/envio.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "scripts/python/relatos/google_api.py#obter_servicos",
       "para": "scripts/python/relatos/google_api.py",
       "tipo": "pertence",
@@ -2505,6 +2506,41 @@
     {
       "de": "scripts/python/relatos/gravacao.py#upsert_itens",
       "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#agrupar_itens",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#assunto_relato",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#blocos_rotina",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#montar_relato",
+      "para": "scripts/python/relatos/modelo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/modelo.py#resumo_status",
+      "para": "scripts/python/relatos/modelo.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"

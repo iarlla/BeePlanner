@@ -1,6 +1,6 @@
 # Índice da bíblia
 
-Nós: 112 (planejado: 37, implementado: 75, validado: 0) · módulos: 7
+Nós: 115 (planejado: 22, implementado: 93, validado: 0) · módulos: 7
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
 ## Conceitos — 33 nós (planejado 15, implementado 18) · modulos/Conceitos.md
@@ -23,7 +23,7 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `scripts/python/agenda_email.py` — Atalho mantido por compatibilidade: abre a janela de relatos (relatos.janela.abrir_janela). Sem lógica própria de HTML, banco ou SMTP. (implementado)
 - `scripts/python/agenda_email.py#acao_botao_enviar` — OBSOLETA: lógica movida para scripts/python/relatos/janela.py na F05; remover do agenda_email.py e da bíblia. (implementado)
 - +13 nós
-## scripts/python/relatos — 49 nós (planejado 22, implementado 27) · modulos/scripts_python_relatos.md
+## scripts/python/relatos — 49 nós (planejado 7, implementado 42) · modulos/scripts_python_relatos.md
 - `scripts/python/relatos/__main__.py` — Entrada de python -m relatos: delega para cli.main e sai com o código devolvido. (planejado)
 - `scripts/python/relatos/cli.py` — Linha de comando dos relatos e do sync, para o agendador (cron / Agendador de Tarefas); nunca abre janela. (planejado)
 - `scripts/python/relatos/cli.py#main` — Interpreta contrato:cli-relatos, roda o sync (salvo --sem-sync), calcula o período, consulta, monta e envia ou simula; devolve 0 ou código … (planejado)
@@ -32,10 +32,10 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - +44 nós
 ## tests — 1 nó (implementado 1) · modulos/tests.md
 - `tests/test_seed_from_csv.py` (implementado)
-## tests/relatos — 7 nós (implementado 7) · modulos/tests_relatos.md
+## tests/relatos — 10 nós (implementado 10) · modulos/tests_relatos.md
 - `tests/relatos/test_configuracao.py` (implementado)
+- `tests/relatos/test_consulta.py` (implementado)
 - `tests/relatos/test_datas.py` (implementado)
+- `tests/relatos/test_envio.py` (implementado)
 - `tests/relatos/test_google_api.py` (implementado)
-- `tests/relatos/test_gravacao.py` (implementado)
-- `tests/relatos/test_periodo.py` (implementado)
-- +2 nós
+- +5 nós
