@@ -5,8 +5,8 @@ flowchart LR
   n_regra_roda_3_a_12_eixos["regra:roda-3-a-12-eixos"]
   n_scripts_daily_ops_seed_from_csv_py["scripts/daily_ops/seed_from_csv.py"]
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed["scripts/daily_ops/seed_from_csv.py#35;rodar_seed"]
-  n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|pertence| n_scripts_daily_ops_seed_from_csv_py
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|le| n_contrato_csv_metas_12_areas
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|escreve| n_entidade_configuracao_roda
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|escreve| n_entidade_dim_metas
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|implementa| n_regra_roda_3_a_12_eixos
+  n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|pertence| n_scripts_daily_ops_seed_from_csv_py

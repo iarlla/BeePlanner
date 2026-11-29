@@ -8,8 +8,8 @@ def generate_calendar_dimension(year_start, year_end):
     
     df_cal["ano"] = df_cal["data"].dt.year
     df_cal["mes"] = df_cal["data"].dt.month
-    df_cal["dia_semana"] = df_cal["data"].dt.weekday # 0=Segunda, 6=Domingo
-    df_cal["is_weekend"] = df_cal["dia_semana"].isin([5, 6])
+    df_cal["dia_semana"] = df_cal["data"].dt.dayofweek + 1 # ISO: 1=Segunda, 7=Domingo
+    df_cal["is_weekend"] = df_cal["dia_semana"] >= 6
     
     # Exemplo de lógica para 10º dia útil (simplificado)
     # Aqui você poderia adicionar feriados usando a lib 'holidays'
@@ -24,8 +24,8 @@ def calculate_goal_target(meta_row, calendar_df, year=2026):
         return len(cal)
     
     # Mapeamento de dias para metas semanais
-    day_map = {'monday':0, 'tuesday':1, 'wednesday':2, 'thursday':3, 'friday':4, 'saturday':5, 'sunday':6,
-               'segunda':0, 'terça':1, 'quarta':2, 'quinta':3, 'sexta':4, 'sábado':5, 'domingo':6}
+    day_map = {'monday':1, 'tuesday':2, 'wednesday':3, 'thursday':4, 'friday':5, 'saturday':6, 'sunday':7,
+               'segunda':1, 'terça':2, 'quarta':3, 'quinta':4, 'sexta':5, 'sábado':6, 'domingo':7}
     
     target_days = [idx for name, idx in day_map.items() if name in detail]
     

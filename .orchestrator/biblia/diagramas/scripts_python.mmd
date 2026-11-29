@@ -34,18 +34,6 @@ flowchart LR
   n_scripts_python_relatos_datas_py_dia_semana_iso["scripts/python/relatos/datas.py#35;dia_semana_iso"]
   n_scripts_python_relatos_datas_py_semana_iso["scripts/python/relatos/datas.py#35;semana_iso"]
   n_scripts_python_relatos_janela_py["scripts/python/relatos/janela.py"]
-  n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
-  n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
-  n_scripts_python_agenda_email_py_acao_botao_enviar -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_criar_template_mensagem -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_obter_data_formatada -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_obter_dia_do_ano -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_processar_envio -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_agenda_email_py_salvar_no_banco -->|pertence| n_scripts_python_agenda_email_py
-  n_scripts_python_calc_metas_2026_py_calculate_targets -->|pertence| n_scripts_python_calc_metas_2026_py
-  n_scripts_python_desenhar_roda_dinamica_py_desenhar_roda_dinamica -->|pertence| n_scripts_python_desenhar_roda_dinamica_py
-  n_scripts_python_generate_calendar_py_generate_calendar_csv -->|pertence| n_scripts_python_generate_calendar_py
-  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|pertence| n_scripts_python_gerar_data_padrao_py
   n_scripts_python_calc_metas_2026_py_calculate_targets -->|implementa| n_regra_alvo_75_porcento
   n_scripts_python_calc_metas_2026_py_calculate_targets -->|implementa| n_regra_dias_alvo_por_frequencia
   n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target -->|implementa| n_regra_dias_alvo_por_frequencia
@@ -69,3 +57,15 @@ flowchart LR
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|chama| n_scripts_python_relatos_datas_py_dia_semana_iso
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|chama| n_scripts_python_relatos_datas_py_dia_semana_iso
   n_scripts_python_agenda_email_py -->|importa| n_scripts_python_relatos_janela_py
+  n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
+  n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|pertence| n_scripts_python_Gerador_de_Calend_rio_py
+  n_scripts_python_agenda_email_py_acao_botao_enviar -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_agenda_email_py_criar_template_mensagem -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_agenda_email_py_obter_data_formatada -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_agenda_email_py_obter_dia_do_ano -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_agenda_email_py_processar_envio -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_agenda_email_py_salvar_no_banco -->|pertence| n_scripts_python_agenda_email_py
+  n_scripts_python_calc_metas_2026_py_calculate_targets -->|pertence| n_scripts_python_calc_metas_2026_py
+  n_scripts_python_desenhar_roda_dinamica_py_desenhar_roda_dinamica -->|pertence| n_scripts_python_desenhar_roda_dinamica_py
+  n_scripts_python_generate_calendar_py_generate_calendar_csv -->|pertence| n_scripts_python_generate_calendar_py
+  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|pertence| n_scripts_python_gerar_data_padrao_py
