@@ -5,6 +5,8 @@ from pathlib import Path
 import jsonschema
 import pytest
 
+from app.models.meta import Meta
+
 _CAMINHO = Path(__file__).resolve().parents[2] / "scripts" / "daily_ops" / "seed_from_csv.py"
 _spec = importlib.util.spec_from_file_location("seed_from_csv_contrato", _CAMINHO)
 _seed = importlib.util.module_from_spec(_spec)
@@ -94,3 +96,22 @@ def test_alvo_negativo_rejeitado(validador):
 def test_campo_extra_rejeitado(validador):
     with pytest.raises(jsonschema.ValidationError):
         validador("meta_entity").validate(dict(_META_OK, extra="x"))
+
+
+def test_meta_para_dict_sem_id_valida_no_schema(validador):
+    meta = Meta(id=None, subcategoria_id=1, eixo_id=None, frequencia_id=2,
+                titulo="Correr", total_dias_100=100, alvo_75_percent=75)
+    validador("meta_entity").validate(meta.para_dict())
+
+
+def test_meta_para_dict_com_id_e_eixo_valida_no_schema(validador):
+    meta = Meta(id=9, subcategoria_id=1, eixo_id=4, frequencia_id=2,
+                titulo="Dormir 8h", total_dias_100=365, alvo_75_percent=274)
+    validador("meta_entity").validate(meta.para_dict())
+
+
+def test_meta_para_dict_com_titulo_vazio_e_rejeitado_pelo_schema(validador):
+    meta = Meta(id=None, subcategoria_id=1, eixo_id=None, frequencia_id=2,
+                titulo="", total_dias_100=100, alvo_75_percent=75)
+    with pytest.raises(jsonschema.ValidationError):
+        validador("meta_entity").validate(meta.para_dict())
