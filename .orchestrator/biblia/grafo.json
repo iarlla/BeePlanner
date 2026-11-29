@@ -823,10 +823,10 @@
       "arquivo": "scripts/python/relatos/sync_google.py",
       "assinatura": null,
       "intencao": "Sincronização Google Tasks e Calendar para o PostgreSQL (substitui scripts/apps_script/google_tasks_sync.gs).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b72fd97f69b80d001a4346e56c88a1473012cc500ea4dc73b3133a899459d8ca",
       "exportado": true
     },
     {
@@ -835,10 +835,10 @@
       "arquivo": "scripts/python/relatos/sync_google.py",
       "assinatura": "def normalizar_titulo(titulo: str) -> str",
       "intencao": "Normaliza título para casar com dim_metas.titulo: trim nas pontas e casefold.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b72fd97f69b80d001a4346e56c88a1473012cc500ea4dc73b3133a899459d8ca",
       "exportado": true
     },
     {
@@ -847,10 +847,10 @@
       "arquivo": "scripts/python/relatos/sync_google.py",
       "assinatura": "def mapear_tarefa(tarefa: dict, lista_id: str) -> dict",
       "intencao": "Converte um item da API Tasks em linha de fact_itens_agenda (tipo tarefa, data do prazo sem converter fuso, status mapeado).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b72fd97f69b80d001a4346e56c88a1473012cc500ea4dc73b3133a899459d8ca",
       "exportado": true
     },
     {
@@ -859,10 +859,10 @@
       "arquivo": "scripts/python/relatos/sync_google.py",
       "assinatura": "def mapear_evento(evento: dict, calendario_id: str, tz: ZoneInfo, agora: datetime) -> dict",
       "intencao": "Converte uma ocorrência do Calendar em linha (data local, inicio/fim com fuso ou só data no dia inteiro, status por cancelamento e fim).",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "b72fd97f69b80d001a4346e56c88a1473012cc500ea4dc73b3133a899459d8ca",
       "exportado": true
     },
     {
@@ -871,10 +871,10 @@
       "arquivo": "scripts/python/relatos/gravacao.py",
       "assinatura": null,
       "intencao": "Escrita do sync no PostgreSQL: upsert de itens, check-ins de metas e marcadores incrementais.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "1fa46977ea37419b0664dea70bd396d3bfd93eec2b782db149b2200a0f1a0a5f",
       "exportado": true
     },
     {
@@ -883,10 +883,10 @@
       "arquivo": "scripts/python/relatos/gravacao.py",
       "assinatura": "def upsert_itens(conn, itens: list[dict]) -> int",
       "intencao": "Grava itens por ON CONFLICT (origem, id_externo) DO UPDATE, sem apagar nada; devolve a quantidade gravada.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "1fa46977ea37419b0664dea70bd396d3bfd93eec2b782db149b2200a0f1a0a5f",
       "exportado": true
     },
     {
@@ -895,10 +895,10 @@
       "arquivo": "scripts/python/relatos/gravacao.py",
       "assinatura": "def registrar_checkins(conn, itens: list[dict]) -> int",
       "intencao": "Para tarefas concluídas que casam com dim_metas.titulo, preenche meta_id e insere em fact_execucoes com ON CONFLICT DO NOTHING.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "1fa46977ea37419b0664dea70bd396d3bfd93eec2b782db149b2200a0f1a0a5f",
       "exportado": true
     },
     {
@@ -907,10 +907,10 @@
       "arquivo": "scripts/python/relatos/gravacao.py",
       "assinatura": "def ler_marcador(conn, fonte: str) -> datetime | None",
       "intencao": "Lê o marcador da última sincronização da fonte; None na primeira execução.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "1fa46977ea37419b0664dea70bd396d3bfd93eec2b782db149b2200a0f1a0a5f",
       "exportado": true
     },
     {
@@ -919,10 +919,10 @@
       "arquivo": "scripts/python/relatos/gravacao.py",
       "assinatura": "def gravar_marcador(conn, fonte: str, valor: datetime) -> None",
       "intencao": "Grava (upsert) o marcador da fonte após sync bem-sucedido.",
-      "status": "planejado",
+      "status": "implementado",
       "fase": "F03",
-      "origem": "planejado",
-      "hash": null,
+      "origem": "indexado",
+      "hash": "1fa46977ea37419b0664dea70bd396d3bfd93eec2b782db149b2200a0f1a0a5f",
       "exportado": true
     },
     {
@@ -1296,6 +1296,30 @@
       "arquivo": "tests/relatos/test_configuracao.py",
       "assinatura": null,
       "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "95f83c5bfc1d4925c00c6272e0185f8190f5b34a6426173991c5ec7273037a26",
+      "id": "tests/relatos/test_sync_mapeamento.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_sync_mapeamento.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "4e1390bdcefa1df619a0c736af951351e1a6e53eb8876c230fb650c92ed4e2eb",
+      "id": "tests/relatos/test_gravacao.py",
+      "tipo": "modulo",
+      "arquivo": "tests/relatos/test_gravacao.py",
+      "assinatura": null,
+      "exportado": true
     }
   ],
   "arestas": [
@@ -1651,13 +1675,6 @@
     },
     {
       "de": "scripts/python/relatos/sync_google.py#normalizar_titulo",
-      "para": "scripts/python/relatos/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/sync_google.py#normalizar_titulo",
       "para": "regra:checkin-meta-por-titulo",
       "tipo": "implementa",
       "melhor_esforco": false,
@@ -1665,13 +1682,6 @@
     },
     {
       "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
-      "para": "scripts/python/relatos/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
       "para": "regra:status-itens-agenda",
       "tipo": "implementa",
       "melhor_esforco": false,
@@ -1693,13 +1703,6 @@
     },
     {
       "de": "scripts/python/relatos/sync_google.py#mapear_evento",
-      "para": "scripts/python/relatos/sync_google.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/sync_google.py#mapear_evento",
       "para": "regra:status-itens-agenda",
       "tipo": "implementa",
       "melhor_esforco": false,
@@ -1716,13 +1719,6 @@
       "de": "scripts/python/relatos/sync_google.py#mapear_evento",
       "para": "contrato:api-google",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/gravacao.py#upsert_itens",
-      "para": "scripts/python/relatos/gravacao.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -1737,13 +1733,6 @@
       "de": "scripts/python/relatos/gravacao.py#upsert_itens",
       "para": "regra:sync-upsert-sem-apagar",
       "tipo": "implementa",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
-      "para": "scripts/python/relatos/gravacao.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -1777,22 +1766,8 @@
     },
     {
       "de": "scripts/python/relatos/gravacao.py#ler_marcador",
-      "para": "scripts/python/relatos/gravacao.py",
-      "tipo": "pertence",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/gravacao.py#ler_marcador",
       "para": "entidade:sync-google-estado",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/gravacao.py#gravar_marcador",
-      "para": "scripts/python/relatos/gravacao.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -1821,13 +1796,6 @@
       "de": "scripts/python/relatos/google_api.py#obter_servicos",
       "para": "contrato:env-relatos",
       "tipo": "le",
-      "melhor_esforco": false,
-      "origem": "planejado"
-    },
-    {
-      "de": "scripts/python/relatos/sync_google.py#sincronizar",
-      "para": "scripts/python/relatos/sync_google.py",
-      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "planejado"
     },
@@ -2490,6 +2458,34 @@
       "origem": "indexado"
     },
     {
+      "de": "scripts/python/relatos/gravacao.py#gravar_marcador",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#ler_marcador",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#registrar_checkins",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/gravacao.py#upsert_itens",
+      "para": "scripts/python/relatos/gravacao.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
       "de": "scripts/python/relatos/periodo.py#periodo",
       "para": "scripts/python/relatos/periodo.py",
       "tipo": "pertence",
@@ -2499,6 +2495,34 @@
     {
       "de": "scripts/python/relatos/periodo.py#referencia_padrao",
       "para": "scripts/python/relatos/periodo.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_evento",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#mapear_tarefa",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#normalizar_titulo",
+      "para": "scripts/python/relatos/sync_google.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "scripts/python/relatos/sync_google.py#sincronizar",
+      "para": "scripts/python/relatos/sync_google.py",
       "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
