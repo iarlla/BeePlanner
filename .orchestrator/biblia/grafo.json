@@ -932,7 +932,7 @@
       "assinatura": null,
       "intencao": "Autenticação OAuth de app instalado e criação dos clientes Tasks/Calendar, com import tardio das bibliotecas Google.",
       "status": "planejado",
-      "fase": "F03",
+      "fase": "F03b",
       "origem": "planejado",
       "hash": null,
       "exportado": true
@@ -944,7 +944,7 @@
       "assinatura": "def obter_servicos(config: Config) -> tuple[Any, Any]",
       "intencao": "Carrega ou renova o token salvo fora do git (abre o navegador só na 1a vez) e devolve os serviços tasks v1 e calendar v3.",
       "status": "planejado",
-      "fase": "F03",
+      "fase": "F03b",
       "origem": "planejado",
       "hash": null,
       "exportado": true
@@ -954,9 +954,9 @@
       "tipo": "funcao",
       "arquivo": "scripts/python/relatos/sync_google.py",
       "assinatura": "def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]",
-      "intencao": "Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents), desde 1/jan ou desde o marcador, grava itens e check-ins e atualiza marcadores numa transação.",
+      "intencao": "Percorre todas as listas do Tasks e as agendas configuradas (paginando, singleEvents, apagados/cancelados incluídos), desde 1/jan ou desde o marcador; grava itens (cancelados/apagados como `cancelada`, nunca descartados) e check-ins e atualiza marcadores numa transação. Serviços recebidos por injeção.",
       "status": "planejado",
-      "fase": "F03",
+      "fase": "F03b",
       "origem": "planejado",
       "hash": null,
       "exportado": true

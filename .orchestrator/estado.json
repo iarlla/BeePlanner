@@ -20,7 +20,7 @@
       "biblia_vazia": false
     },
     "F03": {
-      "status": "concluida_com_pendencias",
+      "status": "mesclada",
       "branch": "orq/F03",
       "base": "main",
       "base_sha": "c2111ba45923a386729b6712467854a40d3e0012",
@@ -58,6 +58,10 @@
       "base_sha": "a9564685ed562859ef90f4c7ed3a03538218754f",
       "nivel": "padrao",
       "biblia_vazia": false
+    },
+    "F03b": {
+      "status": "aprovada",
+      "nivel": "padrao"
     }
   },
   "tarefas": {
@@ -197,6 +201,20 @@
     "F02b/T01": {
       "status": "validada",
       "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F03b/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F03b/T02": {
+      "status": "pendente",
+      "tentativas": 0,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

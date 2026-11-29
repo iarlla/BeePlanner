@@ -1,0 +1,56 @@
+{
+ "id": "F03b",
+ "titulo": "OAuth Google e orquestração do sync (replano da F03/T03)",
+ "nivel": "padrao",
+ "tarefas": [
+  {
+   "id": "T01",
+   "titulo": "OAuth de app instalado e serviços Google",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/google_api.py",
+    "scripts/python/relatos/google_api.py#obter_servicos"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/google_api.py",
+    "tests/relatos/test_google_api.py"
+   ],
+   "criterios_aceite": [
+    "Assinatura: def obter_servicos(config: Config) -> tuple[Any, Any], devolvendo (tasks v1, calendar v3) via googleapiclient.discovery.build",
+    "Config vem de relatos.configuracao (nunca relatos.config, ignorado pelo .gitignore); o token é lido e salvo em config.google_token_path (fora do git), criando o diretório pai se faltar",
+    "Token válido salvo: não abre o navegador nem chama InstalledAppFlow",
+    "Token expirado com refresh_token: chama creds.refresh(Request()) e regrava o arquivo, sem abrir o navegador",
+    "Sem token ou sem refresh_token: usa InstalledAppFlow.from_client_secrets_file(...).run_local_server(...) e salva o token (só nesse caso abre o navegador)",
+    "Escopos somente leitura de Tasks e Calendar; imports de google.* e googleapiclient só dentro da função (importar o módulo sem as libs instaladas não falha)",
+    "Testes com mocks (monkeypatch/sys.modules falsos) cobrem token válido, renovação e 1a autorização, sem rede e sem navegador",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  },
+  {
+   "id": "T02",
+   "titulo": "Orquestração do sync com cancelados preservados",
+   "tipo_tarefa": "implementar",
+   "nos_alvo": [
+    "scripts/python/relatos/sync_google.py#sincronizar"
+   ],
+   "arquivos_permitidos": [
+    "scripts/python/relatos/sync_google.py",
+    "tests/relatos/test_sync_google.py"
+   ],
+   "criterios_aceite": [
+    "Assinatura: def sincronizar(conn, servicos: tuple[Any, Any], config: Config, agora: datetime | None = None) -> dict[str, int]; serviços (tasks, calendar) recebidos por injeção; sync_google.py não importa relatos.google_api nem bibliotecas Google",
+    "Config vem de relatos.configuracao; grava via relatos.gravacao (upsert_itens, registrar_checkins, ler_marcador, gravar_marcador), sem SQL de DELETE",
+    "Percorre todas as listas (tasklists().list paginado) e tasks().list com showCompleted, showHidden e showDeleted true; percorre config.google_calendarios com events().list singleEvents=true e showDeleted=true; toda listagem segue nextPageToken até acabar",
+    "Sem marcador: carga desde 1/jan do ano de agora (updatedMin no Tasks, timeMin no Calendar); com marcador: updatedMin = marcador; marcadores por fonte gravados só após sucesso, tudo numa transação (commit no fim, rollback e re-raise em erro)",
+    "Eventos/tarefas cancelados ou apagados no Google NUNCA são descartados nem apagados: evento status 'cancelled' (inclusive sem start/end, como vem no incremental) e tarefa com deleted=true são gravados/atualizados com status `cancelada`",
+    "Testes com serviços e conexão falsos cobrem 1a carga, incremental, paginação, rollback em erro, contagens por origem e um caso explícito de evento cancelado e tarefa apagada chegando a upsert_itens com status `cancelada`",
+    "Testes de mapear_tarefa/mapear_evento existentes continuam passando",
+    "Todas as funções de teste nos arquivos de teste desta tarefa se chamam `_test_*` (nenhuma `test_*` pública); `venv/bin/python -m pytest -q` na raiz passa"
+   ],
+   "depende_de": [],
+   "risco": "medio"
+  }
+ ]
+}
