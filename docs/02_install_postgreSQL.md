@@ -30,7 +30,7 @@ sudo systemctl status postgresql
 
 ### 3. Configurar a Senha do Usuário `postgres`
 
-Por padrão, o Linux cria um usuário chamado `postgres` sem senha definida para acesso externo. Como seu arquivo `.env` espera uma senha, vamos definir uma agora.
+Por padrão, o Linux cria um usuário chamado `postgres` sem senha definida para acesso externo. Como o seu arquivo `.env` (criado a partir do `example.env`) espera a variável `DB_PASSWORD`, vamos definir uma senha agora.
 
 1. Entre no prompt do PostgreSQL:
 ```bash
@@ -46,7 +46,7 @@ ALTER USER postgres PASSWORD 'sua_senha_secreta';
 ```
 
 
-*(Dica: Use a mesma senha que você colocou no seu arquivo `.env` ou atualize o arquivo depois).*
+*(Dica: Use a mesma senha que você colocou em `DB_PASSWORD` no arquivo `.env` ou atualize o arquivo depois).*
 3. Saia do terminal SQL:
 ```sql
 \q
@@ -57,16 +57,28 @@ ALTER USER postgres PASSWORD 'sua_senha_secreta';
 
 ### 4. Criar o Banco de Dados `beeplanner`
 
-Ainda no terminal do Linux, vamos usar o utilitário `createdb` para já deixar o banco pronto para receber suas tabelas.
+Ainda no terminal do Linux, vamos usar o utilitário `createdb` para já deixar o banco pronto para receber suas tabelas. O nome do banco deve ser o mesmo de `DB_NAME` no `.env`.
 
 ```bash
 sudo -u postgres createdb beeplanner
 
 ```
 
+### 5. Conferir o `.env`
+
+As variáveis de conexão do `.env` devem bater com o que você configurou:
+
+```ini
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=beeplanner
+DB_USER=postgres
+DB_PASSWORD=sua_senha_secreta
+```
+
 ---
 
-### 5. Verificação de Engenharia (Teste de Conexão)
+### 6. Verificação de Engenharia (Teste de Conexão)
 
 Vamos garantir que o Python vai conseguir conectar. Tente logar no banco recém-criado usando a senha que você definiu:
 
@@ -81,7 +93,7 @@ psql -h localhost -U postgres -d beeplanner
 
 ---
 
-### 6. Ferramenta Visual (Recomendado)
+### 7. Ferramenta Visual (Recomendado)
 
 Como você está no Linux Mint, recomendo muito instalar o **DBeaver Community**. É muito melhor que o pgAdmin para quem trabalha com engenharia de dados.
 
@@ -96,8 +108,9 @@ flatpak install flathub io.dbeaver.DBeaverCommunity
 
 ---
 
-### Próximo Passo
+## Próximos Passos
 
-Agora que o **PostgreSQL** está instalado e o banco `beeplanner` criado, você pode voltar para o arquivo `docs/setup_banco.md` que criamos e rodar os scripts SQL para criar as tabelas (`dim_metas`, `fact_execucoes`, etc.).
+1. [03 - Setup do banco](03_setup_banco.md): criar as tabelas (`dim_metas`, `fact_execucoes`, etc.).
+2. [04 - Executar o projeto](04_executar_projeto.md)
 
-Deu tudo certo com a instalação?
+Volte para o [índice da documentação](README.md) a qualquer momento.

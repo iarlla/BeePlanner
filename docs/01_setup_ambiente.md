@@ -1,4 +1,4 @@
-# 🛠️ Setup de Ambiente - BeePlanner 1.0
+# 🛠️ Setup de Ambiente - BeePlanner
 
 Este guia descreve os passos para configurar o ambiente de desenvolvimento local para o motor de engenharia de dados do BeePlanner.
 
@@ -10,28 +10,12 @@ Certifique-se de ter instalado:
 - **VS Code** (ou IDE de preferência).
 
 ## 2. Estrutura de Diretórios
-Crie a seguinte árvore de pastas para organizar o projeto:
-
-```bash
-beeplanner/
-├── specs/            # SDD: specs (fonte da verdade)
-├── app/              # MVC: config/ models/ views/ controllers/ services/
-├── database/
-│   ├── ddl/          # Scripts CREATE TABLE
-│   ├── seeds/        # Scripts INSERT (Dados estáticos)
-│   └── views/        # Scripts CREATE VIEW
-├── prototypes/       # Protótipos de UI
-├── scripts/
-│   ├── python/       # Scripts de cálculo (Calendar/Metas)
-│   └── apps_script/  # Scripts .gs para Google
-├── data/
-│   ├── raw/          # CSVs originais do Notion
-│   └── processed/    # CSVs gerados pelos scripts Python
-└── tests/            # Testes unitários (espelham app/)
-```
+O repositório já vem com a estrutura de pastas pronta. Você não precisa criá-la manualmente. Para ver o mapa completo de pastas e arquivos, consulte [mapa-de-pastas-e-arquivos.md](mapa-de-pastas-e-arquivos.md).
 
 ## 3. Ambiente Virtual Python (Virtualenv)
-Isolamento das dependências do projeto.
+Isolamento das dependências do projeto. A pasta `venv/` fica na raiz do repositório.
+
+Se a pasta `venv/` ainda não existir, crie-a na raiz do projeto:
 
 ```bash
 # Windows
@@ -44,7 +28,7 @@ source venv/bin/activate
 ```
 
 ## 4. Instalação de Dependências
-O projeto já tem um `requirements.txt` na raiz, com as dependências fixadas (incluindo `flet==1.1.4` para a UI). Instale:
+O projeto tem um `requirements.txt` na raiz. Algumas dependências têm versão fixada (por exemplo, `flet==1.1.4` para a UI e `jsonschema==4.26.0`); as demais são instaladas na versão mais recente. Instale:
 
 ```bash
 venv/bin/pip install -r requirements.txt
@@ -52,8 +36,27 @@ venv/bin/pip install -r requirements.txt
 
 A UI é feita em Flet. Para abri-la, rode `venv/bin/python -m app.main` a partir da raiz do repositório.
 
-## 5. Configuração do Google Cloud (Opcional para Fase 1)
+## 5. Variáveis de Ambiente (`.env`)
+O arquivo `example.env`, na raiz, lista todas as variáveis de configuração. Copie-o para `.env` e preencha os valores reais:
+
+```bash
+cp example.env .env
+```
+
+As variáveis de banco são `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. Elas são configuradas no [guia de instalação do PostgreSQL](02_install_postgreSQL.md). As demais (e-mail, fuso, calendários e modo de ambiente) são opcionais para o setup inicial.
+
+## 6. Configuração do Google Cloud (Opcional)
 Para o script de sincronização (google_tasks_sync.gs):
 
 1. Acesse script.google.com.
 2. Habilite o serviço Tasks API no menu de Serviços.
+
+---
+
+## Próximos Passos
+
+1. [02 - Instalação do PostgreSQL](02_install_postgreSQL.md)
+2. [03 - Setup do banco](03_setup_banco.md)
+3. [04 - Executar o projeto](04_executar_projeto.md)
+
+Volte para o [índice da documentação](README.md) a qualquer momento.

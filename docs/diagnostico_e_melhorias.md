@@ -1,179 +1,87 @@
-# Diagnóstico de Erros e Plano de Melhorias — BeePlanner
+# Diagnóstico e Melhorias — BeePlanner
 
-> **Projeto**: BeePlanner (Life Engineering 2026: Roda da Vida & Tracker)  
-> **Data da Análise**: 21 de Setembro de 2026  
-> **Status**: Diagnóstico Concluído — Ação Recomendada
-
----
-
-## 1. Resumo Executivo
-
-O **BeePlanner** é um sistema de engenharia pessoal projetado para planejar, monitorar e registrar o progresso de metas pessoais/profissionais em 2026, com foco no atingimento de **75% de aderência**. O ecossistema abrange:
-- Modelagem de dados relacional em **PostgreSQL** (Star Schema e Views dinâmicas).
-- Scripts de automação em **Python** (Cálculo de metas, geradores de calendário, envio de e-mail diário com Tkinter/Psycopg2 e gráficos em Flet Canvas).
-- Scripts de ingestão via **Google Apps Script** para sincronização com Google Tasks.
-- Protótipos/Demos web interativos em **HTML/CSS/JS**.
-
-A análise do código-fonte revelou um projeto conceitualmente forte, porém com **inconsistências graves de execução, scripts duplicados, erros de sintaxe SQL/Python e divergências de modelo de dados** entre scripts e banco.
+> **Projeto**: BeePlanner (Roda da Vida e Tracker de metas 2026)
+> **Base**: histórico git (commits `F01` a `F12`) e estado atual do código
+> **Status**: diagnóstico atualizado após as fases F01–F12
 
 ---
 
-## 2. Visão Geral da Estrutura Encontrada
+## 1. Resumo
 
-A estrutura de arquivos do projeto apresenta uma duplicidade entre a raiz do diretório workspace e a subpasta `BeePlanner/`:
-
-```text
-/home/caju/github-iarlla/BeePlanner
-├── agenda_email.py                   <-- [DUPLICADO / OBSOLETO] Versão antiga solta na raiz
-├── create.sql                        <-- [ERRO DE SINTAXE SQL] FK apontando para tabela inexistente
-├── insert.sql                        <-- [DUPLICADO] Script solto na raiz
-├── syncTasksToDatabase.ty            <-- [ERRO DE EXTENSÃO E LÓGICA] Extensão .ty e filtro errado
-├── view.sql                          <-- [DUPLICADO] Script solto na raiz
-└── BeePlanner/                       <-- [REPOSITÓRIO PRINCIPAL]
-    ├── .env / example.env
-    ├── README.md
-    ├── database/
-    │   ├── ddl/                      <-- Schemas estáticos (master_schema.sql) vs dinâmicos (schema_dinamico.sql)
-    │   ├── views/                    <-- vw_dashboard_final.sql, vw_expectativa_metas.sql
-    │   └── seeds/                    <-- initial_data.sql
-    ├── scripts/
-    │   ├── python/                   <-- agenda_email.py, calc_metas_2026.py, desenhar_roda_dinamica.py, etc.
-    │   ├── daily_ops/                <-- seed_from_csv.py (com erro de arquivo e SQLite)
-    │   └── apps_script/              <-- google_tasks_sync.gs
-    ├── demo/                         <-- Protótipos HTML/CSS/JS (dashboard, metas, roda da vida, etc.)
-    └── docs/                         <-- Documentações do projeto
-```
+O diagnóstico original (anterior às fases F01–F12) apontava erros de SQL, scripts duplicados na raiz, credenciais fictícias no código, um `seed_from_csv.py` que dependia de SQLite e um `.gs` com filtro de data errado. Boa parte desses pontos já foi tratada. Esta versão registra o que foi corrigido, o que ainda está aberto e as melhorias sugeridas.
 
 ---
 
-## 3. Diagnóstico Detalhado de Erros (Bug Report)
+## 2. O que foi corrigido (F01–F12)
 
-### 🔴 3.1. Erros Críticos no Banco de Dados (SQL DDL & Views)
+Resumo por fase, com base nos títulos dos commits `chore(orq)` e no estado atual do repositório.
 
-1. **Falha de Chave Estrangeira em [create.sql](file:///home/caju/github-iarlla/BeePlanner/create.sql#L2-L40)**:
-   - **Descrição**: A tabela de categorias é criada como `CREATE TABLE subcategorias (...);` (sem o prefixo `dim_`).
-   - **Erro**: Na criação da tabela `dim_metas` (linha 35), há a instrução: `subcategoria_id INT REFERENCES dim_subcategorias(id)`.
-   - **Impacto**: A execução do script falha com `ERROR: relation "dim_subcategorias" does not exist`.
+| Fase | Correção |
+| :--- | :--- |
+| F01 | Datas em ISO nos relatos, no calendário e na data padrão; semana ISO no `beeplanner.js`; base de testes com pytest. |
+| F02 | DDL de itens da agenda e marcador do sync; seed das metas no PostgreSQL; `example.env` e dependências. |
+| F02b | Configuração centralizada em `configuracao.py`, com a conexão dos relatos usando essa configuração. |
+| F03 / F03b | Mapeamento de tarefas e eventos do Google; gravação do sync no PostgreSQL; OAuth de app instalado; cancelados preservados. |
+| F04 | Consulta dos itens e da ata; modelo HTML dos quatro relatos; envio SMTP. |
+| F05 | CLI `python -m app.controllers.relatos_cli`; atalho `agenda_email`; `.gs` obsoleto removido. |
+| F06 | ETE de Roda da Vida, cálculo de metas, calendário e relatos; JSON Schemas de importação Notion, Google Tasks e Meta. |
+| F07 | Testes movidos para `tests/unit`; contratos de importação e do Google Tasks. |
+| F08 | Schema SQL reorganizado em `database/ddl/00` a `09`; seeds em `database/seeds` com `BEGIN/COMMIT`; schemas antigos removidos; teste estrutural do banco. |
+| F09 | Models de subcategoria, frequência, calendário, execução e meta; `email_service.py`; `google_tasks_service.py`; cálculo migrado para `calculo_logistico_service.py` (com testes de caracterização antes da migração); `notion_import_service.py`. |
+| F10 | UI em Flet substituindo o Tkinter; controllers de meta, calendário, sync e dashboard; De-Para de eixos em transação; entrypoint `app/main.py`. |
+| F11 | `resumo()` trata `alvo_75_percent` nulo como 0. |
+| F12 | Views na ordem de dependência no README e no setup; renomeação de `regra_sql_especial` para `regra_especial` em bancos antigos. |
 
-2. **Divergência Arquitetural entre Modelo Estático vs. Modelo Dinâmico**:
-   - **Descrição**: O projeto possui duas modelagens concorrentes no DDL:
-     - Modelo Estático ([master_schema.sql](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/database/ddl/master_schema.sql)): usa `dim_subcategorias` (`subcategoria_id`).
-     - Modelo Dinâmico ([schema_dinamico.sql](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/database/ddl/schema_dinamico.sql)): usa `dim_eixos` (`eixo_id`) e `configuracao_roda`.
-   - **Impacto**: As views analíticas ([vw_dashboard_final.sql](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/database/views/vw_dashboard_final.sql) e [vw_expectativa_metas.sql](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/database/views/vw_expectativa_metas.sql)) dependem exclusivamente das tabelas e colunas do modelo estático (`dim_subcategorias`). Se o banco for populado com o `schema_dinamico.sql`, todas as views falham com erro de coluna inexistente (`m.subcategoria_id`).
+### Problemas do diagnóstico original que não existem mais
 
----
-
-### 🔴 3.2. Erros nos Scripts Python
-
-1. **Sobrescrita Indevida de Configurações do `.env` em [BeePlanner/scripts/python/agenda_email.py](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/scripts/python/agenda_email.py#L16-L44)**:
-   - **Descrição**: Nas linhas 17–27, o script carrega as variáveis de ambiente com `os.getenv("DB_HOST")`, `os.getenv("EMAIL_ADDRESS")`, etc.
-   - **Erro**: Imediatamente nas linhas 31–43, os dicionários `DB_CONFIG` e as variáveis de e-mail são **redefinidas** com strings fictícias hardcoded (`"teuemail@gmail.com"`, `"tuasenha"`, `"sua_senha_aqui"`).
-   - **Impacto**: O script falha ao tentar conectar ao banco PostgreSQL ou autenticar no servidor SMTP do Gmail, ignorando o arquivo `.env`.
-
-2. **`FileNotFoundError` em [BeePlanner/scripts/daily_ops/seed_from_csv.py](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/scripts/daily_ops/seed_from_csv.py#L6)**:
-   - **Descrição**: O script tenta ler o arquivo `'metas_12_areas.csv'`, que não existe no repositório.
-   - **Impacto**: Lança exceção `FileNotFoundError` ao ser executado. O arquivo correto no projeto está em `data/raw/notion_metas_export.csv` ou `data/processed/metas_calculadas_2026.csv`.
-
-3. **Incompatibilidade SQLite vs. PostgreSQL em `seed_from_csv.py`**:
-   - **Descrição**: `seed_from_csv.py` utiliza a biblioteca nativa `sqlite3` (`sqlite3.connect('database/beeplanner.db')`) e placeholders `?`.
-   - **Impacto**: Todo o projeto e DDLs usam PostgreSQL. Criar um banco SQLite desincroniza a arquitetura e gera inconsistência entre ambientes.
-
-4. **Multiplicidade e Inconsistência nos Scripts de Calendário**:
-   - **Descrição**: Existem 3 scripts concorrentes para tratar dimensão de tempo:
-     - `generate_calendar.py`: Converte dia da semana Pandas para Domingo=0 (padrão SQL).
-     - `Gerador_de_Calendário.py`: Mantém Segunda=0 (padrão Python/ISO).
-     - `gerar_data_padrao.py`: Apenas imprime string formatada.
-   - **Impacto**: Risco de cálculos incorretos de dias e metas dependendo de qual script é chamado pela esteira ETL.
+- **Arquivos soltos na raiz** (`create.sql`, `insert.sql`, `view.sql`, `agenda_email.py`, `syncTasksToDatabase.ty`): a raiz do workspace hoje contém apenas o diretório `BeePlanner/`.
+- **Modelo estático e dinâmico concorrentes**: o DDL atual é único, em `database/ddl/` (`00_base.sql` a `09_dim_eixos.sql`), com `dim_eixos` e `configuracao_roda`. As views em `database/views/` (`vw_dashboard_final.sql`, `vw_expectativa_metas.sql`, `vw_radar_roda_da_vida.sql`) são carregadas na ordem de dependência.
+- **Credenciais fictícias em `agenda_email.py`**: o envio de e-mail e a conexão foram movidos para a configuração centralizada, lida do `.env`.
+- **`seed_from_csv.py` com SQLite**: substituído pela importação em `notion_import_service.py`, que grava no PostgreSQL.
+- **Três scripts de calendário concorrentes**: a dimensão de calendário passou a usar ISO (F01 e F02), e o cálculo foi consolidado em `calculo_logistico_service.py` (F09).
+- **Filtro `completedMin` errado no `.gs`**: o script antigo foi removido e a versão atual do sync trata a janela de 24 horas.
 
 ---
 
-### 🔴 3.3. Erros nos Scripts de Ingestão (Google Apps Script / Tasks API)
+## 3. Pendências abertas
 
-1. **Extensão Incorreta e Localização do Arquivo na Raiz**:
-   - **Descrição**: O arquivo [syncTasksToDatabase.ty](file:///home/caju/github-iarlla/BeePlanner/syncTasksToDatabase.ty) possui a extensão `.ty` (digitação incorreta de `.gs`).
-2. **Lógica de Filtro de Data Incorreta**:
-   - **Descrição**: Na linha 11 de `syncTasksToDatabase.ty`, o parâmetro de busca de tarefas usa:
-     `completedMin: new Date().toISOString()`.
-   - **Impacto**: O script solicita apenas tarefas concluídas *após* o momento exato da execução, retornando sempre 0 tarefas.
-   - **Nota**: O script interno [google_tasks_sync.gs](file:///home/caju/github-iarlla/BeePlanner/BeePlanner/scripts/apps_script/google_tasks_sync.gs#L12) já possui a correção adequada (`completedMin` de 24 horas atrás).
+### 3.1. Tela de Metas mostra ids em vez de nomes
 
----
+- **Onde**: `app/views/metas/metas_view.py` (campos `subcategoria_id`, `eixo_id` e `frequencia_id` com rótulos "id") e `app/views/components/cartao_meta.py` (linha 18, exibe `Frequência {meta.frequencia_id}`).
+- **Efeito**: o usuário vê números no lugar de nomes de eixo e de frequência.
+- **Correção sugerida**: buscar os nomes com a view ou com um join em `dim_eixos`, `dim_subcategorias` e `dim_frequencias`, e exibir o nome no cartão e no formulário. Os ids continuam sendo usados apenas para gravação.
 
-### 🟡 3.4. Problemas de Frontend & UI (Demo Web)
+### 3.2. Metas 1 e 2 de `initial_data.sql` sem alvo e sem eixo
 
-1. **Dados Estáticos/Mockados**:
-   - As páginas em `BeePlanner/demo/view/` (`dashboard.html`, `metas.html`, `roda-da-vida.html`, `tarefas.html`) são protótipos em HTML puro com manipulação DOM básica, sem consumo de API ou dados dinâmicos do PostgreSQL.
-2. **Ausência de Integração Backend**:
-   - Não há um servidor web (FastAPI/Flask/Node) exposto para responder às requisições do frontend demo.
+- **Onde**: `database/seeds/initial_data.sql`, seção 3 (metas de exemplo).
+- **Efeito**: as metas "30 min de Exercício físico" e "1 capítulo da Bíblia" são inseridas apenas com `subcategoria_id`, `frequencia_id`, `titulo` e `nivel_de_realidade`. `alvo_75_percent` e `eixo_id` ficam nulos. A F11 faz `resumo()` tratar alvo nulo como 0, então essas metas aparecem com meta zero e não entram no radar por eixo.
+- **Correção sugerida**: definir o alvo e o eixo no seed, ou remover essas duas metas de exemplo, já que o seed `02_roda_da_vida.sql` cadastra as metas oficiais com `eixo_id`, `total_dias_100` e `alvo_75_percent`.
 
 ---
 
-## 4. Plano Recomendado de Melhorias e Refatoração
+## 4. Melhorias sugeridas
 
-### 🚀 4.1. Ações Imediatas (Hotfixes)
+Esta seção não contém correções de código. São propostas para as próximas fases.
 
-1. **Limpeza da Raiz do Repositório**:
-   - Excluir os arquivos redundantes e errôneos da raiz (`create.sql`, `insert.sql`, `view.sql`, `agenda_email.py`, `syncTasksToDatabase.ty`).
-   - Reorganizar o projeto para que a pasta principal seja a raiz do repositório Git, eliminando o nível aninhado `BeePlanner/BeePlanner`.
+### 4.1. Dados e banco
 
-2. **Correção do Script `agenda_email.py`**:
-   - Remover os blocos de redefinição com dados hardcoded e garantir a leitura exclusiva via `python-dotenv`.
+1. **Migração versionada**: hoje a ordem dos DDLs, views e seeds é mantida pelo README e pelo setup. Uma ferramenta de migração (Alembic ou similar), ou um script único de setup, evitaria erro de ordem.
+2. **Seeds sem metas incompletas**: validar, no seed, que toda meta tenha `eixo_id` e `alvo_75_percent` antes de inserir (ver 3.2).
+3. **Teste estrutural do banco**: ampliar o teste da F08 para checar que as views sobem sem erro em um banco vazio.
 
-3. **Correção de `seed_from_csv.py`**:
-   - Alterar o caminho do arquivo para `data/raw/notion_metas_export.csv`.
-   - Substituir a conexão `sqlite3` por `psycopg2` para salvar diretamente no banco PostgreSQL.
+### 4.2. Interface
 
----
+1. **Nomes no lugar de ids** (ver 3.1), começando pela tela de Metas e pelo cartão de meta.
+2. **Dashboard**: conferir se os valores exibidos usam as mesmas regras de `resumo()` e das views, para não divergir.
 
-### 🏛 4.2. Melhorias na Arquitetura de Dados & SQL
+### 4.3. Código e testes
 
-1. **Padronização do Modelo de Dados (Estático vs. Dinâmico)**:
-   - Adotar o **Modelo Dinâmico com Eixos** (`configuracao_roda` + `dim_eixos`), permitindo personalização da Roda da Vida (3 a 12 eixos).
-   - Atualizar a view `vw_dashboard_final.sql` para realizar JOIN com `dim_eixos` em vez de `dim_subcategorias`.
+1. **Testes de regressão do cálculo**: manter os testes de caracterização de `calc_metas_2026` como referência para `calculo_logistico_service.py`, e cobrir os casos de frequência (dias da semana, dia útil, "1º Domingo do Mês").
+2. **Sync do Google**: adicionar teste com o contrato JSON de Google Tasks para cobrir tarefas canceladas e concluídas na janela.
+3. **Relatos por e-mail**: testar o HTML dos quatro relatos com dados fixos, sem SMTP real.
 
-2. **Criação de Script Unificado de Migração/Setup**:
-   - Criar um script principal `database/init_db.sql` ou utilizar uma ferramenta de migração (ex: `Flyway` ou `Alembic`) para rodar os DDLs, Views e Seeds na ordem correta.
+### 4.4. Próximos passos
 
----
-
-### 💻 4.3. Engenharia de Software & Qualidade de Código
-
-1. **Centralização de Módulos Python**:
-   - Criar um módulo `beeplanner/config.py` central para gerenciar configurações e conexões de banco de dados.
-   - Consolidação dos scripts de calendário em um único módulo `beeplanner/services/calendar_service.py`.
-
-2. **Criação de Testes Automatizados**:
-   - Implementar testes unitários (com `pytest`) para verificar os cálculos de metas (75%, dias do ano e filtros de frequência) descritos no arquivo `docs/roteiro_testes_unitarios.md`.
-
----
-
-### 🎨 4.4. Evolução da Interface de Usuário (Frontend & API)
-
-1. **Construção de uma API REST (FastAPI)**:
-   - Criar endpoints simples em Python FastAPI para expor:
-     - `GET /api/dashboard`: dados calculados da view `vw_dashboard_final`.
-     - `GET /api/metas`: listagem e CRUD de metas.
-     - `POST /api/diario`: salvar ata diária no PostgreSQL.
-2. **Integração do Frontend Demo**:
-   - Atualizar o arquivo `beeplanner.js` para realizar chamadas `fetch()` aos endpoints da API FastAPI, tornando o dashboard 100% dinâmico e funcional.
-
----
-
-## 5. Matriz de Priorização (Impacto vs. Esforço)
-
-| Item | Ação | Severidade / Prioridade | Esforço | Impacto |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | Corrigir `agenda_email.py` (Remover credenciais hardcoded) | 🔴 Alta | ⏱ Baixo | ⚡ Alto |
-| **2** | Remover arquivos duplicados da raiz | 🔴 Alta | ⏱ Baixo | ⚡ Médio |
-| **3** | Unificar Schema SQL e corrigir `vw_dashboard_final.sql` | 🔴 Alta | ⏱ Médio | ⚡ Crítico |
-| **4** | Refatorar `seed_from_csv.py` para PostgreSQL + CSV correto | 🔴 Alta | ⏱ Médio | ⚡ Alto |
-| **5** | Consolidação dos scripts de calendário em módulo único | 🟡 Média | ⏱ Baixo | ⚡ Médio |
-| **6** | Criar API FastAPI + integração do frontend web | 🟢 Baixa (Melhoria) | ⏱ Alto | ⚡ Alto |
-
----
-
-## 6. Próximos Passos Sugeridos
-
-1. **Aprovação do Plano**: Confirmar com a equipe/desenvolvedor a escolha do modelo de dados definitivo (Eixos Dinâmicos vs Subcategorias Fixas).
-2. **Execução das Correções Críticas (Fase 1)**: Limpeza da raiz, correção do `agenda_email.py`, ajuste do DDL e carga dos dados iniciais.
-3. **Validação**: Execução dos testes e verificação da sincronização via Google Apps Script.
+1. Corrigir as duas pendências da seção 3.
+2. Revisar a documentação de `docs/` após cada mudança de schema, já que o mapa de pastas e os guias de setup dependem dela.
+3. Avaliar uma API web só se a UI Flet não atender às necessidades de uso.
