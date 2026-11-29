@@ -63,10 +63,11 @@ flowchart LR
   n_regra_uma_ata_por_dia["regra:uma-ata-por-dia"]
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed["scripts/daily_ops/seed_from_csv.py#35;rodar_seed"]
   n_scripts_python_calc_metas_2026_py_calculate_targets["scripts/python/calc_metas_2026.py#35;calculate_targets"]
-  n_tests_services_test_envio_py["tests/services/test_envio.py"]
-  n_tests_services_test_google_api_py["tests/services/test_google_api.py"]
-  n_tests_services_test_sync_google_py["tests/services/test_sync_google.py"]
-  n_tests_services_test_sync_mapeamento_py["tests/services/test_sync_mapeamento.py"]
+  n_tests_contract_test_contrato_google_tasks_py["tests/contract/test_contrato_google_tasks.py"]
+  n_tests_unit_services_test_envio_py["tests/unit/services/test_envio.py"]
+  n_tests_unit_services_test_google_api_py["tests/unit/services/test_google_api.py"]
+  n_tests_unit_services_test_sync_google_py["tests/unit/services/test_sync_google.py"]
+  n_tests_unit_services_test_sync_mapeamento_py["tests/unit/services/test_sync_mapeamento.py"]
   n_app_services_sync_google_py_sincronizar -->|escreve| n_entidade_itens_agenda
   n_app_services_envio_py_enviar_relato -->|depende| n_contrato_email_relato_periodico
   n_app_services_google_api_py_obter_servicos -->|implementa| n_contrato_api_google
@@ -145,16 +146,18 @@ flowchart LR
   n_app_views_janela_relato_py -->|importa| n_app_services_envio_py
   n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_com_ata
   n_app_views_janela_relato_py -.->|chama| n_app_services_envio_py_enviar_email
-  n_tests_services_test_envio_py -->|importa| n_app_services___init___py
-  n_tests_services_test_envio_py -->|importa| n_app_services_envio_py
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_com_ata
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_email
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_relato
-  n_tests_services_test_envio_py -.->|chama| n_app_services_envio_py_salvar_ata
-  n_tests_services_test_google_api_py -->|importa| n_app_services___init___py
-  n_tests_services_test_sync_google_py -->|importa| n_app_services___init___py
-  n_tests_services_test_sync_mapeamento_py -->|importa| n_app_services___init___py
-  n_tests_services_test_sync_mapeamento_py -->|importa| n_app_services_sync_google_py
-  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_evento
-  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_tarefa
-  n_tests_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_normalizar_titulo
+  n_tests_contract_test_contrato_google_tasks_py -->|importa| n_app_services_sync_google_py
+  n_tests_contract_test_contrato_google_tasks_py -.->|chama| n_app_services_sync_google_py_mapear_tarefa
+  n_tests_unit_services_test_envio_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_envio_py -->|importa| n_app_services_envio_py
+  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_com_ata
+  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_email
+  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_enviar_relato
+  n_tests_unit_services_test_envio_py -.->|chama| n_app_services_envio_py_salvar_ata
+  n_tests_unit_services_test_google_api_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_sync_google_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_sync_mapeamento_py -->|importa| n_app_services___init___py
+  n_tests_unit_services_test_sync_mapeamento_py -->|importa| n_app_services_sync_google_py
+  n_tests_unit_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_evento
+  n_tests_unit_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_mapear_tarefa
+  n_tests_unit_services_test_sync_mapeamento_py -.->|chama| n_app_services_sync_google_py_normalizar_titulo

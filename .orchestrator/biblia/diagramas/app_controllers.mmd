@@ -52,7 +52,7 @@ flowchart LR
   n_regra_automatico_nao_grava_ata["regra:automatico-nao-grava-ata"]
   n_regra_roda_3_a_12_eixos["regra:roda-3-a-12-eixos"]
   n_regra_sync_antes_do_relato["regra:sync-antes-do-relato"]
-  n_tests_controllers_test_relatos_cli_py["tests/controllers/test_relatos_cli.py"]
+  n_tests_unit_controllers_test_relatos_cli_py["tests/unit/controllers/test_relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main -->|implementa| n_contrato_cli_relatos
   n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_sync_antes_do_relato
   n_app_controllers_relatos_cli_py_main -->|implementa| n_regra_automatico_nao_grava_ata
@@ -114,4 +114,4 @@ flowchart LR
   n_app_controllers_relatos_cli_py -->|importa| n_app_views_email_relato_py
   n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_assunto_relato
   n_app_controllers_relatos_cli_py -.->|chama| n_app_views_email_relato_py_montar_relato
-  n_tests_controllers_test_relatos_cli_py -->|importa| n_app_controllers___init___py
+  n_tests_unit_controllers_test_relatos_cli_py -->|importa| n_app_controllers___init___py

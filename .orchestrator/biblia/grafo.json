@@ -1142,138 +1142,6 @@
       "exportado": true
     },
     {
-      "intencao": "Testa a leitura da configuração do app, como a separação de destinatários por vírgula e o fallback da variável de destinatário.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "c313b9be929ff41693e842cf071da6917cf886360218674bdaaba49f291743a9",
-      "id": "tests/config/test_configuracao.py",
-      "tipo": "modulo",
-      "arquivo": "tests/config/test_configuracao.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa as consultas de itens e da ata com cursor falso, sem banco real.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "f7790a07737943af641893ecf04ade662263ca71eb962a014241eed05e87c3af",
-      "id": "tests/models/test_consulta.py",
-      "tipo": "modulo",
-      "arquivo": "tests/models/test_consulta.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa as funções de data ISO, como a virada de ano e o rótulo da semana 53.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "b850747b99fd1f17e7d891b9ecc81e92675854d048ccba4e5e60ed157ec67cb8",
-      "id": "tests/models/test_datas.py",
-      "tipo": "modulo",
-      "arquivo": "tests/models/test_datas.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa a gravação de itens, check-ins e marcadores, e a leitura de marcadores, com cursor falso.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "904ebe4fa01511370d26a47a55bb705b02be8cb329f03d2f42f4fca27e540f9f",
-      "id": "tests/models/test_gravacao.py",
-      "tipo": "modulo",
-      "arquivo": "tests/models/test_gravacao.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa o cálculo dos períodos dos relatos e a data de referência, incluindo a virada de ano nas semanas ISO.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "5176739a1f03fe0cbbe54069a78326589c2ee69469b7cb42873fc6380e6634b7",
-      "id": "tests/models/test_periodo.py",
-      "tipo": "modulo",
-      "arquivo": "tests/models/test_periodo.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa o script de carga inicial a partir de CSV com cursor falso, carregando o módulo pelo caminho do arquivo.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "996cecf1dee34e0d036b30a51f3118d5e5668e0e55b078d4da81e61438a56e4f",
-      "id": "tests/scripts/test_seed_from_csv.py",
-      "tipo": "modulo",
-      "arquivo": "tests/scripts/test_seed_from_csv.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa o envio dos relatos por e-mail, o salvamento da ata e o envio com ata, com SMTP e banco falsos.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "9c15330655a0dcfaecb57815260588b27f98133cfba2698f1c76cd557f5af01a",
-      "id": "tests/services/test_envio.py",
-      "tipo": "modulo",
-      "arquivo": "tests/services/test_envio.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa a autenticação OAuth e a criação dos serviços do Google com credenciais falsas.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "0d438db5d9d739f2564361a6d0e75ae22f3458a03660f58a98ced7097274865e",
-      "id": "tests/services/test_google_api.py",
-      "tipo": "modulo",
-      "arquivo": "tests/services/test_google_api.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa a orquestração do sync com os serviços Google e a conexão falsos.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "1b9ed101ddb4b7f1a725fee80531c33e101278adbbfafc885a4293e89339a723",
-      "id": "tests/services/test_sync_google.py",
-      "tipo": "modulo",
-      "arquivo": "tests/services/test_sync_google.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa o mapeamento de tarefas e eventos do Google para linhas do banco, incluindo o tratamento de fuso horário e de títulos.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "ba79a46f7f4471f0f76f2fce78f77ed8522ff6700130611f1555c5a00b45acd6",
-      "id": "tests/services/test_sync_mapeamento.py",
-      "tipo": "modulo",
-      "arquivo": "tests/services/test_sync_mapeamento.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
-      "intencao": "Testa a montagem do HTML dos relatos, o agrupamento de itens, o assunto, os blocos de rotina e o resumo por status.",
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "51df19324c518e832b0cfae8bebd172d8214fba0ab5ae32ee3e7af3a88fb0c07",
-      "id": "tests/views/test_email_relato.py",
-      "tipo": "modulo",
-      "arquivo": "tests/views/test_email_relato.py",
-      "assinatura": null,
-      "exportado": true
-    },
-    {
       "id": "app/controllers/relatos_cli.py",
       "tipo": "modulo",
       "arquivo": "app/controllers/relatos_cli.py",
@@ -1319,18 +1187,6 @@
       "fase": "F10",
       "origem": "indexado",
       "hash": "25af6b0ff146ace5d7951e2017d4f0674551ded9f10e27df0cf18a27de4bdd56",
-      "exportado": true
-    },
-    {
-      "intencao": null,
-      "status": "implementado",
-      "fase": null,
-      "origem": "indexado",
-      "hash": "9873c5728cee0155bef2cdb11aa3a141db40ed4b0062f9e06adcefdddaee1762",
-      "id": "tests/controllers/test_relatos_cli.py",
-      "tipo": "modulo",
-      "arquivo": "tests/controllers/test_relatos_cli.py",
-      "assinatura": null,
       "exportado": true
     },
     {
@@ -2063,6 +1919,378 @@
       "fase": "F10",
       "origem": "planejado",
       "hash": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "c313b9be929ff41693e842cf071da6917cf886360218674bdaaba49f291743a9",
+      "id": "tests/unit/config/test_configuracao.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/config/test_configuracao.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "00acf042db879a028a02a1236378bd596be912b160b246bc2dc65e0f66701246",
+      "id": "tests/unit/controllers/test_relatos_cli.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/controllers/test_relatos_cli.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "f7790a07737943af641893ecf04ade662263ca71eb962a014241eed05e87c3af",
+      "id": "tests/unit/models/test_consulta.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_consulta.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "b850747b99fd1f17e7d891b9ecc81e92675854d048ccba4e5e60ed157ec67cb8",
+      "id": "tests/unit/models/test_datas.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_datas.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "904ebe4fa01511370d26a47a55bb705b02be8cb329f03d2f42f4fca27e540f9f",
+      "id": "tests/unit/models/test_gravacao.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_gravacao.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "5176739a1f03fe0cbbe54069a78326589c2ee69469b7cb42873fc6380e6634b7",
+      "id": "tests/unit/models/test_periodo.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/models/test_periodo.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "f6721e426b8ec84382251be49466b008a17d94338d8656ec2743300bc3c30d28",
+      "id": "tests/unit/scripts/test_seed_from_csv.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/scripts/test_seed_from_csv.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "9c15330655a0dcfaecb57815260588b27f98133cfba2698f1c76cd557f5af01a",
+      "id": "tests/unit/services/test_envio.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_envio.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "0d438db5d9d739f2564361a6d0e75ae22f3458a03660f58a98ced7097274865e",
+      "id": "tests/unit/services/test_google_api.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_google_api.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "1b9ed101ddb4b7f1a725fee80531c33e101278adbbfafc885a4293e89339a723",
+      "id": "tests/unit/services/test_sync_google.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_sync_google.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "ba79a46f7f4471f0f76f2fce78f77ed8522ff6700130611f1555c5a00b45acd6",
+      "id": "tests/unit/services/test_sync_mapeamento.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/services/test_sync_mapeamento.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "51df19324c518e832b0cfae8bebd172d8214fba0ab5ae32ee3e7af3a88fb0c07",
+      "id": "tests/unit/views/test_email_relato.py",
+      "tipo": "modulo",
+      "arquivo": "tests/unit/views/test_email_relato.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "aa8bd4a1e3d2b4c3f2e74a8dea6d29ebcdd46ab3fd28d265a0037f174f7b9d7e",
+      "id": "tests/contract/conftest.py",
+      "tipo": "modulo",
+      "arquivo": "tests/contract/conftest.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "aa8bd4a1e3d2b4c3f2e74a8dea6d29ebcdd46ab3fd28d265a0037f174f7b9d7e",
+      "id": "tests/contract/conftest.py#schemas_validos",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/conftest.py",
+      "assinatura": "def schemas_validos() -> dict",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "aa8bd4a1e3d2b4c3f2e74a8dea6d29ebcdd46ab3fd28d265a0037f174f7b9d7e",
+      "id": "tests/contract/conftest.py#validador",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/conftest.py",
+      "assinatura": "def validador(schemas_validos)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "id": "tests/contract/test_contrato_google_tasks.py",
+      "tipo": "modulo",
+      "arquivo": "tests/contract/test_contrato_google_tasks.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "id": "tests/contract/test_contrato_google_tasks.py#test_check_schema_dos_tres_schemas",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_google_tasks.py",
+      "assinatura": "def test_check_schema_dos_tres_schemas(schemas_validos)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "id": "tests/contract/test_contrato_google_tasks.py#test_exemplos_validam_no_schema",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_google_tasks.py",
+      "assinatura": "def test_exemplos_validam_no_schema(validador, tarefa)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "id": "tests/contract/test_contrato_google_tasks.py#test_mapear_tarefa_respeita_contrato",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_google_tasks.py",
+      "assinatura": "def test_mapear_tarefa_respeita_contrato(validador, tarefa, esperado)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "a4d53e1800b14fb7fdfe29fc09dafdb268348ca8bf66f287da84ed62263bb58f",
+      "id": "tests/contract/test_contrato_google_tasks.py#test_tarefa_sem_id_rejeitada",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_google_tasks.py",
+      "assinatura": "def test_tarefa_sem_id_rejeitada(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "id": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "modulo",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_insert_do_seed_valida_no_schema",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_insert_do_seed_valida_no_schema(validador, tmp_path)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_meta_valida_aceita",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_meta_valida_aceita(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_alvo_negativo_rejeitado",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_alvo_negativo_rejeitado(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "bb54332dffa089ef1bd5a1351b60aad1dd4eebad24f96e5e3588e701c260e899",
+      "id": "tests/contract/test_contrato_meta_entity.py#test_campo_extra_rejeitado",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_meta_entity.py",
+      "assinatura": "def test_campo_extra_rejeitado(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "dc33a131e6206ca0b84d65db1b9a27c9c79d39597960df480d951248ad6e2385",
+      "id": "tests/contract/test_contrato_notion_import.py",
+      "tipo": "modulo",
+      "arquivo": "tests/contract/test_contrato_notion_import.py",
+      "assinatura": null,
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "dc33a131e6206ca0b84d65db1b9a27c9c79d39597960df480d951248ad6e2385",
+      "id": "tests/contract/test_contrato_notion_import.py#test_linhas_do_csv_validam",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_notion_import.py",
+      "assinatura": "def test_linhas_do_csv_validam(validador, indice)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "dc33a131e6206ca0b84d65db1b9a27c9c79d39597960df480d951248ad6e2385",
+      "id": "tests/contract/test_contrato_notion_import.py#test_linha_com_inteiros_valida",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_notion_import.py",
+      "assinatura": "def test_linha_com_inteiros_valida(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "dc33a131e6206ca0b84d65db1b9a27c9c79d39597960df480d951248ad6e2385",
+      "id": "tests/contract/test_contrato_notion_import.py#test_linha_sem_titulo_rejeitada",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_notion_import.py",
+      "assinatura": "def test_linha_sem_titulo_rejeitada(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "dc33a131e6206ca0b84d65db1b9a27c9c79d39597960df480d951248ad6e2385",
+      "id": "tests/contract/test_contrato_notion_import.py#test_linha_com_titulo_vazio_rejeitada",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_notion_import.py",
+      "assinatura": "def test_linha_com_titulo_vazio_rejeitada(validador)",
+      "exportado": true
+    },
+    {
+      "intencao": null,
+      "status": "implementado",
+      "fase": null,
+      "origem": "indexado",
+      "hash": "dc33a131e6206ca0b84d65db1b9a27c9c79d39597960df480d951248ad6e2385",
+      "id": "tests/contract/test_contrato_notion_import.py#test_linha_com_frequencia_zero_rejeitada",
+      "tipo": "funcao",
+      "arquivo": "tests/contract/test_contrato_notion_import.py",
+      "assinatura": "def test_linha_com_frequencia_zero_rejeitada(validador, frequencia)",
       "exportado": true
     }
   ],
@@ -3930,322 +4158,441 @@
       "origem": "indexado"
     },
     {
-      "de": "tests/config/test_configuracao.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
+      "de": "tests/contract/conftest.py#schemas_validos",
+      "para": "tests/contract/conftest.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/config/test_configuracao.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/controllers/test_relatos_cli.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
+      "de": "tests/contract/conftest.py#validador",
+      "para": "tests/contract/conftest.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/controllers/test_relatos_cli.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/controllers/test_relatos_cli.py",
-      "para": "app/controllers/__init__.py",
-      "tipo": "importa",
+      "de": "tests/contract/test_contrato_google_tasks.py#test_check_schema_dos_tres_schemas",
+      "para": "tests/contract/test_contrato_google_tasks.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py",
-      "tipo": "importa",
+      "de": "tests/contract/test_contrato_google_tasks.py#test_exemplos_validam_no_schema",
+      "para": "tests/contract/test_contrato_google_tasks.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py#Item",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py#buscar_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_consulta.py",
-      "para": "app/models/consulta.py#buscar_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_datas.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
+      "de": "tests/contract/test_contrato_google_tasks.py#test_mapear_tarefa_respeita_contrato",
+      "para": "tests/contract/test_contrato_google_tasks.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py",
-      "tipo": "importa",
+      "de": "tests/contract/test_contrato_google_tasks.py#test_tarefa_sem_id_rejeitada",
+      "para": "tests/contract/test_contrato_google_tasks.py",
+      "tipo": "pertence",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#gravar_marcador",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#ler_marcador",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#registrar_checkins",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_gravacao.py",
-      "para": "app/models/gravacao.py#upsert_itens",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/periodo.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/periodo.py#periodo",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/models/test_periodo.py",
-      "para": "app/models/periodo.py#referencia_padrao",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_com_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_email",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#enviar_relato",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_envio.py",
-      "para": "app/services/envio.py#salvar_ata",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_google_api.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_google_api.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_google_api.py",
-      "para": "app/config/configuracao.py#carregar_config",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_google.py",
-      "para": "app/models/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_google.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_google.py",
-      "para": "app/config/configuracao.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/__init__.py",
-      "tipo": "importa",
-      "melhor_esforco": false,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
+      "de": "tests/contract/test_contrato_google_tasks.py",
       "para": "app/services/sync_google.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#mapear_evento",
-      "tipo": "chama",
-      "melhor_esforco": true,
-      "origem": "indexado"
-    },
-    {
-      "de": "tests/services/test_sync_mapeamento.py",
+      "de": "tests/contract/test_contrato_google_tasks.py",
       "para": "app/services/sync_google.py#mapear_tarefa",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/services/test_sync_mapeamento.py",
-      "para": "app/services/sync_google.py#normalizar_titulo",
+      "de": "tests/contract/test_contrato_meta_entity.py#test_alvo_negativo_rejeitado",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py#test_campo_extra_rejeitado",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py#test_insert_do_seed_valida_no_schema",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_meta_entity.py#test_meta_valida_aceita",
+      "para": "tests/contract/test_contrato_meta_entity.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_notion_import.py#test_linha_com_frequencia_zero_rejeitada",
+      "para": "tests/contract/test_contrato_notion_import.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_notion_import.py#test_linha_com_inteiros_valida",
+      "para": "tests/contract/test_contrato_notion_import.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_notion_import.py#test_linha_com_titulo_vazio_rejeitada",
+      "para": "tests/contract/test_contrato_notion_import.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_notion_import.py#test_linha_sem_titulo_rejeitada",
+      "para": "tests/contract/test_contrato_notion_import.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/contract/test_contrato_notion_import.py#test_linhas_do_csv_validam",
+      "para": "tests/contract/test_contrato_notion_import.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/config/test_configuracao.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/config/test_configuracao.py",
+      "para": "app/config/configuracao.py#carregar_config",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/controllers/test_relatos_cli.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_relatos_cli.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/controllers/test_relatos_cli.py",
+      "para": "app/controllers/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_consulta.py",
       "para": "app/models/consulta.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/models/test_consulta.py",
       "para": "app/models/consulta.py#Item",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/models/test_consulta.py",
+      "para": "app/models/consulta.py#buscar_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_consulta.py",
+      "para": "app/models/consulta.py#buscar_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_datas.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_gravacao.py",
+      "para": "app/models/gravacao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#gravar_marcador",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#ler_marcador",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#registrar_checkins",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_gravacao.py",
+      "para": "app/models/gravacao.py#upsert_itens",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_periodo.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_periodo.py",
+      "para": "app/models/periodo.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_periodo.py",
+      "para": "app/models/periodo.py#periodo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/models/test_periodo.py",
+      "para": "app/models/periodo.py#referencia_padrao",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/services/envio.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/services/envio.py#enviar_com_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/services/envio.py#enviar_email",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/services/envio.py#enviar_relato",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_envio.py",
+      "para": "app/services/envio.py#salvar_ata",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_api.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_api.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_google_api.py",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_google.py",
+      "para": "app/models/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_google.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_google.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_mapeamento.py",
+      "para": "app/services/__init__.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py#mapear_evento",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py#mapear_tarefa",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/services/test_sync_mapeamento.py",
+      "para": "app/services/sync_google.py#normalizar_titulo",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_email_relato.py",
+      "para": "app/models/consulta.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_email_relato.py",
+      "para": "app/models/consulta.py#Item",
+      "tipo": "chama",
+      "melhor_esforco": true,
+      "origem": "indexado"
+    },
+    {
+      "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py",
       "tipo": "importa",
       "melhor_esforco": false,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py#agrupar_itens",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py#assunto_relato",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py#blocos_rotina",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py#montar_relato",
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
     },
     {
-      "de": "tests/views/test_email_relato.py",
+      "de": "tests/unit/views/test_email_relato.py",
       "para": "app/views/email/relato.py#resumo_status",
       "tipo": "chama",
       "melhor_esforco": true,

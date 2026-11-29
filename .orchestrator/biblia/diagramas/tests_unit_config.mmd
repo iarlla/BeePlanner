@@ -1,0 +1,6 @@
+flowchart LR
+  n_app_config_configuracao_py["app/config/configuracao.py"]
+  n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
+  n_tests_unit_config_test_configuracao_py["tests/unit/config/test_configuracao.py"]
+  n_tests_unit_config_test_configuracao_py -->|importa| n_app_config_configuracao_py
+  n_tests_unit_config_test_configuracao_py -.->|chama| n_app_config_configuracao_py_carregar_config
