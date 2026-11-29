@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-_CAMINHO = Path(__file__).resolve().parents[2] / "scripts" / "daily_ops" / "seed_from_csv.py"
+_CAMINHO = Path(__file__).resolve().parents[3] / "scripts" / "daily_ops" / "seed_from_csv.py"
 _spec = importlib.util.spec_from_file_location("seed_from_csv", _CAMINHO)
 seed = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(seed)

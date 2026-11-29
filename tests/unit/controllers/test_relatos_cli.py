@@ -10,7 +10,7 @@ import pytest
 from app.config.configuracao import carregar_config
 from app.controllers import relatos_cli
 
-_RAIZ = Path(__file__).resolve().parents[2]
+_RAIZ = Path(__file__).resolve().parents[3]
 
 
 class _Conn:
