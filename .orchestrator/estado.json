@@ -132,8 +132,12 @@
       "biblia_vazia": false
     },
     "F13": {
-      "status": "aprovada",
-      "nivel": "padrao"
+      "status": "concluida_com_pendencias",
+      "branch": "orq/F13",
+      "base": "main",
+      "base_sha": "1cd5cbfd4220d0c77a63dd55ad125ff48a4cfbd5",
+      "nivel": "padrao",
+      "biblia_vazia": false
     }
   },
   "tarefas": {
@@ -516,52 +520,52 @@
       "untracked_antes": []
     },
     "F13/T01": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F13/T02": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F13/T03": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F13/T04": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F13/T05": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F13/T06": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "validada",
+      "tentativas": 1,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []
     },
     "F13/T07": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "bloqueada",
+      "tentativas": 1,
       "modelo": null,
-      "motivo": null,
+      "motivo": "pedido_de_mudanca",
       "untracked_antes": []
     },
     "F13/T08": {
@@ -584,6 +588,11 @@
       "tarefa": "T02",
       "texto": "O nó-alvo scripts/python/relatos/config.py é ignorado pela regra `config.py` na linha 17 do .gitignore (confirmado com git check-ignore -v), por isso nunca entra no commit. Correção: incluir .gitignore nos arquivos permitidos da tarefa, para acrescentar `!scripts/python/relatos/config.py`, ou renomear o módulo (ex.: ajustes.py) nos nós-alvo. Observação: há uma cópia ignorada de scripts/python/relatos/config.py no disco, da tentativa 1, que o descarte não removeu.",
       "fechado": "Resolvido na F02b: módulo renomeado para relatos/configuracao.py; mesclado."
+    },
+    {
+      "fase": "F13",
+      "tarefa": "T07",
+      "texto": "PEDIDO_DE_MUDANCA: A F13/T07 pede descrever o dashboard Flet atual (DashboardController.resumo, construir_dashboard, desenhar_roda_dinamica, database/views/vw_dashboard_final e demais views), mas o único arquivo legível para esta tarefa é docs/dashboard_blueprint.md, que não importa nada. Preciso que esses arquivos de código e views entrem no escopo de leitura (ou que o contrato seja informado diretamente), senão não consigo verificar o conteúdo sem chutar. Nada foi alterado."
     }
   ]
 }
