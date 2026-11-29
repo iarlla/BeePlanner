@@ -25,6 +25,7 @@ data/raw/*
 data/processed/*
 *.csv
 *.json
+!specs/schemas/*.json
 *.xlsx
 
 # Exceção: Manter a pasta de seeds (dados estáticos iniciais)
