@@ -8,6 +8,10 @@ flowchart LR
   n_app_controllers_dashboard_controller_py_DashboardController["app/controllers/dashboard_controller.py#35;DashboardController"]
   n_app_controllers_meta_controller_py["app/controllers/meta_controller.py"]
   n_app_controllers_meta_controller_py_MetaController["app/controllers/meta_controller.py#35;MetaController"]
+  n_app_controllers_metas_cli_py["app/controllers/metas_cli.py"]
+  n_app_controllers_metas_cli_py_calcular_metas["app/controllers/metas_cli.py#35;calcular_metas"]
+  n_app_controllers_metas_cli_py_importar_csv["app/controllers/metas_cli.py#35;importar_csv"]
+  n_app_controllers_metas_cli_py_main["app/controllers/metas_cli.py#35;main"]
   n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
   n_app_controllers_sync_controller_py["app/controllers/sync_controller.py"]
@@ -35,11 +39,16 @@ flowchart LR
   n_app_models_periodo_py_referencia_padrao["app/models/periodo.py#35;referencia_padrao"]
   n_app_models_subcategoria_py["app/models/subcategoria.py"]
   n_app_models_subcategoria_py_listar_subcategorias["app/models/subcategoria.py#35;listar_subcategorias"]
+  n_app_services_calculo_logistico_service_py["app/services/calculo_logistico_service.py"]
+  n_app_services_calculo_logistico_service_py_calcular_dias_alvo["app/services/calculo_logistico_service.py#35;calcular_dias_alvo"]
   n_app_services_email_service_py["app/services/email_service.py"]
   n_app_services_email_service_py_enviar_relato["app/services/email_service.py#35;enviar_relato"]
   n_app_services_google_tasks_service_py["app/services/google_tasks_service.py"]
   n_app_services_google_tasks_service_py_obter_servicos["app/services/google_tasks_service.py#35;obter_servicos"]
   n_app_services_google_tasks_service_py_sincronizar["app/services/google_tasks_service.py#35;sincronizar"]
+  n_app_services_notion_import_service_py["app/services/notion_import_service.py"]
+  n_app_services_notion_import_service_py_importar_metas["app/services/notion_import_service.py#35;importar_metas"]
+  n_app_services_notion_import_service_py_ler_csv_metas["app/services/notion_import_service.py#35;ler_csv_metas"]
   n_app_views_dashboard_dashboard_view_py["app/views/dashboard/dashboard_view.py"]
   n_app_views_dashboard_dashboard_view_py_construir_dashboard["app/views/dashboard/dashboard_view.py#35;construir_dashboard"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
@@ -47,11 +56,19 @@ flowchart LR
   n_app_views_email_relato_py_montar_relato["app/views/email/relato.py#35;montar_relato"]
   n_app_views_metas_metas_view_py["app/views/metas/metas_view.py"]
   n_app_views_metas_metas_view_py_construir_metas["app/views/metas/metas_view.py#35;construir_metas"]
+  n_contrato_cli_metas["contrato:cli-metas"]
   n_contrato_cli_relatos["contrato:cli-relatos"]
+  n_contrato_csv_dim_calendario["contrato:csv-dim-calendario"]
+  n_contrato_csv_metas_12_areas["contrato:csv-metas-12-areas"]
+  n_contrato_csv_metas_notion["contrato:csv-metas-notion"]
+  n_entidade_dim_metas["entidade:dim-metas"]
   n_regra_alvo_75_porcento["regra:alvo-75-porcento"]
   n_regra_automatico_nao_grava_ata["regra:automatico-nao-grava-ata"]
+  n_regra_dias_alvo_por_frequencia["regra:dias-alvo-por-frequencia"]
   n_regra_roda_3_a_12_eixos["regra:roda-3-a-12-eixos"]
   n_regra_sync_antes_do_relato["regra:sync-antes-do-relato"]
+  n_scripts_daily_ops_seed_from_csv_py_rodar_seed["scripts/daily_ops/seed_from_csv.py#35;rodar_seed"]
+  n_scripts_python_calc_metas_2026_py_calculate_targets["scripts/python/calc_metas_2026.py#35;calculate_targets"]
   n_tests_unit_controllers_test_calendario_controller_py["tests/unit/controllers/test_calendario_controller.py"]
   n_tests_unit_controllers_test_dashboard_controller_py["tests/unit/controllers/test_dashboard_controller.py"]
   n_tests_unit_controllers_test_meta_controller_py["tests/unit/controllers/test_meta_controller.py"]
@@ -143,3 +160,27 @@ flowchart LR
   n_tests_unit_controllers_test_meta_controller_py -->|importa| n_app_controllers___init___py
   n_tests_unit_controllers_test_relatos_cli_py -->|importa| n_app_controllers___init___py
   n_tests_unit_controllers_test_sync_controller_py -->|importa| n_app_controllers___init___py
+  n_app_controllers_metas_cli_py -->|importa| n_app_services_calculo_logistico_service_py
+  n_app_controllers_metas_cli_py -->|importa| n_app_services_notion_import_service_py
+  n_app_controllers_metas_cli_py -->|importa| n_app_config_configuracao_py
+  n_app_controllers_metas_cli_py -->|importa| n_app_models_banco_py
+  n_app_controllers_metas_cli_py_calcular_metas -->|pertence| n_app_controllers_metas_cli_py
+  n_app_controllers_metas_cli_py_calcular_metas -->|chama| n_app_services_calculo_logistico_service_py_calcular_dias_alvo
+  n_app_controllers_metas_cli_py_calcular_metas -->|implementa| n_regra_dias_alvo_por_frequencia
+  n_app_controllers_metas_cli_py_calcular_metas -->|implementa| n_regra_alvo_75_porcento
+  n_app_controllers_metas_cli_py_calcular_metas -->|le| n_contrato_csv_metas_notion
+  n_app_controllers_metas_cli_py_calcular_metas -->|le| n_contrato_csv_dim_calendario
+  n_app_controllers_metas_cli_py_calcular_metas -->|depende| n_scripts_python_calc_metas_2026_py_calculate_targets
+  n_app_controllers_metas_cli_py_importar_csv -->|pertence| n_app_controllers_metas_cli_py
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_services_notion_import_service_py_ler_csv_metas
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_services_notion_import_service_py_importar_metas
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_config_configuracao_py_carregar_config
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_models_banco_py_conectar
+  n_app_controllers_metas_cli_py_importar_csv -->|le| n_contrato_csv_metas_12_areas
+  n_app_controllers_metas_cli_py_importar_csv -->|escreve| n_entidade_dim_metas
+  n_app_controllers_metas_cli_py_importar_csv -->|implementa| n_regra_roda_3_a_12_eixos
+  n_app_controllers_metas_cli_py_importar_csv -->|depende| n_scripts_daily_ops_seed_from_csv_py_rodar_seed
+  n_app_controllers_metas_cli_py_main -->|pertence| n_app_controllers_metas_cli_py
+  n_app_controllers_metas_cli_py_main -->|implementa| n_contrato_cli_metas
+  n_app_controllers_metas_cli_py_main -->|chama| n_app_controllers_metas_cli_py_calcular_metas
+  n_app_controllers_metas_cli_py_main -->|chama| n_app_controllers_metas_cli_py_importar_csv

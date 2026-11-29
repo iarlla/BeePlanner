@@ -674,7 +674,7 @@
       "exportado": true
     },
     {
-      "intencao": "Reúne funções de data ISO 8601 compartilhadas pelo Python do BeePlanner, como semana, rótulo e dia do ano.",
+      "intencao": "Reúne funções de data ISO 8601 compartilhadas pelo Python do BeePlanner (semana, rótulo, dia do ano) e a data padrão por extenso em pt-BR.",
       "status": "implementado",
       "fase": null,
       "origem": "indexado",
@@ -3552,6 +3552,78 @@
       "origem": "planejado",
       "hash": null,
       "exportado": false
+    },
+    {
+      "id": "app/models/datas.py#formatar_data_padrao",
+      "tipo": "funcao",
+      "arquivo": "app/models/datas.py",
+      "assinatura": "def formatar_data_padrao(momento: datetime) -> str",
+      "intencao": "Função pura que formata um momento como 'Dia 001, Semana 01, quinta-feira, 01 de janeiro de 2026, 08:30:00', com nomes pt-BR em tabela própria (sem setlocale, sem print); substitui scripts/python/gerar_data_padrao.py.",
+      "status": "planejado",
+      "fase": "F16",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "contrato:cli-metas",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": null,
+      "intencao": "python -m app.controllers.metas_cli calcular --metas <csv notion> --calendario <csv> [--ano 2026] --saida <csv>; python -m app.controllers.metas_cli importar --csv <arquivo>. Roda a partir da raiz, sem flet; erro → mensagem em stderr e saída != 0.",
+      "status": "planejado",
+      "fase": "F16",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "app/controllers/metas_cli.py",
+      "tipo": "modulo",
+      "arquivo": "app/controllers/metas_cli.py",
+      "assinatura": null,
+      "intencao": "Linha de comando das metas (python -m app.controllers.metas_cli): calcula os dias-alvo a partir dos CSVs e importa o CSV de metas no banco; substitui scripts/python/calc_metas_2026.py e scripts/daily_ops/seed_from_csv.py.",
+      "status": "planejado",
+      "fase": "F16",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "app/controllers/metas_cli.py#calcular_metas",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/metas_cli.py",
+      "assinatura": "def calcular_metas(caminho_metas: str | Path, caminho_calendario: str | Path, ano: int, caminho_saida: str | Path) -> int",
+      "intencao": "Lê os CSVs de metas e de calendário, delega a calcular_dias_alvo e grava o resultado em caminho_saida (sem nome fixo); devolve o nº de metas. Mesmo comportamento caracterizado de calculate_targets.",
+      "status": "planejado",
+      "fase": "F16",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/metas_cli.py#importar_csv",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/metas_cli.py",
+      "assinatura": "def importar_csv(caminho_csv: str | Path, conn=None, config: Config | None = None) -> int",
+      "intencao": "Lê o CSV com ler_csv_metas e grava com importar_metas (transação com rollback e relança); sem conn, abre via carregar_config + conectar e fecha no fim; devolve o nº de metas.",
+      "status": "planejado",
+      "fase": "F16",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
+    },
+    {
+      "id": "app/controllers/metas_cli.py#main",
+      "tipo": "funcao",
+      "arquivo": "app/controllers/metas_cli.py",
+      "assinatura": "def main(argv: list[str] | None = None) -> int",
+      "intencao": "Interpreta contrato:cli-metas (subcomandos calcular e importar com argparse), chama calcular_metas ou importar_csv e devolve 0, ou != 0 com mensagem em stderr em falha.",
+      "status": "planejado",
+      "fase": "F16",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": true
     }
   ],
   "arestas": [
@@ -7145,6 +7217,209 @@
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
+    },
+    {
+      "de": "app/models/datas.py#formatar_data_padrao",
+      "para": "app/models/datas.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/datas.py#formatar_data_padrao",
+      "para": "app/models/datas.py#semana_iso",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/datas.py#formatar_data_padrao",
+      "para": "app/models/datas.py#dia_do_ano",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/datas.py#formatar_data_padrao",
+      "para": "regra:semana-iso",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/models/datas.py#formatar_data_padrao",
+      "para": "scripts/python/gerar_data_padrao.py#formatar_data_hora_atual",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py",
+      "para": "app/services/calculo_logistico_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py",
+      "para": "app/services/notion_import_service.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py",
+      "para": "app/config/configuracao.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py",
+      "para": "app/models/banco.py",
+      "tipo": "importa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "app/controllers/metas_cli.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "app/services/calculo_logistico_service.py#calcular_dias_alvo",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "regra:dias-alvo-por-frequencia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "contrato:csv-metas-notion",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "contrato:csv-dim-calendario",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#calcular_metas",
+      "para": "scripts/python/calc_metas_2026.py#calculate_targets",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "app/controllers/metas_cli.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "app/services/notion_import_service.py#ler_csv_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "app/services/notion_import_service.py#importar_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "app/config/configuracao.py#carregar_config",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "app/models/banco.py#conectar",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "contrato:csv-metas-12-areas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "entidade:dim-metas",
+      "tipo": "escreve",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "regra:roda-3-a-12-eixos",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#importar_csv",
+      "para": "scripts/daily_ops/seed_from_csv.py#rodar_seed",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#main",
+      "para": "app/controllers/metas_cli.py",
+      "tipo": "pertence",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#main",
+      "para": "contrato:cli-metas",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#main",
+      "para": "app/controllers/metas_cli.py#calcular_metas",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "app/controllers/metas_cli.py#main",
+      "para": "app/controllers/metas_cli.py#importar_csv",
+      "tipo": "chama",
+      "melhor_esforco": false,
+      "origem": "planejado"
     }
   ]
 }

@@ -3,6 +3,8 @@ flowchart LR
   n_app_config_configuracao_py["app/config/configuracao.py"]
   n_app_config_configuracao_py_Config["app/config/configuracao.py#35;Config"]
   n_app_config_configuracao_py_carregar_config["app/config/configuracao.py#35;carregar_config"]
+  n_app_controllers_metas_cli_py["app/controllers/metas_cli.py"]
+  n_app_controllers_metas_cli_py_importar_csv["app/controllers/metas_cli.py#35;importar_csv"]
   n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
   n_app_main_py["app/main.py"]
@@ -46,3 +48,5 @@ flowchart LR
   n_tests_unit_test_main_py -.->|chama| n_app_config_configuracao_py_Config
   n_tests_unit_views_test_janela_relato_py -->|importa| n_app_config_configuracao_py
   n_tests_unit_views_test_janela_relato_py -.->|chama| n_app_config_configuracao_py_Config
+  n_app_controllers_metas_cli_py -->|importa| n_app_config_configuracao_py
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_config_configuracao_py_carregar_config

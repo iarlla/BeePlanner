@@ -1,0 +1,128 @@
+{
+  "id": "F16",
+  "titulo": "Eliminar scripts/: migrar metas e data padrão para app/ e apagar o legado",
+  "nivel": "padrao",
+  "tarefas": [
+    {
+      "id": "T01",
+      "titulo": "Migrar gerar_data_padrao.py para app/models/datas.py#formatar_data_padrao",
+      "tipo_tarefa": "implementar-simples",
+      "nos_alvo": ["app/models/datas.py#formatar_data_padrao"],
+      "arquivos_permitidos": ["app/models/datas.py", "tests/unit/models/test_datas.py", "scripts/python/gerar_data_padrao.py"],
+      "criterios_aceite": [
+        "Leia scripts/python/gerar_data_padrao.py antes de apagá-lo: formatar_data_padrao(momento: datetime) -> str devolve o mesmo formato 'Dia %j, Semana NN, <dia da semana>, %d de <mês> de %Y, %H:%M:%S', com a semana ISO de semana_iso",
+        "Função pura: não chama locale.setlocale, não lê o relógio, não imprime; nomes de dia e mês em pt-BR minúsculos vêm de tabelas do próprio módulo (ex.: datetime(2026, 1, 1, 8, 30) -> 'Dia 001, Semana 01, quinta-feira, 01 de janeiro de 2026, 08:30:00')",
+        "tests/unit/models/test_datas.py ganha testes de formatar_data_padrao: data fixa completa, dia do ano (ex.: 31/12/2024 -> Dia 366) e semana ISO na virada de ano (ex.: 2027-01-01 -> Semana 53)",
+        "scripts/python/gerar_data_padrao.py apagado (git rm); venv/bin/python -m pytest -q tests/unit/models passa"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T02",
+      "titulo": "Criar app/controllers/metas_cli.py com o subcomando calcular (migra calc_metas_2026.py)",
+      "tipo_tarefa": "implementar",
+      "nos_alvo": ["app/controllers/metas_cli.py", "app/controllers/metas_cli.py#calcular_metas", "app/controllers/metas_cli.py#main", "contrato:cli-metas"],
+      "arquivos_permitidos": ["app/controllers/metas_cli.py", "tests/unit/controllers/test_metas_cli_calcular.py", "scripts/python/calc_metas_2026.py", "tests/unit/scripts/test_calc_metas_2026.py"],
+      "criterios_aceite": [
+        "Leia scripts/python/calc_metas_2026.py e tests/unit/scripts/test_calc_metas_2026.py antes de migrar: calcular_metas(caminho_metas, caminho_calendario, ano, caminho_saida) lê os dois CSVs com pandas, delega a calcular_dias_alvo(df_metas, df_cal, ano), grava caminho_saida com index=False e devolve o nº de linhas; sem nome de arquivo fixo e sem chdir",
+        "main(argv) com argparse: 'calcular --metas <csv> --calendario <csv> [--ano 2026] --saida <csv>' chama calcular_metas e devolve 0; arquivo inexistente ou erro -> mensagem em stderr e retorno != 0; bloco if __name__ == '__main__': raise SystemExit(main()); o calendário continua vindo do CSV (sem banco)",
+        "app/controllers/metas_cli.py não importa flet nem altera calculo_logistico_service",
+        "tests/unit/scripts/test_calc_metas_2026.py vira tests/unit/controllers/test_metas_cli_calcular.py (git mv) com os mesmos casos caracterizados, chamando calcular_metas/main com --saida em tmp_path; mais um teste de main com arquivo inexistente devolvendo != 0",
+        "scripts/python/calc_metas_2026.py apagado (git rm); venv/bin/python -m pytest -q tests/unit/controllers passa"
+      ],
+      "depende_de": [],
+      "risco": "medio"
+    },
+    {
+      "id": "T03",
+      "titulo": "Adicionar o subcomando importar ao metas_cli (migra seed_from_csv.py)",
+      "tipo_tarefa": "implementar",
+      "nos_alvo": ["app/controllers/metas_cli.py#importar_csv", "app/controllers/metas_cli.py#main"],
+      "arquivos_permitidos": ["app/controllers/metas_cli.py", "tests/unit/controllers/test_metas_cli_importar.py", "scripts/daily_ops/seed_from_csv.py", "tests/unit/scripts/test_seed_from_csv.py", "tests/contract/test_contrato_meta_entity.py"],
+      "criterios_aceite": [
+        "Leia scripts/daily_ops/seed_from_csv.py e tests/unit/scripts/test_seed_from_csv.py antes de migrar: importar_csv(caminho_csv, conn=None, config=None) usa ler_csv_metas + importar_metas; sem conn, abre com conectar(config or carregar_config()) e fecha no finally; sem os.getenv direto nem load_dotenv próprio",
+        "main ganha 'importar --csv <arquivo>': imprime o nº de metas inseridas e devolve 0; exceção (CSV ausente, erro de banco) -> mensagem em stderr e retorno != 0, com o rollback que importar_metas já faz",
+        "tests/unit/scripts/test_seed_from_csv.py vira tests/unit/controllers/test_metas_cli_importar.py (git mv) com o mesmo comportamento caracterizado (conn falsa, rollback em falha), mais um teste de main importar com falha devolvendo != 0",
+        "tests/contract/test_contrato_meta_entity.py deixa de carregar o script por caminho e usa app.controllers.metas_cli.importar_csv (ou notion_import_service), mantendo os mesmos asserts de contrato",
+        "scripts/daily_ops/seed_from_csv.py apagado (git rm); tests/unit/scripts/ fica vazio e some; venv/bin/python -m pytest -q tests/unit/controllers tests/contract passa"
+      ],
+      "depende_de": ["T02"],
+      "risco": "medio"
+    },
+    {
+      "id": "T04",
+      "titulo": "Apagar os scripts obsoletos e limpar pytest.ini e test_janela_relato",
+      "tipo_tarefa": "refator-mecanico",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["scripts/apps_script/google_tasks_sync.gs", "scripts/python/Gerador_de_Calendário.py", "scripts/python/generate_calendar.py", "scripts/python/agenda_email.py", "pytest.ini", "tests/unit/views/test_janela_relato.py"],
+      "criterios_aceite": [
+        "git rm de scripts/apps_script/google_tasks_sync.gs, scripts/python/Gerador_de_Calendário.py, scripts/python/generate_calendar.py e scripts/python/agenda_email.py",
+        "pytest.ini: pythonpath = . (sem scripts/python); demais chaves inalteradas",
+        "tests/unit/views/test_janela_relato.py: remove test_agenda_email_so_chama_abrir_janela; test_sem_tkinter_em_app_e_scripts passa a varrer só app/ (renomeado para test_sem_tkinter_em_app)",
+        "venv/bin/python -m pytest -q tests/unit/views passa"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T05",
+      "titulo": "README e docs de setup sem scripts/",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["README.md", "docs/01_setup_ambiente.md", "docs/03_setup_banco.md", "docs/04_executar_projeto.md"],
+      "criterios_aceite": [
+        "README.md: árvore sem scripts/ (inclui app/controllers/metas_cli.py e tests sem 'scripts'); remove o atalho agenda_email.py (a tela de Relato abre pelo app.main); 'Execute os scripts na ordem' e 'importe o CSV' citam python -m app.controllers.metas_cli calcular/importar; seção 'Utilitário de Data' aponta para app/models/datas.py#formatar_data_padrao",
+        "docs/03_setup_banco.md: o passo de importação cita python -m app.controllers.metas_cli (calcular e importar) em vez de calc_metas_2026.py; docs/01 e docs/04 sem menção a scripts/",
+        "A seção 'Visualização (Looker Studio)' do README fica intacta",
+        "grep -n 'scripts/\\|calc_metas_2026\\|seed_from_csv\\|agenda_email\\|gerar_data_padrao' nesses 4 arquivos não acha nada; venv/bin/python -m pytest -q tests/unit/database passa (test_ddl_estrutura)"
+      ],
+      "depende_de": ["T01", "T02", "T03", "T04"],
+      "risco": "baixo"
+    },
+    {
+      "id": "T06",
+      "titulo": "Docs de mapa, testes e diagnóstico sem scripts/",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/mapa-de-pastas-e-arquivos.md", "docs/roteiro_testes_unitarios.md", "docs/diagnostico_e_melhorias.md"],
+      "criterios_aceite": [
+        "docs/mapa-de-pastas-e-arquivos.md: árvore sem scripts/, com app/controllers/metas_cli.py; tests/unit sem 'scripts'",
+        "docs/roteiro_testes_unitarios.md: pythonpath = . ; árvore e descrição dos testes apontam para tests/unit/controllers/test_metas_cli_calcular.py e test_metas_cli_importar.py e para o teste de formatar_data_padrao",
+        "docs/diagnostico_e_melhorias.md: menções a scripts passam a dizer que scripts/ foi removida (F16) e para onde cada uso foi",
+        "grep -n 'scripts/' nos 3 arquivos só acha menções explicitamente históricas (removida)"
+      ],
+      "depende_de": ["T01", "T02", "T03", "T04"],
+      "risco": "baixo"
+    },
+    {
+      "id": "T07",
+      "titulo": "Specs vigentes com a nova localização dos utilitários",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["specs/features/mvc-sdd-ampliado.md", "specs/features/relatos-periodicos.md", "specs/domain/ETE_002_calculo_metas.md"],
+      "criterios_aceite": [
+        "specs/domain/ETE_002_calculo_metas.md: a referência do cálculo atual passa a ser app/services/calculo_logistico_service.py#calcular_dias_alvo e o comando app.controllers.metas_cli calcular; a origem em scripts/ fica só como nota histórica",
+        "specs/features/relatos-periodicos.md e mvc-sdd-ampliado.md: trechos históricos podem ficar, mas cada menção a scripts/ que soe vigente ganha nota '(removido na F16; ver app/controllers/metas_cli.py / app.main)'",
+        "Nenhuma regra de negócio muda nas specs; só referências de local"
+      ],
+      "depende_de": ["T01", "T02", "T03", "T04"],
+      "risco": "baixo"
+    },
+    {
+      "id": "T08",
+      "titulo": "Docstrings dos services sem caminho de scripts/ e verificação final",
+      "tipo_tarefa": "refator-mecanico",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["app/services/calculo_logistico_service.py", "app/services/notion_import_service.py", "app/services/google_tasks_service.py"],
+      "criterios_aceite": [
+        "Só as docstrings mudam: calculo_logistico_service e notion_import_service citam app.controllers.metas_cli como ponto de entrada; google_tasks_service deixa de citar scripts/apps_script (pode dizer 'substitui o antigo Apps Script'); nenhuma linha de lógica alterada (git diff só em docstrings)",
+        "O diretório scripts/ não existe na árvore de trabalho",
+        "grep -rn 'scripts/' app tests docs README.md pytest.ini não acha referência vigente (só menções históricas em docs/diagnostico_e_melhorias.md e em docs/superpowers/specs)",
+        "venv/bin/python -m pytest -q passa (suíte inteira)"
+      ],
+      "depende_de": ["T05", "T06", "T07"],
+      "risco": "baixo"
+    }
+  ]
+}

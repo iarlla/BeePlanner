@@ -1,8 +1,9 @@
 # Módulo Conceitos
 
-40 nós (planejado 21, implementado 19)
+41 nós (planejado 22, implementado 19)
 
 - `contrato:api-google` (contrato, planejado) — APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via OAuth de app instalado.
+- `contrato:cli-metas` (contrato, planejado) — python -m app.controllers.metas_cli calcular --metas <csv notion> --calendario <csv> [--ano 2026] --saida <csv>; python -m app.controllers.metas_cli importar --csv <arquivo>. Roda a partir da raiz, sem flet; erro → mensagem em stderr e saída != 0.
 - `contrato:cli-relatos` (contrato, planejado) — python -m app.controllers.relatos_cli --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m app.controllers.relatos_cli sync. Roda a partir da raiz. --simular gera HTML sem enviar; erro → saída != 0.
 - `contrato:csv-dim-calendario` (contrato, implementado) — CSV dim_calendario.csv gerado por generate_calendar: data, ano, mês, dia da semana ISO (segunda=1 ... domingo=7), fim de semana, bissexto.
 - `contrato:csv-metas-12-areas` (contrato, implementado) — CSV metas_12_areas.csv consumido pelo seed: area, titulo, frequencia_id, total_dias_100, alvo_75_percent.

@@ -1,6 +1,6 @@
 # Módulo app/models
 
-40 nós (implementado 40)
+41 nós (planejado 1, implementado 40)
 
 - `app/models/__init__.py` (modulo, implementado) — Marca o pacote de models do app; não contém lógica.
 - `app/models/banco.py` (modulo, implementado) — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar.
@@ -12,9 +12,10 @@
 - `app/models/consulta.py#Item` (funcao, implementado) — Representa um item de tarefa ou evento do período (tipo, título, data, início, fim, status e origem) sem depender do banco. · `class Item`
 - `app/models/consulta.py#buscar_ata` (funcao, implementado) — Retorna o texto da ata do dia guardada em diario_bordo, ou None se não houver; só faz leitura. · `def buscar_ata(conn, dia: date) -> str | None`
 - `app/models/consulta.py#buscar_itens` (funcao, implementado) — Retorna os itens de fact_itens_agenda entre duas datas (inclusive), ordenados por data, início e título, para montar o relato do período. · `def buscar_itens(conn, inicio: date, fim: date) -> list[Item]`
-- `app/models/datas.py` (modulo, implementado) — Reúne funções de data ISO 8601 compartilhadas pelo Python do BeePlanner, como semana, rótulo e dia do ano.
+- `app/models/datas.py` (modulo, implementado) — Reúne funções de data ISO 8601 compartilhadas pelo Python do BeePlanner (semana, rótulo, dia do ano) e a data padrão por extenso em pt-BR.
 - `app/models/datas.py#dia_do_ano` (funcao, implementado) — Calcula o número do dia no ano civil (1 a 366), usado para registrar a ata. · `def dia_do_ano(d: date) -> int`
 - `app/models/datas.py#dia_semana_iso` (funcao, implementado) — Devolve o dia da semana ISO, com segunda = 1 e domingo = 7, usado para calcular o início da semana. · `def dia_semana_iso(d: date) -> int`
+- `app/models/datas.py#formatar_data_padrao` (funcao, planejado) — Função pura que formata um momento como 'Dia 001, Semana 01, quinta-feira, 01 de janeiro de 2026, 08:30:00', com nomes pt-BR em tabela própria (sem setlocale, sem print); substitui scripts/python/gerar_data_padrao.py. · `def formatar_data_padrao(momento: datetime) -> str`
 - `app/models/datas.py#rotulo_semana` (funcao, implementado) — Gera o rótulo da semana ISO no formato AAAA-Www, usado para identificar relatos semanais. · `def rotulo_semana(d: date) -> str`
 - `app/models/datas.py#semana_iso` (funcao, implementado) — Devolve o par (ano ISO, semana ISO) de uma data, base para o rótulo e a gravação da ata. · `def semana_iso(d: date) -> tuple[int, int]`
 - `app/models/datas.py#semanas_no_ano` (funcao, implementado) — Informa quantas semanas ISO tem o ano (52 ou 53), tomando 28 de dezembro como referência. · `def semanas_no_ano(ano: int) -> int`

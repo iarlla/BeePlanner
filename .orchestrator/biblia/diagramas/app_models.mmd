@@ -6,6 +6,8 @@ flowchart LR
   n_app_controllers_dashboard_controller_py_DashboardController["app/controllers/dashboard_controller.py#35;DashboardController"]
   n_app_controllers_meta_controller_py["app/controllers/meta_controller.py"]
   n_app_controllers_meta_controller_py_MetaController["app/controllers/meta_controller.py#35;MetaController"]
+  n_app_controllers_metas_cli_py["app/controllers/metas_cli.py"]
+  n_app_controllers_metas_cli_py_importar_csv["app/controllers/metas_cli.py#35;importar_csv"]
   n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
   n_app_main_py["app/main.py"]
@@ -22,6 +24,7 @@ flowchart LR
   n_app_models_datas_py["app/models/datas.py"]
   n_app_models_datas_py_dia_do_ano["app/models/datas.py#35;dia_do_ano"]
   n_app_models_datas_py_dia_semana_iso["app/models/datas.py#35;dia_semana_iso"]
+  n_app_models_datas_py_formatar_data_padrao["app/models/datas.py#35;formatar_data_padrao"]
   n_app_models_datas_py_rotulo_semana["app/models/datas.py#35;rotulo_semana"]
   n_app_models_datas_py_semana_iso["app/models/datas.py#35;semana_iso"]
   n_app_models_datas_py_semanas_no_ano["app/models/datas.py#35;semanas_no_ano"]
@@ -67,8 +70,10 @@ flowchart LR
   n_regra_de_para_eixos["regra:de-para-eixos"]
   n_regra_dia_semana_iso["regra:dia-semana-iso"]
   n_regra_dml_em_transacao["regra:dml-em-transacao"]
+  n_regra_semana_iso["regra:semana-iso"]
   n_regra_um_checkin_por_meta_dia["regra:um-checkin-por-meta-dia"]
   n_scripts_python_gerar_data_padrao_py["scripts/python/gerar_data_padrao.py"]
+  n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual["scripts/python/gerar_data_padrao.py#35;formatar_data_hora_atual"]
   n_tests_contract_test_contrato_meta_entity_py["tests/contract/test_contrato_meta_entity.py"]
   n_tests_unit_controllers_test_calendario_controller_py["tests/unit/controllers/test_calendario_controller.py"]
   n_tests_unit_controllers_test_dashboard_controller_py["tests/unit/controllers/test_dashboard_controller.py"]
@@ -255,3 +260,10 @@ flowchart LR
   n_tests_unit_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
   n_tests_unit_views_test_metas_view_py -->|importa| n_app_models_meta_py
   n_tests_unit_views_test_metas_view_py -.->|chama| n_app_models_meta_py_Meta
+  n_app_models_datas_py_formatar_data_padrao -->|pertence| n_app_models_datas_py
+  n_app_models_datas_py_formatar_data_padrao -->|chama| n_app_models_datas_py_semana_iso
+  n_app_models_datas_py_formatar_data_padrao -->|chama| n_app_models_datas_py_dia_do_ano
+  n_app_models_datas_py_formatar_data_padrao -->|implementa| n_regra_semana_iso
+  n_app_models_datas_py_formatar_data_padrao -->|depende| n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual
+  n_app_controllers_metas_cli_py -->|importa| n_app_models_banco_py
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_models_banco_py_conectar

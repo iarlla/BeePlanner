@@ -1,5 +1,8 @@
 flowchart LR
   n_app_config_configuracao_py["app/config/configuracao.py"]
+  n_app_controllers_metas_cli_py["app/controllers/metas_cli.py"]
+  n_app_controllers_metas_cli_py_calcular_metas["app/controllers/metas_cli.py#35;calcular_metas"]
+  n_app_controllers_metas_cli_py_importar_csv["app/controllers/metas_cli.py#35;importar_csv"]
   n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
   n_app_controllers_sync_controller_py["app/controllers/sync_controller.py"]
@@ -142,3 +145,8 @@ flowchart LR
   n_tests_unit_services_test_notion_import_service_py -->|importa| n_app_services_notion_import_service_py
   n_tests_unit_services_test_notion_import_service_py -.->|chama| n_app_services_notion_import_service_py_importar_metas
   n_tests_unit_services_test_notion_import_service_py -.->|chama| n_app_services_notion_import_service_py_ler_csv_metas
+  n_app_controllers_metas_cli_py -->|importa| n_app_services_calculo_logistico_service_py
+  n_app_controllers_metas_cli_py -->|importa| n_app_services_notion_import_service_py
+  n_app_controllers_metas_cli_py_calcular_metas -->|chama| n_app_services_calculo_logistico_service_py_calcular_dias_alvo
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_services_notion_import_service_py_ler_csv_metas
+  n_app_controllers_metas_cli_py_importar_csv -->|chama| n_app_services_notion_import_service_py_importar_metas

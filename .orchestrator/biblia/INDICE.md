@@ -1,15 +1,15 @@
 # Índice da bíblia
 
-Nós: 296 (planejado: 21, implementado: 275, validado: 0) · módulos: 23
+Nós: 302 (planejado: 27, implementado: 275, validado: 0) · módulos: 23
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
-## Conceitos — 40 nós (planejado 21, implementado 19) · modulos/Conceitos.md
+## Conceitos — 41 nós (planejado 22, implementado 19) · modulos/Conceitos.md
 - `contrato:api-google` — APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via … (planejado)
+- `contrato:cli-metas` — python -m app.controllers.metas_cli calcular --metas <csv notion> --calendario <csv> [--ano 2026] --saida <csv>; python -m app.controllers.metas_cli importar --csv <arquivo>. Roda … (planejado)
 - `contrato:cli-relatos` — python -m app.controllers.relatos_cli --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m app.controllers.relatos_cli sync. Roda a partir da raiz. … (planejado)
 - `contrato:email-relato-periodico` — E-mail HTML de relato diário/semanal/mensal/anual: cabeçalho com período e rótulo ISO, resumo de contagem por status, itens agrupados por dia … (planejado)
 - `contrato:env-relatos` — Chaves do .env: DB_*, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_DESTINATARIO (lista por vírgula), TZ_RELATO (padrão America/Sao_Paulo), GOOGLE_CALENDARIOS (agendas extras), caminho do token OAuth … (planejado)
-- `contrato:schema-google-tasks` — specs/schemas/google_tasks.schema.json (JSON Schema 2020-12): subconjunto do recurso Task do Google Tasks lido pelo sync (id, title, status, due, completed, updated, … (planejado)
-- +35 nós
+- +36 nós
 ## app — 4 nós (implementado 4) · modulos/app.md
 - `app/__init__.py` — Marca o pacote raiz do app dos relatos; não contém lógica. (implementado)
 - `app/main.py` — Entrypoint Flet do BeePlanner (python -m app.main): navegação entre dashboard, metas e relato. (implementado)
@@ -20,20 +20,20 @@ Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módu
 - `app/config/configuracao.py` — Lê o .env dos relatos (banco, SMTP, destinatários, fuso, agendas Google e caminho do token OAuth) e monta a configuração … (implementado)
 - `app/config/configuracao.py#Config` — Guarda as configurações imutáveis do app: credenciais do banco e do e-mail, destinatários, fuso do relato, agendas do Google e … (implementado)
 - `app/config/configuracao.py#carregar_config` — Monta a Config a partir de um mapa informado ou, se nenhum for dado, do .env da raiz somado às … (implementado)
-## app/controllers — 11 nós (implementado 11) · modulos/app_controllers.md
+## app/controllers — 15 nós (planejado 4, implementado 11) · modulos/app_controllers.md
+- `app/controllers/metas_cli.py` — Linha de comando das metas (python -m app.controllers.metas_cli): calcula os dias-alvo a partir dos CSVs e importa o CSV de … (planejado)
+- `app/controllers/metas_cli.py#calcular_metas` — Lê os CSVs de metas e de calendário, delega a calcular_dias_alvo e grava o resultado em caminho_saida (sem nome fixo); … (planejado)
+- `app/controllers/metas_cli.py#importar_csv` — Lê o CSV com ler_csv_metas e grava com importar_metas (transação com rollback e relança); sem conn, abre via carregar_config + … (planejado)
+- `app/controllers/metas_cli.py#main` — Interpreta contrato:cli-metas (subcomandos calcular e importar com argparse), chama calcular_metas ou importar_csv e devolve 0, ou != 0 com mensagem … (planejado)
 - `app/controllers/__init__.py` — Marca o pacote de controllers; ainda sem lógica. (implementado)
-- `app/controllers/calendario_controller.py` — Controller do calendário: dias do mês com itens da agenda e check-ins. (implementado)
-- `app/controllers/calendario_controller.py#CalendarioController` — mes(ano, mes) devolve os dias do mês (dim_calendario) com itens de fact_itens_agenda e check-ins de cada dia. (implementado)
-- `app/controllers/dashboard_controller.py` — Controller do dashboard: progresso anual por eixo para a roda da vida. (implementado)
-- `app/controllers/dashboard_controller.py#DashboardController` — resumo(ano) devolve 3 a 12 eixos com percentual = check-ins / alvo_75_percent (limitado a 100) e totais do ano. (implementado)
-- +6 nós
-## app/models — 40 nós (implementado 40) · modulos/app_models.md
+- +10 nós
+## app/models — 41 nós (planejado 1, implementado 40) · modulos/app_models.md
+- `app/models/datas.py#formatar_data_padrao` — Função pura que formata um momento como 'Dia 001, Semana 01, quinta-feira, 01 de janeiro de 2026, 08:30:00', com nomes … (planejado)
 - `app/models/__init__.py` — Marca o pacote de models do app; não contém lógica. (implementado)
 - `app/models/banco.py` — Concentra a conexão PostgreSQL usada pelos relatos, com psycopg2 importado só na hora de conectar. (implementado)
 - `app/models/banco.py#conectar` — Abre a conexão com o PostgreSQL usando as credenciais DB_* da Config, para ser reaproveitada nas leituras e gravações. (implementado)
 - `app/models/calendario.py` — Model do dia de calendário e leitura de dim_calendario. (implementado)
-- `app/models/calendario.py#DiaCalendario` — Dataclass de um dia de dim_calendario (data, ano, mes, dia, dia_semana ISO 1..7, fim de semana, bissexto). (implementado)
-- +35 nós
+- +36 nós
 ## app/services — 17 nós (implementado 17) · modulos/app_services.md
 - `app/services/__init__.py` — Marca o pacote de serviços do app; não contém lógica. (implementado)
 - `app/services/calculo_logistico_service.py` — Cálculo dos dias-alvo das metas migrado de scripts/python/calc_metas_2026.py, como função pura sobre DataFrames. (implementado)
