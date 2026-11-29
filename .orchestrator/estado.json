@@ -156,7 +156,7 @@
       "biblia_vazia": false
     },
     "F16": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F16",
       "base": "main",
       "base_sha": "59cf38c79c7daf6d2c7cf8996ddbc8d7a345190b",
