@@ -11,7 +11,8 @@ BeePlanner/
 │   │                           #   banco, consulta, gravacao, datas, periodo, de_para,
 │   │                           #   subcategoria, frequencia, calendario, execucao, meta
 │   ├── controllers/            # Orquestração entre views e models
-│   │                           #   calendario, dashboard, meta, relatos_cli (CLI de relatos), sync
+│   │                           #   calendario, dashboard, meta, metas_cli (CLI de metas: calcular, importar),
+│   │                           #   relatos_cli (CLI de relatos), sync
 │   ├── views/                  # Camada de apresentação
 │   │   ├── components/         # Componentes Flet (cartao_meta.py, roda_da_vida.py)
 │   │   ├── dashboard/          # Tela do dashboard (dashboard_view.py)
@@ -29,12 +30,8 @@ BeePlanner/
 │   ├── domain/                 # Especificações de domínio (ETE_001 a ETE_004)
 │   ├── features/               # Uma spec por funcionalidade
 │   └── schemas/               # Schemas JSON (Google Tasks, Meta, Notion)
-├── scripts/                    # Utilitários avulsos
-│   ├── apps_script/            # Google Apps Script (google_tasks_sync.gs)
-│   ├── daily_ops/              # Operações diárias (seed_from_csv.py)
-│   └── python/                 # Scripts Python (agenda_email, calc_metas_2026, generate_calendar, ...)
 ├── tests/                      # Suíte pytest
-│   ├── unit/                   # Espelha app/: config, controllers, database, models, scripts, services, views
+│   ├── unit/                   # Espelha app/: config, controllers, database, models, services, views
 │   └── contract/               # Testes de contrato com os schemas em specs/schemas/
 ├── docs/                       # Guias de setup, execução e documentação
 │   ├── 01_setup_ambiente.md
@@ -51,3 +48,5 @@ BeePlanner/
 ```
 
 Imports a partir da raiz: `from app.models.consulta import Item`.
+
+A pasta `scripts/` foi removida na F16. Os utilitários que ela continha passaram a viver em `app/`: o cálculo de dias-alvo e a importação do CSV de metas em `app/controllers/metas_cli.py` (subcomandos `calcular` e `importar`), e a data padrão em `app/models/datas.py` (`formatar_data_padrao`).

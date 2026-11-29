@@ -31,13 +31,14 @@ Resumo por fase, com base nos títulos dos commits `chore(orq)` e no estado atua
 | F10 | UI em Flet substituindo o Tkinter; controllers de meta, calendário, sync e dashboard; De-Para de eixos em transação; entrypoint `app/main.py`. |
 | F11 | `resumo()` trata `alvo_75_percent` nulo como 0. |
 | F12 | Views na ordem de dependência no README e no setup; renomeação de `regra_sql_especial` para `regra_especial` em bancos antigos. |
+| F16 | Pasta `scripts/` removida. `calc_metas_2026.py` virou `metas_cli calcular`; `seed_from_csv.py` virou `metas_cli importar` (em `app/controllers/metas_cli.py`); `gerar_data_padrao.py` virou `formatar_data_padrao` (em `app/models/datas.py`); os scripts restantes (`agenda_email.py`, `generate_calendar.py`, `Gerador_de_Calendário.py`, `google_tasks_sync.gs`) foram apagados, com a função coberta por `relatos_cli`, pelo model de calendário e pelo serviço de Google Tasks. |
 
 ### Problemas do diagnóstico original que não existem mais
 
 - **Arquivos soltos na raiz** (`create.sql`, `insert.sql`, `view.sql`, `agenda_email.py`, `syncTasksToDatabase.ty`): a raiz do workspace hoje contém apenas o diretório `BeePlanner/`.
 - **Modelo estático e dinâmico concorrentes**: o DDL atual é único, em `database/ddl/` (`00_base.sql` a `09_dim_eixos.sql`), com `dim_eixos` e `configuracao_roda`. As views em `database/views/` (`vw_dashboard_final.sql`, `vw_expectativa_metas.sql`, `vw_radar_roda_da_vida.sql`) são carregadas na ordem de dependência.
 - **Credenciais fictícias em `agenda_email.py`**: o envio de e-mail e a conexão foram movidos para a configuração centralizada, lida do `.env`.
-- **`seed_from_csv.py` com SQLite**: substituído pela importação em `notion_import_service.py`, que grava no PostgreSQL.
+- **`seed_from_csv.py` com SQLite**: substituído pela importação em `notion_import_service.py`, que grava no PostgreSQL. Na F16, o CSV de metas passou a ser importado pelo subcomando `importar` de `app/controllers/metas_cli.py`.
 - **Três scripts de calendário concorrentes**: a dimensão de calendário passou a usar ISO (F01 e F02), e o cálculo foi consolidado em `calculo_logistico_service.py` (F09).
 - **Filtro `completedMin` errado no `.gs`**: o script antigo foi removido e a versão atual do sync trata a janela de 24 horas.
 
