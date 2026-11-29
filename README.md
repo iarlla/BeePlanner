@@ -128,6 +128,44 @@ python scripts/python/agenda_email.py
 
 *Isso abrirá uma interface gráfica para digitar o resumo do dia e enviar para o email cadastrado.*
 
+### 4. Agendamento dos relatos (CLI)
+
+Os relatos e a sincronização do Google rodam pelo módulo `app.controllers.relatos_cli`, sem abrir janela. Todos os comandos devem ser executados a partir da **raiz do repositório**.
+
+**1a autorização OAuth (uma vez):** coloque o `client_secret.json` do app instalado em `~/.config/beeplanner/` (ou aponte `GOOGLE_CLIENT_SECRETS` para ele) e rode:
+
+```bash
+python -m app.controllers.relatos_cli sync
+```
+
+Na primeira execução o navegador abre para autorizar o acesso ao Google Tasks e ao Google Calendar. O token é salvo em `GOOGLE_TOKEN_PATH` (padrão `~/.config/beeplanner/google_token.json`) e renovado automaticamente nas próximas execuções. Faça essa autorização em uma máquina com navegador, antes de agendar.
+
+**Relatos:** `--periodo` aceita `diario`, `semanal`, `mensal` ou `anual`. Use `--simular` para imprimir o HTML sem enviar.
+
+```bash
+python -m app.controllers.relatos_cli --periodo diario
+```
+
+**Linux (cron):** edite com `crontab -e`. Os exemplos usam o venv `venv/` na raiz:
+
+```cron
+# Diário: todas as noites às 23:30
+30 23 * * * cd /caminho/para/BeePlanner && venv/bin/python -m app.controllers.relatos_cli --periodo diario
+# Semanal: domingo às 22:00
+0 22 * * 0 cd /caminho/para/BeePlanner && venv/bin/python -m app.controllers.relatos_cli --periodo semanal
+# Mensal: dia 1º às 08:00
+0 8 1 * * cd /caminho/para/BeePlanner && venv/bin/python -m app.controllers.relatos_cli --periodo mensal
+# Anual: 1º de janeiro às 08:00
+0 8 1 1 * cd /caminho/para/BeePlanner && venv/bin/python -m app.controllers.relatos_cli --periodo anual
+```
+
+**Windows (Agendador de Tarefas):** crie uma tarefa para cada período com:
+
+* **Programa/script:** `C:\caminho\para\BeePlanner\venv\Scripts\python.exe`
+* **Argumentos:** `-m app.controllers.relatos_cli --periodo diario` (troque `diario` por `semanal`, `mensal` ou `anual`)
+* **Iniciar em:** `C:\caminho\para\BeePlanner` (a raiz do repositório)
+* **Disparadores:** diário às 23:30; semanal, domingo às 22:00; mensal, dia 1º às 08:00; anual, 1º/jan às 08:00.
+
 ### 3. Utilitário de Data (`gerar_data_padrao.py`)
 
 Módulo auxiliar que formata datas no padrão brasileiro com metadados de engenharia (Dia do Ano, Semana ISO).

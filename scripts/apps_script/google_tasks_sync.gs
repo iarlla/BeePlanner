@@ -1,4 +1,9 @@
 /**
+ * OBSOLETO: substituído por app/services/sync_google.py (sincronização Python).
+ * Não use mais este script; ele é mantido apenas como referência.
+ */
+
+/**
  * Sincroniza tarefas concluídas com a base de dados.
  * Ative o serviço 'Tasks API' antes de rodar.
  */
