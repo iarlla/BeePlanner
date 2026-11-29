@@ -1,17 +1,11 @@
-"""Testes de caracterização de calc_metas_2026.calculate_targets.
+"""Testes de caracterização de metas_cli.calcular_metas (migrado de calc_metas_2026).
 
-Fixam o comportamento atual (inclusive peculiaridades) antes da migração.
+Fixam o comportamento caracterizado (inclusive peculiaridades).
 """
-import importlib.util
-from pathlib import Path
-
 import pandas as pd
 import pytest
 
-_CAMINHO = Path(__file__).resolve().parents[3] / "scripts" / "python" / "calc_metas_2026.py"
-_spec = importlib.util.spec_from_file_location("calc_metas_2026", _CAMINHO)
-_calc = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_calc)
+from app.controllers.metas_cli import calcular_metas, main
 
 
 def _escrever_calendario(tmp_path, linhas):
@@ -27,14 +21,20 @@ def _calendario_padrao():
     return linhas
 
 
-def _rodar(tmp_path, monkeypatch, metas, calendario=None):
-    monkeypatch.chdir(tmp_path)
+def _escrever_metas(tmp_path, metas):
     notion = tmp_path / "notion_metas.csv"
     pd.DataFrame(metas, columns=["Meta", "Frequência", "Week/day/month"]).to_csv(notion, index=False)
+    return notion
+
+
+def _rodar(tmp_path, monkeypatch, metas, calendario=None):
+    notion = _escrever_metas(tmp_path, metas)
     cal = _escrever_calendario(tmp_path, calendario or _calendario_padrao())
-    retorno = _calc.calculate_targets(str(notion), str(cal))
-    assert retorno is None
-    saida = pd.read_csv(tmp_path / "metas_processadas_2026.csv")
+    destino = tmp_path / "saida" / "metas_processadas.csv"
+    destino.parent.mkdir()
+    retorno = calcular_metas(str(notion), cal, 2026, destino)
+    assert retorno == len(metas)
+    saida = pd.read_csv(destino)
     return saida.set_index("Meta")
 
 
@@ -142,3 +142,40 @@ def test_apenas_ano_2026_e_considerado(tmp_path, monkeypatch):
     calendario = [("2025-12-31", 2025, 3), ("2026-01-01", 2026, 4)]
     saida = _rodar(tmp_path, monkeypatch, [("d", "Diária", "")], calendario)
     assert saida.loc["d", "total_dias_100"] == 1
+
+
+def test_main_calcular_grava_saida_e_devolve_zero(tmp_path):
+    notion = _escrever_metas(tmp_path, [("d", "Diária", "")])
+    cal = _escrever_calendario(tmp_path, _calendario_padrao())
+    destino = tmp_path / "out.csv"
+    codigo = main([
+        "calcular", "--metas", str(notion), "--calendario", str(cal),
+        "--saida", str(destino),
+    ])
+    assert codigo == 0
+    saida = pd.read_csv(destino).set_index("Meta")
+    assert saida.loc["d", "total_dias_100"] == 14
+
+
+def test_main_calcular_respeita_ano(tmp_path):
+    notion = _escrever_metas(tmp_path, [("d", "Diária", "")])
+    cal = _escrever_calendario(tmp_path, _calendario_padrao())
+    destino = tmp_path / "out.csv"
+    codigo = main([
+        "calcular", "--metas", str(notion), "--calendario", str(cal),
+        "--ano", "2025", "--saida", str(destino),
+    ])
+    assert codigo == 0
+    assert pd.read_csv(destino).loc[0, "total_dias_100"] == 3
+
+
+def test_main_calcular_arquivo_inexistente_devolve_erro(tmp_path, capsys):
+    cal = _escrever_calendario(tmp_path, _calendario_padrao())
+    destino = tmp_path / "out.csv"
+    codigo = main([
+        "calcular", "--metas", str(tmp_path / "nao_existe.csv"),
+        "--calendario", str(cal), "--saida", str(destino),
+    ])
+    assert codigo != 0
+    assert capsys.readouterr().err.strip()
+    assert not destino.exists()
