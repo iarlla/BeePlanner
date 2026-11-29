@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from relatos.configuracao import Config, carregar_config
+from app.config.configuracao import Config, carregar_config
 
 
 def _test_destinatarios_separados_por_virgula():
@@ -47,8 +47,8 @@ def _test_config_imutavel():
 
 def _test_banco_importa_sem_psycopg2(monkeypatch):
     monkeypatch.setitem(sys.modules, "psycopg2", None)
-    sys.modules.pop("relatos.banco", None)
-    banco = importlib.import_module("relatos.banco")
+    sys.modules.pop("app.models.banco", None)
+    banco = importlib.import_module("app.models.banco")
     assert callable(banco.conectar)
 
 
@@ -62,7 +62,7 @@ def _test_conectar_usa_credenciais(monkeypatch):
             return "conn"
 
     monkeypatch.setitem(sys.modules, "psycopg2", _Fake)
-    from relatos.banco import conectar
+    from app.models.banco import conectar
 
     cfg = carregar_config({"DB_HOST": "h", "DB_PORT": "1", "DB_NAME": "n", "DB_USER": "u", "DB_PASSWORD": "p"})
     assert conectar(cfg) == "conn"

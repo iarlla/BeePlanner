@@ -2,8 +2,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from relatos import sync_google
-from relatos.sync_google import mapear_evento, mapear_tarefa, normalizar_titulo
+from app.services import sync_google
+from app.services.sync_google import mapear_evento, mapear_tarefa, normalizar_titulo
 
 TZ = ZoneInfo("America/Sao_Paulo")
 

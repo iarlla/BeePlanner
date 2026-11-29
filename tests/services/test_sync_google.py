@@ -6,9 +6,9 @@ from zoneinfo import ZoneInfo as _ZoneInfo
 
 import pytest as _pytest
 
-from relatos import gravacao as _gravacao
-from relatos import sync_google as _sync
-from relatos.configuracao import Config as _Config
+from app.models import gravacao as _gravacao
+from app.services import sync_google as _sync
+from app.config.configuracao import Config as _Config
 
 _TZ = _ZoneInfo("America/Sao_Paulo")
 _AGORA = _datetime(2026, 5, 10, 12, 0, tzinfo=_TZ)
@@ -210,8 +210,8 @@ def _test_varias_agendas(_grav):
 
 def _test_sync_nao_importa_google():
     fonte = open(_sync.__file__, encoding="utf-8").read()
-    assert "import relatos.google_api" not in fonte
-    assert "from relatos.google_api" not in fonte
-    assert "from relatos import google_api" not in fonte
+    assert "import app.services.google_api" not in fonte
+    assert "from app.services.google_api" not in fonte
+    assert "from app.services import google_api" not in fonte
     assert "googleapiclient" not in fonte
     assert "DELETE" not in fonte

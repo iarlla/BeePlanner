@@ -41,26 +41,27 @@ graph TD
 
 ```text
 /
-├── database/                   # Modelagem SQL (Star Schema)
-│   ├── ddl/                    # Criação de tabelas (dim_metas, fact_execucoes, etc.)
-│   ├── views/                  # Views de cálculo (vw_dashboard_final)
-│   └── seeds/                  # Carga inicial (Frequências e Categorias)
+├── specs/                      # SDD: specs e regras de negócio (fonte da verdade)
+│   ├── contextoIA.md
+│   └── features/
+│
+├── app/                        # Aplicação Python/Flet (MVC)
+│   ├── config/                 # Leitura do .env
+│   ├── models/                 # Acesso a dados e domínio (banco, consulta, gravacao, datas, periodo)
+│   ├── views/                  # components/ (Flet) e email/ (modelo HTML dos relatos)
+│   ├── controllers/            # Orquestração view <-> model
+│   └── services/               # SMTP e integrações Google
+│
+├── database/                   # Modelagem SQL (Star Schema): ddl/, views/, seeds/
+├── prototypes/                 # Protótipos de UI (HTML/CSS/JS)
 │
 ├── scripts/
-│   ├── etl_calendario/         # Geração da dimensão de tempo
-│   │   ├── generate_calendar.py
-│   │   └── calc_metas_2026.py
-│   │
-│   ├── google_automation/      # Integração com Google Workspace
-│   │   └── tasks_sync.gs       # Apps Script (Tasks -> DB)
-│   │
-│   └── daily_ops/              # Ferramentas de uso diário (Novas Funcionalidades)
-│       ├── agenda_email.py     # GUI para envio de Ata Diária
-│       └── gerar_data_padrao.py # Lib de formatação de data/hora local
+│   ├── python/                 # Utilitários (calendário, metas, agenda_email.py)
+│   ├── apps_script/            # google_tasks_sync.gs (Tasks -> DB)
+│   └── daily_ops/              # seed_from_csv.py
 │
+├── tests/                      # Espelha app/ (config, models, views, services, scripts)
 └── docs/                       # Documentação e Blueprints
-    └── dashboard_blueprint.md
-
 ```
 
 ---
@@ -106,7 +107,7 @@ Execute os scripts na ordem:
 
 ### 2. Configuração do App de Diário (Daily Ops)
 
-As ferramentas de envio de email localizadas em `scripts/daily_ops/`:
+As ferramentas de envio de email localizadas em `scripts/python/`:
 
 1. Edite o arquivo `agenda_email.py` com suas credenciais de App (ou configure variáveis de ambiente):
 ```python
@@ -120,7 +121,7 @@ EMAIL_SENHA = "sua_senha_de_app" # NÃO use sua senha real, gere uma App Passwor
 O script utiliza bibliotecas nativas (`tkinter`, `smtplib`, `datetime`, `locale`).
 3. Execução:
 ```bash
-python scripts/daily_ops/agenda_email.py
+python scripts/python/agenda_email.py
 
 ```
 

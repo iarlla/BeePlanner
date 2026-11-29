@@ -2,9 +2,9 @@ from datetime import date
 
 import pytest
 
-from relatos import envio
-from relatos.configuracao import carregar_config
-from relatos.envio import enviar_com_ata, enviar_email, enviar_relato, salvar_ata
+from app.services import envio
+from app.config.configuracao import carregar_config
+from app.services.envio import enviar_com_ata, enviar_email, enviar_relato, salvar_ata
 
 
 def _config():

@@ -1,6 +1,6 @@
 """Conexão PostgreSQL única dos relatos (psycopg2 importado só ao conectar)."""
 
-from relatos.configuracao import Config
+from app.config.configuracao import Config
 
 
 def conectar(config: Config):

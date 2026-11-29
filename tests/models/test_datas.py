@@ -1,7 +1,7 @@
 from datetime import date
 from pathlib import Path
 
-from relatos import datas
+from app.models import datas
 
 
 def _test_semana_iso_virada_de_ano():

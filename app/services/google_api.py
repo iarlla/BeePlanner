@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from relatos.configuracao import Config
+from app.config.configuracao import Config
 
 _ESCOPOS = [
     "https://www.googleapis.com/auth/tasks.readonly",

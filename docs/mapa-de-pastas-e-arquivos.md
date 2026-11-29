@@ -1,31 +1,25 @@
-# Estrutura de Pastas e Arquivos - BeePlanner
+# Estrutura de Pastas e Arquivos - BeePlanner (MVC + SDD)
 
----
+```
+BeePlanner/
+├── specs/                      # SDD: fonte da verdade (specs antes do código)
+│   ├── contextoIA.md           # Contexto, stack, regras de negócio (RN)
+│   └── features/               # Uma spec por funcionalidade
+├── app/                        # Aplicação Python/Flet (MVC)
+│   ├── config/                 # Leitura do .env (configuracao.py)
+│   ├── models/                 # Acesso a dados e regras de domínio
+│   │                           #   banco, consulta, gravacao, datas, periodo
+│   ├── views/                  # Camada de apresentação
+│   │   ├── components/         # Componentes Flet (roda_da_vida.py)
+│   │   └── email/              # Modelo HTML dos relatos (relato.py)
+│   ├── controllers/            # Orquestração entre views e models
+│   └── services/               # Integrações: SMTP (envio), Google (google_api, sync_google)
+├── database/                   # PostgreSQL: ddl/, views/, seeds/
+├── prototypes/                 # Protótipos de UI (HTML/CSS/JS) — referência visual
+├── scripts/                    # Utilitários avulsos (apps_script, daily_ops, python)
+├── data/                       # raw/ e processed/
+├── tests/                      # Espelha app/: config, models, views, services, scripts
+└── docs/                       # Guias de setup e documentação
+```
 
-BeePlanner
-├── database/
-│   ├── ddl/
-│   │   ├── 01_dim_subcategorias.sql    # Áreas da vida e subcategorias
-│   │   ├── 02_dim_calendario.sql       # Calendário 2026-2030 (Bissextos)
-│   │   ├── 03_dim_frequencias.sql      # Templates de agendamento e filtros
-│   │   ├── 04_dim_metas.sql            # Definição das metas (vinculada ao Notion)
-│   │   └── 05_fact_execucoes.sql       # Logs de conclusão (Google Tasks)
-│   ├── views/
-│   │   ├── vw_expectativa_metas.sql    # Cálculo de dias esperados (100% e 75%)
-│   │   └── vw_dashboard_final.sql      # Join Realidade vs. Expectativa
-│   └── seeds/
-│       └── initial_data.sql            # Inserts iniciais de subcategorias e frequências
-├── scripts/
-│   ├── python/
-│   │   ├── calc_metas_2026.py          # Script de cálculo logístico das metas
-│   │   └── generate_calendar.py        # Gerador de dados para dim_calendario
-│   └── apps_script/
-│       └── google_tasks_sync.gs        # Integrador API Google Tasks -> DB
-├── data/
-│   ├── raw/
-│   │   ├── notion_metas_export.csv     # Seu arquivo original do Notion
-│   │   └── google_tasks_dump.json      # Backup temporário de tarefas
-│   └── processed/
-│       └── metas_calculadas_2026.csv   # Output do Python pronto para o SQL
-└── docs/
-    └── dashboard_blueprint.md          # Guia de configuração do Looker Studio
+Imports a partir da raiz: `from app.models.consulta import Item`.

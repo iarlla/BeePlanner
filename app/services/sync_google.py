@@ -1,7 +1,7 @@
 """Sincronização Google Tasks e Calendar para o PostgreSQL.
 
 Substitui scripts/apps_script/google_tasks_sync.gs. As bibliotecas Google
-só são importadas de forma tardia (ver relatos.google_api).
+só são importadas de forma tardia (ver app.services.google_api).
 """
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from datetime import date, datetime, time
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from relatos import gravacao as _gravacao
-from relatos.configuracao import Config
+from app.models import gravacao as _gravacao
+from app.config.configuracao import Config
 
 _FONTE_TASKS = "google_tasks"
 _FONTE_CALENDAR = "google_calendar"

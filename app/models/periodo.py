@@ -4,7 +4,7 @@ e da referência padrão do agendamento."""
 import calendar
 from datetime import date, timedelta
 
-from relatos.datas import dia_semana_iso, rotulo_semana
+from app.models.datas import dia_semana_iso, rotulo_semana
 
 _TIPOS = ("diario", "semanal", "mensal", "anual")
 

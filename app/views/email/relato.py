@@ -5,8 +5,8 @@ from __future__ import annotations
 import html
 from datetime import date
 
-from relatos.consulta import Item
-from relatos.datas import rotulo_semana
+from app.models.consulta import Item
+from app.models.datas import rotulo_semana
 
 _STATUS = ("pendente", "concluida", "cancelada")
 _TIPOS_POR_DIA = ("diario", "semanal")

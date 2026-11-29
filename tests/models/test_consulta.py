@@ -3,7 +3,7 @@ from datetime import date, datetime, timezone
 
 import pytest
 
-from relatos.consulta import Item, buscar_ata, buscar_itens
+from app.models.consulta import Item, buscar_ata, buscar_itens
 
 
 class _CursorFalso:

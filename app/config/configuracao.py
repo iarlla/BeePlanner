@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-_RAIZ = Path(__file__).resolve().parents[3]
+_RAIZ = Path(__file__).resolve().parents[2]
 _TOKEN_PADRAO = Path.home() / ".config" / "beeplanner" / "google_token.json"
 
 

@@ -1,7 +1,11 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import datetime
 import locale
 
-from relatos.datas import semana_iso
+from app.models.datas import semana_iso
 
 def formatar_data_hora_atual():
   """
@@ -23,12 +27,12 @@ def formatar_data_hora_atual():
   # Pega a data e hora atuais
   agora = datetime.datetime.now()
 
-  # Semana ISO 8601 (segunda como primeiro dia), via relatos.datas
+  # Semana ISO 8601 (segunda como primeiro dia), via app.models.datas
   _, semana = semana_iso(agora.date())
 
   # Formata a string de acordo com as diretivas fornecidas
   # %j -> Dia do ano como um número decimal [001,366]
-  # Semana -> Número da semana ISO 8601 (preenchido por relatos.datas)
+  # Semana -> Número da semana ISO 8601 (preenchido por app.models.datas)
   # %A -> Nome completo do dia da semana (localizado)
   # %d -> Dia do mês como um número decimal [01,31]
   # %B -> Nome completo do mês (localizado)

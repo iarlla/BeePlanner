@@ -14,17 +14,20 @@ Crie a seguinte árvore de pastas para organizar o projeto:
 
 ```bash
 beeplanner/
+├── specs/            # SDD: specs (fonte da verdade)
+├── app/              # MVC: config/ models/ views/ controllers/ services/
 ├── database/
 │   ├── ddl/          # Scripts CREATE TABLE
 │   ├── seeds/        # Scripts INSERT (Dados estáticos)
 │   └── views/        # Scripts CREATE VIEW
+├── prototypes/       # Protótipos de UI
 ├── scripts/
 │   ├── python/       # Scripts de cálculo (Calendar/Metas)
 │   └── apps_script/  # Scripts .gs para Google
 ├── data/
 │   ├── raw/          # CSVs originais do Notion
 │   └── processed/    # CSVs gerados pelos scripts Python
-└── tests/            # Testes unitários
+└── tests/            # Testes unitários (espelham app/)
 ```
 
 ## 3. Ambiente Virtual Python (Virtualenv)

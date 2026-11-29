@@ -3,8 +3,8 @@ import types
 
 import pytest
 
-from relatos import google_api
-from relatos.configuracao import carregar_config
+from app.services import google_api
+from app.config.configuracao import carregar_config
 
 
 class _Creds:

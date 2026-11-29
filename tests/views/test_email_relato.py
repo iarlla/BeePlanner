@@ -2,8 +2,8 @@ from datetime import date, datetime
 
 import pytest
 
-from relatos.consulta import Item
-from relatos.modelo import (
+from app.models.consulta import Item
+from app.views.email.relato import (
     agrupar_itens,
     assunto_relato,
     blocos_rotina,

@@ -8,8 +8,8 @@ import smtplib
 from datetime import date
 from email.message import EmailMessage
 
-from relatos.configuracao import Config
-from relatos.datas import dia_do_ano, semana_iso
+from app.config.configuracao import Config
+from app.models.datas import dia_do_ano, semana_iso
 
 _SMTP_HOST = "smtp.gmail.com"
 _SMTP_PORTA = 465

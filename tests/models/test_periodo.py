@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from relatos import datas
-from relatos.periodo import periodo, referencia_padrao
+from app.models import datas
+from app.models.periodo import periodo, referencia_padrao
 
 
 def _test_semanal_virada_de_ano():

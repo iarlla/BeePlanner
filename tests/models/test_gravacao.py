@@ -1,6 +1,6 @@
 from datetime import date, datetime, timezone
 
-from relatos.gravacao import gravar_marcador, ler_marcador, registrar_checkins, upsert_itens
+from app.models.gravacao import gravar_marcador, ler_marcador, registrar_checkins, upsert_itens
 
 
 class _CursorFalso:
