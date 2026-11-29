@@ -148,7 +148,7 @@
       "biblia_vazia": false
     },
     "F15": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F15",
       "base": "main",
       "base_sha": "017e8584b2503d0544234d6f60e6698a7e4c5d66",
