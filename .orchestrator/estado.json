@@ -100,7 +100,7 @@
       "biblia_vazia": false
     },
     "F10": {
-      "status": "concluida",
+      "status": "mesclada",
       "branch": "orq/F10",
       "base": "main",
       "base_sha": "149e53daa61c08afcd81aa24845c543440ac3a9a",
