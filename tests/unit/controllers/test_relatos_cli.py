@@ -61,7 +61,7 @@ def _ambiente(monkeypatch):
                      ("sincronizar", sincronizar), ("buscar_itens", buscar_itens),
                      ("buscar_ata", buscar_ata), ("enviar_relato", enviar_relato)]:
         monkeypatch.setattr(relatos_cli, nome, fn)
-    import app.services.envio as envio
+    import app.services.email_service as envio
     monkeypatch.setattr(envio, "salvar_ata", salvar_ata)
     return reg
 
