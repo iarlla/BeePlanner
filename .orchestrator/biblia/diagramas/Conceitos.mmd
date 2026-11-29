@@ -48,10 +48,6 @@ flowchart LR
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed["scripts/daily_ops/seed_from_csv.py#35;rodar_seed"]
   n_scripts_python_Gerador_de_Calend_rio_py_calculate_goal_target["scripts/python/Gerador_de_Calendário.py#35;calculate_goal_target"]
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension["scripts/python/Gerador_de_Calendário.py#35;generate_calendar_dimension"]
-  n_scripts_python_agenda_email_py_criar_template_mensagem["scripts/python/agenda_email.py#35;criar_template_mensagem"]
-  n_scripts_python_agenda_email_py_obter_data_formatada["scripts/python/agenda_email.py#35;obter_data_formatada"]
-  n_scripts_python_agenda_email_py_processar_envio["scripts/python/agenda_email.py#35;processar_envio"]
-  n_scripts_python_agenda_email_py_salvar_no_banco["scripts/python/agenda_email.py#35;salvar_no_banco"]
   n_scripts_python_calc_metas_2026_py_calculate_targets["scripts/python/calc_metas_2026.py#35;calculate_targets"]
   n_scripts_python_generate_calendar_py_generate_calendar_csv["scripts/python/generate_calendar.py#35;generate_calendar_csv"]
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual["scripts/python/gerar_data_padrao.py#35;formatar_data_hora_atual"]
@@ -64,12 +60,6 @@ flowchart LR
   n_scripts_python_generate_calendar_py_generate_calendar_csv -->|implementa| n_regra_dia_semana_domingo_zero
   n_scripts_python_Gerador_de_Calend_rio_py_generate_calendar_dimension -->|escreve| n_entidade_dim_calendario
   n_contrato_csv_dim_calendario -->|pertence| n_entidade_dim_calendario
-  n_scripts_python_agenda_email_py_salvar_no_banco -->|escreve| n_entidade_diario_bordo
-  n_scripts_python_agenda_email_py_salvar_no_banco -->|implementa| n_regra_uma_ata_por_dia
-  n_scripts_python_agenda_email_py_processar_envio -->|implementa| n_regra_salvar_antes_de_enviar
-  n_scripts_python_agenda_email_py_processar_envio -->|escreve| n_contrato_email_agenda_diaria
-  n_scripts_python_agenda_email_py_criar_template_mensagem -->|implementa| n_contrato_email_agenda_diaria
-  n_scripts_python_agenda_email_py_obter_data_formatada -->|depende| n_regra_semana_do_ano_domingo
   n_scripts_python_gerar_data_padrao_py_formatar_data_hora_atual -->|implementa| n_regra_semana_do_ano_domingo
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|le| n_contrato_csv_metas_12_areas
   n_scripts_daily_ops_seed_from_csv_py_rodar_seed -->|escreve| n_entidade_configuracao_roda

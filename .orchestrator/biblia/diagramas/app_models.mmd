@@ -1,5 +1,6 @@
 flowchart LR
   n_app_config_configuracao_py["app/config/configuracao.py"]
+  n_app_controllers_relatos_cli_py["app/controllers/relatos_cli.py"]
   n_app_controllers_relatos_cli_py_main["app/controllers/relatos_cli.py#35;main"]
   n_app_models___init___py["app/models/__init__.py"]
   n_app_models_banco_py["app/models/banco.py"]
@@ -25,6 +26,7 @@ flowchart LR
   n_app_services_envio_py["app/services/envio.py"]
   n_app_services_sync_google_py["app/services/sync_google.py"]
   n_app_views_email_relato_py["app/views/email/relato.py"]
+  n_app_views_janela_relato_py["app/views/janela_relato.py"]
   n_entidade_itens_agenda["entidade:itens-agenda"]
   n_entidade_sync_google_estado["entidade:sync-google-estado"]
   n_scripts_python_gerar_data_padrao_py["scripts/python/gerar_data_padrao.py"]
@@ -34,6 +36,23 @@ flowchart LR
   n_tests_models_test_periodo_py["tests/models/test_periodo.py"]
   n_tests_services_test_sync_google_py["tests/services/test_sync_google.py"]
   n_tests_views_test_email_relato_py["tests/views/test_email_relato.py"]
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_banco_py_conectar
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_periodo
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_referencia_padrao
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_ata
+  n_app_models_gravacao_py_upsert_itens -->|escreve| n_entidade_itens_agenda
+  n_app_models_consulta_py_buscar_itens -->|le| n_entidade_itens_agenda
+  n_app_models_gravacao_py_ler_marcador -->|le| n_entidade_sync_google_estado
+  n_app_models_gravacao_py_gravar_marcador -->|escreve| n_entidade_sync_google_estado
+  n_app_controllers_relatos_cli_py -->|importa| n_app_models_banco_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_banco_py_conectar
+  n_app_controllers_relatos_cli_py -->|importa| n_app_models_consulta_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_consulta_py_buscar_ata
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_controllers_relatos_cli_py -->|importa| n_app_models_periodo_py
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_periodo
+  n_app_controllers_relatos_cli_py -.->|chama| n_app_models_periodo_py_referencia_padrao
   n_app_models_banco_py_conectar -->|pertence| n_app_models_banco_py
   n_app_models_banco_py -->|importa| n_app_config_configuracao_py
   n_app_models_consulta_py_Item -->|pertence| n_app_models_consulta_py
@@ -60,6 +79,14 @@ flowchart LR
   n_app_views_email_relato_py -->|importa| n_app_models_consulta_py
   n_app_views_email_relato_py -->|importa| n_app_models_datas_py
   n_app_views_email_relato_py -.->|chama| n_app_models_datas_py_rotulo_semana
+  n_app_views_janela_relato_py -->|importa| n_app_models_banco_py
+  n_app_views_janela_relato_py -.->|chama| n_app_models_banco_py_conectar
+  n_app_views_janela_relato_py -->|importa| n_app_models_consulta_py
+  n_app_views_janela_relato_py -.->|chama| n_app_models_consulta_py_buscar_ata
+  n_app_views_janela_relato_py -.->|chama| n_app_models_consulta_py_buscar_itens
+  n_app_views_janela_relato_py -->|importa| n_app_models_periodo_py
+  n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_periodo
+  n_app_views_janela_relato_py -.->|chama| n_app_models_periodo_py_referencia_padrao
   n_scripts_python_gerar_data_padrao_py -->|importa| n_app_models_datas_py
   n_scripts_python_gerar_data_padrao_py -.->|chama| n_app_models_datas_py_semana_iso
   n_tests_models_test_consulta_py -->|importa| n_app_models_consulta_py
@@ -79,12 +106,3 @@ flowchart LR
   n_tests_services_test_sync_google_py -->|importa| n_app_models___init___py
   n_tests_views_test_email_relato_py -->|importa| n_app_models_consulta_py
   n_tests_views_test_email_relato_py -.->|chama| n_app_models_consulta_py_Item
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_banco_py_conectar
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_periodo
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_periodo_py_referencia_padrao
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_itens
-  n_app_controllers_relatos_cli_py_main -->|chama| n_app_models_consulta_py_buscar_ata
-  n_app_models_gravacao_py_upsert_itens -->|escreve| n_entidade_itens_agenda
-  n_app_models_consulta_py_buscar_itens -->|le| n_entidade_itens_agenda
-  n_app_models_gravacao_py_ler_marcador -->|le| n_entidade_sync_google_estado
-  n_app_models_gravacao_py_gravar_marcador -->|escreve| n_entidade_sync_google_estado
