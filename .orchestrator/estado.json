@@ -114,6 +114,10 @@
       "base_sha": "f60fafc9ec11a5de0e6f61e313377d767f457280",
       "nivel": "padrao",
       "biblia_vazia": false
+    },
+    "F11": {
+      "status": "aprovada",
+      "nivel": "rapido"
     }
   },
   "tarefas": {
@@ -470,6 +474,13 @@
     "F06/T03": {
       "status": "validada",
       "tentativas": 1,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F11/T01": {
+      "status": "pendente",
+      "tentativas": 0,
       "modelo": null,
       "motivo": null,
       "untracked_antes": []

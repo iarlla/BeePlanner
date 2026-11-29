@@ -1,0 +1,24 @@
+{
+  "id": "F11",
+  "titulo": "Dashboard tolera meta sem alvo_75_percent",
+  "nivel": "rapido",
+  "tarefas": [
+    {
+      "id": "T01",
+      "titulo": "resumo() trata alvo_75_percent nulo como 0",
+      "tipo_tarefa": "implementar-simples",
+      "nos_alvo": ["app/controllers/dashboard_controller.py#DashboardController"],
+      "arquivos_permitidos": [
+        "app/controllers/dashboard_controller.py",
+        "tests/unit/controllers/test_dashboard_controller.py"
+      ],
+      "criterios_aceite": [
+        "DashboardController.resumo(ano) não lança TypeError quando uma meta tem alvo_75_percent None",
+        "Meta com alvo_75_percent None conta como alvo 0 no total_alvo e no alvo do eixo; seus check-ins continuam somados",
+        "Novo teste em test_dashboard_controller.py cobre meta com alvo None (com e sem eixo_id) e passa junto com os testes existentes"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    }
+  ]
+}
