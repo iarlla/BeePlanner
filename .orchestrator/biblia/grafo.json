@@ -3516,6 +3516,42 @@
       "arquivo": "tests/unit/database/test_migracao_frequencias.py",
       "assinatura": "def test_sql_guarda_migracao_por_information_schema()",
       "exportado": true
+    },
+    {
+      "id": "contrato:vw-expectativa-metas",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": "database/views/vw_expectativa_metas.sql",
+      "intencao": "View por meta e ano: total_dias_100 (dias-alvo conforme a frequência DIARIO/SEMANAL/MENSAL/ESPECIFICO em dim_calendario) e alvo_75_percent = round(total * 0.75).",
+      "status": "implementado",
+      "fase": "F14",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:vw-radar-roda-da-vida",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": "database/views/vw_radar_roda_da_vida.sql",
+      "intencao": "View por configuração e eixo (dim_eixos + configuracao_roda): total de metas, alvo_total_eixo, execuções realizadas e percentual_preenchimento.",
+      "status": "implementado",
+      "fase": "F14",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
+    },
+    {
+      "id": "contrato:vw-dashboard-final",
+      "tipo": "contrato",
+      "arquivo": null,
+      "assinatura": "database/views/vw_dashboard_final.sql",
+      "intencao": "View por meta e ano (área, subcategoria): total_realizado, progresso_atual sobre total_dias_100 e status_75 (meta batida, atenção, abaixo dos 75%).",
+      "status": "implementado",
+      "fase": "F14",
+      "origem": "planejado",
+      "hash": null,
+      "exportado": false
     }
   ],
   "arestas": [
@@ -7025,6 +7061,90 @@
       "tipo": "chama",
       "melhor_esforco": true,
       "origem": "indexado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "entidade:dim-frequencias",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "entidade:dim-calendario",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "regra:alvo-75-porcento",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-expectativa-metas",
+      "para": "regra:dias-alvo-por-frequencia",
+      "tipo": "implementa",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-radar-roda-da-vida",
+      "para": "entidade:configuracao-roda",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-radar-roda-da-vida",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-radar-roda-da-vida",
+      "para": "entidade:fact-execucoes",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "contrato:vw-expectativa-metas",
+      "tipo": "depende",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "entidade:dim-metas",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "entidade:dim-subcategorias",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
+    },
+    {
+      "de": "contrato:vw-dashboard-final",
+      "para": "entidade:fact-execucoes",
+      "tipo": "le",
+      "melhor_esforco": false,
+      "origem": "planejado"
     }
   ]
 }

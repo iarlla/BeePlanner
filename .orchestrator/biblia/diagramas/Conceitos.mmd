@@ -38,6 +38,9 @@ flowchart LR
   n_contrato_schema_google_tasks["contrato:schema-google-tasks"]
   n_contrato_schema_meta_entity["contrato:schema-meta-entity"]
   n_contrato_schema_notion_import["contrato:schema-notion-import"]
+  n_contrato_vw_dashboard_final["contrato:vw-dashboard-final"]
+  n_contrato_vw_expectativa_metas["contrato:vw-expectativa-metas"]
+  n_contrato_vw_radar_roda_da_vida["contrato:vw-radar-roda-da-vida"]
   n_entidade_configuracao_roda["entidade:configuracao-roda"]
   n_entidade_diario_bordo["entidade:diario-bordo"]
   n_entidade_dim_calendario["entidade:dim-calendario"]
@@ -148,3 +151,15 @@ flowchart LR
   n_app_models_de_para_py_aplicar_de_para -->|implementa| n_regra_dml_em_transacao
   n_app_models_de_para_py_aplicar_de_para -->|escreve| n_entidade_dim_metas
   n_app_views_janela_relato_py_construir_relato -->|implementa| n_regra_salvar_antes_de_enviar
+  n_contrato_vw_expectativa_metas -->|le| n_entidade_dim_metas
+  n_contrato_vw_expectativa_metas -->|le| n_entidade_dim_frequencias
+  n_contrato_vw_expectativa_metas -->|le| n_entidade_dim_calendario
+  n_contrato_vw_expectativa_metas -->|implementa| n_regra_alvo_75_porcento
+  n_contrato_vw_expectativa_metas -->|implementa| n_regra_dias_alvo_por_frequencia
+  n_contrato_vw_radar_roda_da_vida -->|le| n_entidade_configuracao_roda
+  n_contrato_vw_radar_roda_da_vida -->|le| n_entidade_dim_metas
+  n_contrato_vw_radar_roda_da_vida -->|le| n_entidade_fact_execucoes
+  n_contrato_vw_dashboard_final -->|depende| n_contrato_vw_expectativa_metas
+  n_contrato_vw_dashboard_final -->|le| n_entidade_dim_metas
+  n_contrato_vw_dashboard_final -->|le| n_entidade_dim_subcategorias
+  n_contrato_vw_dashboard_final -->|le| n_entidade_fact_execucoes

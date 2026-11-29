@@ -1,6 +1,6 @@
 # Módulo Conceitos
 
-37 nós (planejado 21, implementado 16)
+40 nós (planejado 21, implementado 19)
 
 - `contrato:api-google` (contrato, planejado) — APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via OAuth de app instalado.
 - `contrato:cli-relatos` (contrato, planejado) — python -m app.controllers.relatos_cli --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m app.controllers.relatos_cli sync. Roda a partir da raiz. --simular gera HTML sem enviar; erro → saída != 0.
@@ -13,6 +13,9 @@
 - `contrato:schema-google-tasks` (contrato, planejado) — specs/schemas/google_tasks.schema.json (JSON Schema 2020-12): subconjunto do recurso Task do Google Tasks lido pelo sync (id, title, status, due, completed, updated, deleted, hidden).
 - `contrato:schema-meta-entity` (contrato, planejado) — specs/schemas/meta_entity.schema.json (JSON Schema 2020-12): entidade Meta (id, subcategoria_id, eixo_id opcional, frequencia_id, titulo, total_dias_100, alvo_75_percent) com alvo <= total.
 - `contrato:schema-notion-import` (contrato, planejado) — specs/schemas/notion_import.schema.json (JSON Schema 2020-12): uma linha do CSV de metas (area, titulo, frequencia_id, total_dias_100, alvo_75_percent) aceita pela importação de metas.
+- `contrato:vw-dashboard-final` (contrato, implementado) — View por meta e ano (área, subcategoria): total_realizado, progresso_atual sobre total_dias_100 e status_75 (meta batida, atenção, abaixo dos 75%). · `database/views/vw_dashboard_final.sql`
+- `contrato:vw-expectativa-metas` (contrato, implementado) — View por meta e ano: total_dias_100 (dias-alvo conforme a frequência DIARIO/SEMANAL/MENSAL/ESPECIFICO em dim_calendario) e alvo_75_percent = round(total * 0.75). · `database/views/vw_expectativa_metas.sql`
+- `contrato:vw-radar-roda-da-vida` (contrato, implementado) — View por configuração e eixo (dim_eixos + configuracao_roda): total de metas, alvo_total_eixo, execuções realizadas e percentual_preenchimento. · `database/views/vw_radar_roda_da_vida.sql`
 - `entidade:configuracao-roda` (entidade, implementado) — configuracao_roda (nome, mín 3 e máx 12 eixos), dim_quadrantes e dim_eixos (08_configuracao_roda.sql, 09_dim_eixos.sql); dim_metas.eixo_id (opcional) liga a meta ao eixo para a roda e o De-Para.
 - `entidade:diario-bordo` (entidade, implementado) — Tabela PostgreSQL diario_bordo: uma ata diária com data, dia do ano e semana ISO, texto HTML e campos futuros de sentimento e tags. Gravada só pela janela.
 - `entidade:dim-calendario` (entidade, implementado) — Dimensão de tempo: um registro por dia com ano, mês, dia da semana ISO (1=seg ... 7=dom, via ISODOW), fim de semana e bissexto.

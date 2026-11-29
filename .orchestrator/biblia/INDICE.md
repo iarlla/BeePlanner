@@ -1,15 +1,15 @@
 # Índice da bíblia
 
-Nós: 293 (planejado: 21, implementado: 272, validado: 0) · módulos: 23
+Nós: 296 (planejado: 21, implementado: 275, validado: 0) · módulos: 23
 Detalhe completo (assinatura e intenção de cada nó) em `biblia/modulos/<módulo>.md`: ache com Grep.
 
-## Conceitos — 37 nós (planejado 21, implementado 16) · modulos/Conceitos.md
+## Conceitos — 40 nós (planejado 21, implementado 19) · modulos/Conceitos.md
 - `contrato:api-google` — APIs Google Tasks (todas as listas, tasks.list com showCompleted/showHidden e updatedMin) e Calendar (agenda principal + extras, events.list singleEvents=true), via … (planejado)
 - `contrato:cli-relatos` — python -m app.controllers.relatos_cli --periodo diario|semanal|mensal|anual [--data AAAA-MM-DD] [--para email] [--simular] [--sem-sync]; python -m app.controllers.relatos_cli sync. Roda a partir da raiz. … (planejado)
 - `contrato:email-relato-periodico` — E-mail HTML de relato diário/semanal/mensal/anual: cabeçalho com período e rótulo ISO, resumo de contagem por status, itens agrupados por dia … (planejado)
 - `contrato:env-relatos` — Chaves do .env: DB_*, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_DESTINATARIO (lista por vírgula), TZ_RELATO (padrão America/Sao_Paulo), GOOGLE_CALENDARIOS (agendas extras), caminho do token OAuth … (planejado)
 - `contrato:schema-google-tasks` — specs/schemas/google_tasks.schema.json (JSON Schema 2020-12): subconjunto do recurso Task do Google Tasks lido pelo sync (id, title, status, due, completed, updated, … (planejado)
-- +32 nós
+- +35 nós
 ## app — 4 nós (implementado 4) · modulos/app.md
 - `app/__init__.py` — Marca o pacote raiz do app dos relatos; não contém lógica. (implementado)
 - `app/main.py` — Entrypoint Flet do BeePlanner (python -m app.main): navegação entre dashboard, metas e relato. (implementado)

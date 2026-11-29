@@ -132,12 +132,16 @@
       "biblia_vazia": false
     },
     "F13": {
-      "status": "concluida_com_pendencias",
+      "status": "mesclada",
       "branch": "orq/F13",
       "base": "main",
       "base_sha": "1cd5cbfd4220d0c77a63dd55ad125ff48a4cfbd5",
       "nivel": "padrao",
       "biblia_vazia": false
+    },
+    "F14": {
+      "status": "aprovada",
+      "nivel": "padrao"
     }
   },
   "tarefas": {
@@ -565,10 +569,24 @@
       "status": "bloqueada",
       "tentativas": 1,
       "modelo": null,
-      "motivo": "pedido_de_mudanca",
+      "motivo": "pedido fechado: replanejado na F14 (T01 com leitura do código do dashboard; T02 índice)",
       "untracked_antes": []
     },
     "F13/T08": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F14/T01": {
+      "status": "pendente",
+      "tentativas": 0,
+      "modelo": null,
+      "motivo": null,
+      "untracked_antes": []
+    },
+    "F14/T02": {
       "status": "pendente",
       "tentativas": 0,
       "modelo": null,
@@ -592,7 +610,8 @@
     {
       "fase": "F13",
       "tarefa": "T07",
-      "texto": "PEDIDO_DE_MUDANCA: A F13/T07 pede descrever o dashboard Flet atual (DashboardController.resumo, construir_dashboard, desenhar_roda_dinamica, database/views/vw_dashboard_final e demais views), mas o único arquivo legível para esta tarefa é docs/dashboard_blueprint.md, que não importa nada. Preciso que esses arquivos de código e views entrem no escopo de leitura (ou que o contrato seja informado diretamente), senão não consigo verificar o conteúdo sem chutar. Nada foi alterado."
+      "texto": "PEDIDO_DE_MUDANCA: A F13/T07 pede descrever o dashboard Flet atual (DashboardController.resumo, construir_dashboard, desenhar_roda_dinamica, database/views/vw_dashboard_final e demais views), mas o único arquivo legível para esta tarefa é docs/dashboard_blueprint.md, que não importa nada. Preciso que esses arquivos de código e views entrem no escopo de leitura (ou que o contrato seja informado diretamente), senão não consigo verificar o conteúdo sem chutar. Nada foi alterado.",
+      "fechado": "replanejado na F14 (T01 com leitura do código do dashboard; T02 índice)"
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "id": "F14",
+  "titulo": "Docs restantes: dashboard_blueprint e índice docs/README.md",
+  "nivel": "padrao",
+  "tarefas": [
+    {
+      "id": "T01",
+      "titulo": "Reescrever dashboard_blueprint.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [
+        "app/controllers/dashboard_controller.py#DashboardController",
+        "app/views/dashboard/dashboard_view.py#construir_dashboard",
+        "app/views/components/roda_da_vida.py#desenhar_roda_dinamica",
+        "regra:roda-3-a-12-eixos",
+        "contrato:vw-expectativa-metas",
+        "contrato:vw-radar-roda-da-vida",
+        "contrato:vw-dashboard-final"
+      ],
+      "arquivos_permitidos": ["docs/dashboard_blueprint.md"],
+      "criterios_aceite": [
+        "Leitura liberada e necessária (somente leitura, não alterar): app/controllers/dashboard_controller.py, app/views/dashboard/dashboard_view.py, app/views/components/roda_da_vida.py, database/views/vw_expectativa_metas.sql, database/views/vw_radar_roda_da_vida.sql, database/views/vw_dashboard_final.sql; a única escrita é em docs/dashboard_blueprint.md",
+        "Descreve o dashboard Flet atual conforme o código lido: DashboardController.resumo, construir_dashboard, desenhar_roda_dinamica com 3 a 12 eixos, progresso por eixo (check-ins / alvo_75_percent, limitado a 100) e o aviso quando a roda é inválida",
+        "Explica a base de dados: vw_expectativa_metas → vw_radar_roda_da_vida → vw_dashboard_final, com as colunas principais de cada view, sem afirmar que o controller usa uma view se o código não usa",
+        "Nenhuma menção a Looker Studio; imagens de docs/Assets não são alteradas; todo caminho citado existe; links para docs/README.md e 04_executar_projeto.md"
+      ],
+      "depende_de": [],
+      "risco": "baixo"
+    },
+    {
+      "id": "T02",
+      "titulo": "Índice docs/README.md",
+      "tipo_tarefa": "docs",
+      "nos_alvo": [],
+      "arquivos_permitidos": ["docs/README.md"],
+      "criterios_aceite": [
+        "Lista, com uma linha de descrição cada, todos os .md de docs/: 01_setup_ambiente.md, 02_install_postgreSQL.md, 03_setup_banco.md, 04_executar_projeto.md, dashboard_blueprint.md, diagnostico_e_melhorias.md, mapa-de-pastas-e-arquivos.md, roteiro_testes_unitarios.md (pode citar docs/superpowers/ como histórico de design)",
+        "Ordem de leitura explícita: 01 → 02 → 03 → 04, depois os documentos de referência; link de volta para o README.md da raiz",
+        "Todos os links relativos apontam para arquivos existentes; em todos os .md de docs/ e no README.md da raiz, nenhum link para docs/README.md ou entre docs fica quebrado (conferir com ls/grep)",
+        "Só docs/README.md é escrito; nenhum código, SQL ou teste alterado"
+      ],
+      "depende_de": ["T01"],
+      "risco": "baixo"
+    }
+  ]
+}
